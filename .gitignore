@@ -1,0 +1,5 @@
+# macOS metadata
+.DS_Store
+
+# Course slides: local reference only, not to be published
+SlideProf/
