@@ -1,5 +1,8 @@
 # macOS metadata
 .DS_Store
 
+# Obsidian local vault settings
+.obsidian/
+
 # Course slides: local reference only, not to be published
 SlideProf/
