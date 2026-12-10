@@ -190,6 +190,25 @@ Reservation must prevent overselling during simultaneous purchases.
 - each order has a reference and a status timeline,
 - knowing a reference does not let an unrelated customer see the order.
 
+Main path (the permitted transitions are still to be defined, see Open questions):
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Submitted
+    Submitted --> Accepted
+    Accepted --> Preparing
+    Preparing --> Ready
+    Ready --> Collected
+    Collected --> [*]
+
+    Submitted --> Rejected
+    Submitted --> Cancelled
+    Accepted --> Cancelled
+    Rejected --> [*]
+    Cancelled --> [*]
+```
+
 # Payment
 
 - Two methods:
@@ -340,5 +359,4 @@ These points are not defined in the project description: we have to decide them 
 
 ## Course
 
-- [ ] Where are the "shared technical requirements and course framework" described?
 - [ ] Which optional features do we implement?
