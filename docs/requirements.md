@@ -192,10 +192,21 @@ Reservation must prevent overselling during simultaneous purchases.
 
 Main path (the permitted transitions are still to be defined, see Open questions):
 
-```
-Submitted ──▶ Accepted ──▶ Preparing ──▶ Ready ──▶ Collected
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Submitted
+    Submitted --> Accepted
+    Accepted --> Preparing
+    Preparing --> Ready
+    Ready --> Collected
+    Collected --> [*]
 
-Exit states: Rejected · Cancelled
+    Submitted --> Rejected
+    Submitted --> Cancelled
+    Accepted --> Cancelled
+    Rejected --> [*]
+    Cancelled --> [*]
 ```
 
 # Payment
