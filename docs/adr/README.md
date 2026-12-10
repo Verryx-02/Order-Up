@@ -2,48 +2,32 @@
 
 This folder holds the Architecture Decision Records (ADRs) of Order Up.
 
-An ADR is a short, versioned document that records one significant decision: 
-- the situation that required it, 
-- what we decided, 
+An ADR is a short, versioned document that records one significant decision:
+- the situation that required it,
+- what we decided,
 - which alternatives we considered,
-- what follows from the choice.  
-It answers the question "why is it like this?", which is the first thing lost when a project grows.
+- what follows from the choice.
+
+It answers the question "why is it like this?"
+
+## Folders
+
+| Folder | What goes there |
+| ------ | --------------- |
+| [architecture/](architecture/) | How the system is built: architectural style, modules, communication, data |
+| [tools/](tools/) | Which tools we use, for the [technical stack](../tech-stack/README.md) categories |
+
+Each folder has its own numbering. Both use the same [template](template.md).
 
 ## When to write one
 
-Write an ADR for decisions that shape the architecture or are expensive to change, such as the architectural style, authentication, live updates, deployment or the client technologies.  
-Small tool choices stay in the [technical stack](../tech-stack/README.md) table.
+Write an ADR for a decision that is expensive to change or that someone could reasonably question.
+One ADR records one decision: categories that are decided together share an ADR.
+Choices fixed by the course, or with no real alternative, only need their row in the technical stack table.
 
 An accepted ADR is never rewritten. If a decision changes, add a new ADR and mark the old one as superseded.
 
-## Naming
+## How to add one
 
-One file per decision, numbered in order: `NNNN-short-title.md`,  
-for example `0001-modular-monolith.md`.
-
-## Template
-
-```markdown
-# NNNN. Title
-
-- Status: proposed | accepted | superseded by NNNN
-- Date: YYYY-MM-DD
-
-## Context
-The problem and the forces that matter (requirements, constraints).
-
-## Decision
-What we decided, in one or two sentences.
-
-## Alternatives considered
-Each option with its main advantages and disadvantages.
-
-## Consequences
-What becomes easier, what becomes harder, and what we must do next.
-```
-
-## Index
-
-| ADR | Title | Status |
-| --- | ----- | ------ |
-|     |       |        |
+Copy the [template](template.md) into the right folder and name it `NNNN-short-title.md` in kebab-case, with the next free number in that folder,
+for example `architecture/0001-modular-monolith-hexagonal.md`.
