@@ -8,7 +8,7 @@
 | **9.b** | Code architecture |  | Hexagonal (all modules) |
 | **10** | Backend language | S (Java recommended) | Java |
 | **11** | Backend framework | S | Spring |
-| **12** | Build tool | L, P | Maven |
+| **12** | Build tool | L, P | Maven (backend) |
 | **13** | Module boundary checks | L (cycle checks, ArchUnit) | Spring Modulith + ArchUnit |
 | **14** | API style | S | REST (JSON) |
 | **15** | API documentation | P |  |
@@ -87,6 +87,14 @@ Testing follows the same split: fast unit tests on the domain and the use cases 
 | --- | --- | --- |
 | Maven | Course default; declarative `pom.xml`; used in lecture examples. <br><br>It's easy to use and we will use it for most of the work | Verbose XML; <br>the Android app still needs Gradle, so the repository has two build tools. |
 | Gradle | One tool for backend and Android; faster | Build scripts are code, harder for beginners; course examples use Maven |
+
+**Decision: Maven for the backend.** Reasons:
+
+- **Flatter learning curve.** The `pom.xml` is declarative and every Maven project has the same fixed structure and lifecycle, so builds stay predictable.
+- **Course alignment.** The lecture examples use Maven.
+- **No tool forces Gradle.** Spring Boot, Spring Modulith, ArchUnit, PIT and openapi-generator all support Maven. Gradle's speed advantage is small at our project size.
+
+Note on the Android client: a native Android app is built with Gradle (the Android Gradle Plugin; there is no maintained Maven alternative). This does not affect the backend: the two are separate builds, and the only link between them is the OpenAPI spec ([row 15](#15-api-documentation)). The backend's Maven build produces the spec, and the Android project's Gradle build generates its client code from it with openapi-generator's Gradle plugin. The Android build tool itself depends on the mobile app technology, still open in [Clients](05-clients.md#32-mobile-app-technology).
 
 ## 13. Module boundary checks
 
