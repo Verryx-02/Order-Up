@@ -1,6 +1,6 @@
 # NNNN. Title
 
-- Status: accepted | superseded by NNNN
+- Status: accepted | replaced by NNNN
 - Date: YYYY-MM-DD
 - Categories: [#NN Category](../../tech-stack/0X-section.md#nn-category)
 
