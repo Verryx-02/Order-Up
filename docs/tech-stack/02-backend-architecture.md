@@ -5,14 +5,14 @@
 | **#** | **Category** | **Required by** | **Tool** |
 | --- | --- | --- | --- |
 | **9.a** | System architecture | S, L | Modular monolith |
-| **9.b** | Code architecture |  | Hexagonal (all modules) |
-| **10** | Backend language | S (Java recommended) | Java |
+| **9.b** | Code architecture | S, L | Hexagonal (all modules) |
+| **10** | Backend language | S | Java |
 | **11** | Backend framework | S | Spring |
 | **12** | Build tool | L, P | Maven (backend) |
-| **13** | Module boundary checks | L (cycle checks, ArchUnit) | Spring Modulith + ArchUnit |
+| **13** | Module boundary checks | L | Spring Modulith + ArchUnit |
 | **14** | API style | S | REST (JSON) |
 | **15** | API documentation | P |  |
-| **16** | Scheduled jobs | A, S | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
+| **16** | Scheduled jobs |  | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
 
 ## 9.a. System architecture
 
