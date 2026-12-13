@@ -29,7 +29,7 @@ Why PostgreSQL:
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Spring Data JPA (Hibernate)** | Little code for create/read/update/delete; standard in Spring tutorials; optimistic locking with `@Version` | **Generated queries can surprise (too many queries, lazy loading); locking behaviour is less visible** |
+| **Spring Data JPA (Hibernate)** | Little code for create/read/update/delete; standard in Spring tutorials; optimistic locking with `@Version` | Generated queries can surprise (too many queries, lazy loading); locking behaviour is less visible |
 | Spring JDBC (`JdbcClient`) | Plain SQL you write: clear what happens, good for the critical reservation query | More code per query; manual mapping to objects |
 | jOOQ | Type-safe SQL in Java, generated from the schema; free for PostgreSQL | Code-generation step; one more library |
 | MyBatis | SQL kept in mapper files | Less common in current Spring Boot projects |
@@ -44,7 +44,7 @@ Concurrency: ACID transactions alone do not prevent lost updates under PostgreSQ
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Flyway (Community)** | **Plain numbered SQL files; Spring Boot runs them at start-up** | **Undo migrations are only in the paid editions, so rollback means a new forward migration or restoring a backup** |
+| **Flyway (Community)** | Plain numbered SQL files; Spring Boot runs them at start-up | Undo migrations are only in the paid editions, so rollback means a new forward migration or restoring a backup |
 | Liquibase | Rollback instructions included in the free version; SQL, XML or YAML | More concepts to learn (changelogs, changesets) |
 
 Why Flyway:
