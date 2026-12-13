@@ -2,16 +2,16 @@
 
 [Back to the index](README.md). "Required by" codes are explained there.
 
-| **#**  | **Category**                | **What it means for Order Up**                                                                                                                                      | **Required by** | **Tool**     |
-| ------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------------ |
-| **22** | Authentication and sessions | Registration, login, password change and email recovery, roles, and how the backend remembers who is logged in, for browser and app, across several backend copies. | A, S            |              |
-| **23** | Live updates                | How new orders reach the kitchen board and notifications reach customers without reloading, consistently across staff and backend copies.                           | A               |              |
-| **24** | LLM integration library     | The code layer that sends questions to the model and lets it call our functions (search menu, check stock), so it cannot invent dishes.                             | A               | Spring AI    |
-| **25** | LLM provider                | Which model answers the menu assistant: a hosted service or a model on your own machine.                                                                            | A               | Hosted model |
-| **26** | LLM failure handling        | Timeouts and retries so that ordering keeps working when the model is slow or down.                                                                                 | S               |              |
-| **27** | LLM evaluation              | A repeatable check of the assistant's suggestions with representative questions against the rules: real dishes, prices, stock, allergens.                           | S               |              |
-| **28** | Payment simulation          | Fake online payment with failures, duplicate confirmations, late payments and refunds.                                                                              | A               |              |
-| **29** | Test mailbox                | Where password-recovery emails arrive in demos and tests.                                                                                                           | A               | Mailpit      |
+| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
+| --- | --- | --- | --- | --- |
+| **22** | Authentication and sessions | Registration, login, password change and email recovery, roles, and how the backend remembers who is logged in, for browser and app, across several backend copies. | A, S |  |
+| **23** | Live updates | How new orders reach the kitchen board and notifications reach customers without reloading, consistently across staff and backend copies. | A |  |
+| **24** | LLM integration library | The code layer that sends questions to the model and lets it call our functions (search menu, check stock), so it cannot invent dishes. | A | Spring AI |
+| **25** | LLM provider | Which model answers the menu assistant: a hosted service or a model on your own machine. | A | Hosted model |
+| **26** | LLM failure handling | Timeouts and retries so that ordering keeps working when the model is slow or down. | S |  |
+| **27** | LLM evaluation | A repeatable check of the assistant's suggestions with representative questions against the rules: real dishes, prices, stock, allergens. | S |  |
+| **28** | Payment simulation | Fake online payment with failures, duplicate confirmations, late payments and refunds. | A |  |
+| **29** | Test mailbox | Where password-recovery emails arrive in demos and tests. | A | Mailpit |
 
 ## 22. Authentication and sessions
 
@@ -34,19 +34,19 @@ Two cooks clicking the same order at once is a database problem (optimistic lock
 
 ## 24. LLM integration library
 
-| Option                               | Advantages                                                                                                                                | Disadvantages                                                  |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Spring AI                            | Spring-native; tool calling, so the model asks our code for dishes and stock; several providers behind one interface; built-in evaluators | Fast-moving project; its version must match Spring Boot's      |
-| LangChain4j                          | Mature Java library with many providers and a Spring Boot starter                                                                         | Looser integration with Spring                                 |
-| The provider's own SDK or plain HTTP | Full control; fewest dependencies                                                                                                         | Tied to one provider; you write the tool-calling loop yourself |
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+| Spring AI | Spring-native; tool calling, so the model asks our code for dishes and stock; several providers behind one interface; built-in evaluators | Fast-moving project; its version must match Spring Boot's |
+| LangChain4j | Mature Java library with many providers and a Spring Boot starter | Looser integration with Spring |
+| The provider's own SDK or plain HTTP | Full control; fewest dependencies | Tied to one provider; you write the tool-calling loop yourself |
 
 ## 25. LLM provider
 
-| Option                                                       | Advantages                                                      | Disadvantages                                                                                                            |
-| ------------------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
 | Hosted model (OpenAI, Anthropic, Google, Mistral and others) | Best answers and most reliable tool calling; no hardware needed | Costs per request; API key to protect; data leaves your machine; free tiers and student credits vary and must be checked |
-| Local model with Ollama                                      | No cost per request; works offline; data stays local            | Needs a strong machine (GPU, RAM); weaker answers and tool calling; slower                                               |
-| Local in development, hosted in demos                        | Cheap development                                               | Behaviour differs between environments                                                                                   |
+| Local model with Ollama | No cost per request; works offline; data stays local | Needs a strong machine (GPU, RAM); weaker answers and tool calling; slower |
+| Local in development, hosted in demos | Cheap development | Behaviour differs between environments |
 
 ## 26. LLM failure handling
 
@@ -70,17 +70,17 @@ In the normal pipeline a fake model keeps the tests fast, free and deterministic
 
 ## 28. Payment simulation
 
-| Option                                             | Advantages                                                                       | Disadvantages                                                                                                                                |
-| -------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stripe test mode                                   | Realistic interface and flows                                                    | External account; its notifications must reach your server (public address or Stripe CLI); edge cases are harder to force in automated tests |
-| In-house simulator (a module or a small container) | Full control: tests can force failures, duplicates and late payments; no account | You write it                                                                                                                                 |
-| PayPal sandbox                                     | Realistic                                                                        | Same issues as Stripe; more complex sandbox                                                                                                  |
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+| Stripe test mode | Realistic interface and flows | External account; its notifications must reach your server (public address or Stripe CLI); edge cases are harder to force in automated tests |
+| In-house simulator (a module or a small container) | Full control: tests can force failures, duplicates and late payments; no account | You write it |
+| PayPal sandbox | Realistic | Same issues as Stripe; more complex sandbox |
 
 ## 29. Test mailbox
 
-| Option                   | Advantages                                                  | Disadvantages                                                   |
-| ------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------- |
-| Mailpit                  | One container; web inbox for demos; API that tests can read | Nothing significant                                             |
-| GreenMail                | Mail server embedded in Java tests                          | No convenient inbox for demos                                   |
-| MailHog                  | Same idea as Mailpit                                        | No longer maintained                                            |
-| Real mail account (SMTP) | Real delivery                                               | Risk of mailing real people; credentials to protect; not needed |
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+| Mailpit | One container; web inbox for demos; API that tests can read | Nothing significant |
+| GreenMail | Mail server embedded in Java tests | No convenient inbox for demos |
+| MailHog | Same idea as Mailpit | No longer maintained |
+| Real mail account (SMTP) | Real delivery | Risk of mailing real people; credentials to protect; not needed |

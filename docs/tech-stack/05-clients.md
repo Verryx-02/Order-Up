@@ -2,12 +2,12 @@
 
 [Back to the index](README.md). "Required by" codes are explained there.
 
-| **#**  | **Category**            | **What it means for Order Up**                                               | **Required by** | **Tool** |
-| ------ | ----------------------- | ---------------------------------------------------------------------------- | --------------- | -------- |
-| **30** | Web app technology      | How the customer and staff web screens are built.                            | A, S            |          |
-| **31** | Mobile platform         | Which phones the small-device app runs on.                                   | A, S            |          |
-| **32** | Mobile app technology   | How the mobile app is built.                                                 | S               |          |
-| **33** | Mobile app distribution | How the installable package from the pipeline gets onto a phone or emulator. | S               |          |
+| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
+| --- | --- | --- | --- | --- |
+| **30** | Web app technology | How the customer and staff web screens are built. | A, S |  |
+| **31** | Mobile platform | Which phones the small-device app runs on. | A, S |  |
+| **32** | Mobile app technology | How the mobile app is built. | S |  |
+| **33** | Mobile app distribution | How the installable package from the pipeline gets onto a phone or emulator. | S |  |
 
 ## 30. Web app technology
 

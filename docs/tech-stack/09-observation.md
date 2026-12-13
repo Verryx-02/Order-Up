@@ -2,13 +2,13 @@
 
 [Back to the index](README.md). "Required by" codes are explained there.
 
-| **#**  | **Category**          | **What it means for Order Up**                                                         | **Required by** | **Tool** |
-| ------ | --------------------- | -------------------------------------------------------------------------------------- | --------------- | -------- |
-| **58** | Application metrics   | How the backend produces numbers: requests, errors, response times, orders per minute. | S, L            |          |
-| **59** | Metrics storage       | Collects the metrics and keeps them over time.                                         | S               |          |
-| **60** | Dashboards and alerts | Graphs of the metrics and warnings when something goes wrong.                          | S               |          |
-| **61** | Resource monitoring   | CPU and memory per container, needed in the performance reports.                       | S               |          |
-| **62** | Logs                  | Where to read what happened when something fails, across all backend copies.           | P               |          |
+| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
+| --- | --- | --- | --- | --- |
+| **58** | Application metrics | How the backend produces numbers: requests, errors, response times, orders per minute. | S, L |  |
+| **59** | Metrics storage | Collects the metrics and keeps them over time. | S |  |
+| **60** | Dashboards and alerts | Graphs of the metrics and warnings when something goes wrong. | S |  |
+| **61** | Resource monitoring | CPU and memory per container, needed in the performance reports. | S |  |
+| **62** | Logs | Where to read what happened when something fails, across all backend copies. | P |  |
 
 ## 58. Application metrics
 
