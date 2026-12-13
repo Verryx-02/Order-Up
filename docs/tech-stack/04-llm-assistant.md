@@ -50,7 +50,7 @@ We use an external provider, because that is what the system we build will actua
 - **One implementation of availability.** Stock after existing reservations is computed only by the stock module; nothing duplicates the rule or reads its tables directly.
 - **Tool changes go through the evaluation.** Tool names and descriptions steer the model, so they ship with the prompt and the validator, and every change runs the golden set ([row 27](#27-llm-evaluation)).
 - **Easy to test.** Tools are plain Spring beans, tested with a mocked chat model on every pull request.
-- **Read-only tools.** No tool changes data. Adding to the cart is a normal cart API call made by the client after the customer confirms the proposal, which is how the assistant meets the confirmation requirement.
+- **Read-only tools.** No tool changes data. Adding to the cart is a normal cart API call made by the client after the customer confirms the proposal, which is how the assistant meets the confirmation requirement ([ADR 4002](../adr/architecture/4002-assistant-proposes-backend-validates.md)).
 
 We revisit this if a second consumer (another agent or an external client) needs the tools: Spring AI can expose the same tool beans as an MCP server.
 
