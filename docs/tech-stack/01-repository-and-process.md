@@ -1,7 +1,5 @@
 # Repository and process
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
 | **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
 | --- | --- | --- | --- | --- |
 | **1** | Repository hosting | The online home of all code, issues and pull requests. | S <br>Fixed | GitHub |

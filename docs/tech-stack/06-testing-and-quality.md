@@ -1,7 +1,5 @@
 # Testing and quality
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
 | **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
 | --- | --- | --- | --- | --- |
 | **34** | Unit tests and assertions | Framework to write and run small, fast tests of business rules, with readable checks. | S, L | JUnit 6 + AssertJ |

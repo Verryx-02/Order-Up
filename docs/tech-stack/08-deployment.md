@@ -1,7 +1,5 @@
 # Deployment
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
 | **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
 | --- | --- | --- | --- | --- |
 | **52** | Production host | The machine where the deployed system runs.<br>Local servers are explicitly enough. | S | Verryx_02 PC |

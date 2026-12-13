@@ -1,7 +1,5 @@
 # Pipeline and releases
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
 | **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
 | --- | --- | --- | --- | --- |
 | **45** | CI/CD platform | The service that runs the pipeline on every pull request and after every merge. | S, L | GitHub Actions |
