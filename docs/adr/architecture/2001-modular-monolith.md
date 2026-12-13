@@ -1,4 +1,4 @@
-# 0001. Modular monolith as the system architecture
+# 2001. Modular monolith as the system architecture
 
 - Status: accepted
 - Date: 2026-12-12

@@ -1,4 +1,4 @@
-# 0002. Hexagonal architecture inside every module
+# 2002. Hexagonal architecture inside every module
 
 - Status: accepted
 - Date: 2026-12-12

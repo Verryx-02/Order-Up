@@ -1,4 +1,4 @@
-# 0003. REST with JSON as the API style
+# 2003. REST with JSON as the API style
 
 - Status: accepted
 - Date: 2026-12-12
