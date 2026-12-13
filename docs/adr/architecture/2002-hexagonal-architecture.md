@@ -12,7 +12,7 @@ What matters most is testing business rules quickly and in isolation, as the sha
 
 ## Decision
 
-We use **hexagonal architecture (ports and adapters) in every module**:
+We use **hexagonal architecture (ports and adapters) in every module**
 
 ## Alternatives considered
 
