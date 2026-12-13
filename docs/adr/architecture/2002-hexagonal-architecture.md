@@ -18,7 +18,7 @@ We use **hexagonal architecture (ports and adapters) in every module**
 
 | Option | Advantages | Disadvantages |
 | ------ | ---------- | ------------- |
-| **Hexagonal (ports and adapters)** | Decopuling between business logic and implementation (core logic is plain Java, so can be unit-tested independently from frameworks or a database); Ease of expandibility | More files per feature (port, adapter, separate JPA entity, mapper); Adapters need their own integration tests |
+| **Hexagonal (ports and adapters)** | Decoupling between business logic and implementation (core logic is plain Java, so can be unit-tested independently from frameworks or a database); Ease of expandability | More files per feature (port, adapter, separate JPA entity, mapper); Adapters need their own integration tests |
 | Layered (controller → service → repository) | Fewest files; Familiar | Logic get mixed with the implementation; Nothing stops layers from leaking into each other |
 
 ## Consequences

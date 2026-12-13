@@ -19,7 +19,7 @@ We build Order Up as a **modular monolith**: one application, one deployment and
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | Monolith | One deployable; Simplest start | Features boundaries erode over time; The system scale as one unit |
-| **Modular monolith (chosen)** | One deployable; Clearer feature boundaries; "Easy" to evolve into mycroservices | Module boundaries must be enforced; The system scales as one unit |
+| **Modular monolith (chosen)** | One deployable; Clearer feature boundaries; "Easy" to evolve into microservices | Module boundaries must be enforced; The system scales as one unit |
 | Microservices | Each service deploys and scales on its own | Hard to get right at first; Many containers, pipelines and network failures |
 
 ## Consequences
