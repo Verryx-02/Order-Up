@@ -1,7 +1,5 @@
 # Backend architecture
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
 | **#** | **Category** | **Required by** | **Tool** |
 | --- | --- | --- | --- |
 | **9.a** | System architecture | S, L | Modular monolith |
