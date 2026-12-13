@@ -16,7 +16,7 @@ Categories of the technical stack, the options for each one and the tool chosen 
 | Section                                                | Categories | Decided |
 | ------------------------------------------------------ | ---------- | ------- |
 | [Repository and process](01-repository-and-process.md) | 1-8        | 6 / 8   |
-| [Backend architecture](02-backend-architecture.md)     | 9-16       | 3 / 8   |
+| [Backend](02-backend.md)     | 9-16       | 3 / 8   |
 | [Data](03-data.md)                                     | 17-21      | 2 / 5   |
 | [Features](04-features.md)                             | 22-29      | 3 / 8   |
 | [Clients](05-clients.md)                               | 30-33      | 0 / 4   |
