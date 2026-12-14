@@ -21,8 +21,8 @@ We use / We build ... because ...
 Include the chosen option too.
 
 | Option | Advantages | Disadvantages |
-| ------ | ---------- | ------------- |
-|        |            |               |
+| --- | --- | --- |
+|  |  |  |
 
 ## Consequences
 
