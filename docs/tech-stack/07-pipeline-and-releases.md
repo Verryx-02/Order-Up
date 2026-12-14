@@ -1,14 +1,14 @@
 # Pipeline and releases
 
-| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
-| --- | --- | --- | --- | --- |
-| **45** | CI/CD platform | The service that runs the pipeline on every pull request and after every merge. | S, L | GitHub Actions |
-| **46** | Docker image build | How the pipeline turns the backend and web app into versioned Docker images. | S | Dockerfile |
-| **47** | Image registry | Where built images are stored, so the server runs exactly the tested image. | L | GitHub Container Registry |
-| **48** | Versioning and release notes | How releases are numbered and described, so images, the app package and features link to a release. | S, L | release-please (GitHub Action) |
-| **49** | Dependency updates | Automatic warnings or pull requests for outdated or vulnerable libraries. | L, P | Dependabot |
-| **50** | Secret scanning | Checks every push for passwords or keys committed by mistake. | L | GitHub secret scanning with push protection |
-| **51** | Secrets management | Where database passwords, the LLM key and the app signing key live for the pipeline and the server. | L | GitHub secrets + Compose secrets |
+| **#** | **Category** | **Required by** | **Tool** |
+| --- | --- | --- | --- |
+| **45** | CI/CD platform | S, L | GitHub Actions |
+| **46** | Docker image build | S | Dockerfile |
+| **47** | Image registry | L | GitHub Container Registry |
+| **48** | Versioning and release notes | S, L | release-please (GitHub Action) |
+| **49** | Dependency updates | L, P | Dependabot |
+| **50** | Secret scanning | L | GitHub secret scanning with push protection |
+| **51** | Secrets management | L | GitHub secrets + Compose secrets |
 
 ## 45. CI/CD platform
 

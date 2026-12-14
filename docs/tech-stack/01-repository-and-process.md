@@ -1,15 +1,15 @@
 # Repository and process
 
-| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
-| --- | --- | --- | --- | --- |
-| **1** | Repository hosting | The online home of all code, issues and pull requests. | S <br>Fixed | GitHub |
-| **2** | Repository visibility | Whether anyone can read the repository. | P (affects S) | Public |
-| **3** | Branch protection | Rules that stop direct pushes to `main`: every change needs passing checks and one teammate's approval. | S | GitHub rulesets |
-| **4** | Project board | Shared board with the prioritized backlog, owners, status, milestones and dependencies. | S | GitHub Projects |
-| **5** | Requirements traceability | A way to follow each feature from its issue and acceptance criteria to the pull requests, the acceptance tests and the release. | S | GitHub links |
-| **6** | Code review | How teammates review pull requests. | S, L, Fixed | GitHub reviews |
-| **7** | Architecture decision records | One short document per important decision. | S, L | MADR (Markdown) |
-| **8** | Architecture diagrams | Pictures of the components and their dependencies, kept consistent with the code. | S | Mermaid + Spring Modulith Documenter |
+| **#** | **Category** | **Required by** | **Tool** |
+| --- | --- | --- | --- |
+| **1** | Repository hosting | S <br>Fixed | GitHub |
+| **2** | Repository visibility | P (affects S) | Public |
+| **3** | Branch protection | S | GitHub rulesets |
+| **4** | Project board | S | GitHub Projects |
+| **5** | Requirements traceability | S | GitHub links |
+| **6** | Code review | S, L, Fixed | GitHub reviews |
+| **7** | Architecture decision records | S, L | MADR (Markdown) |
+| **8** | Architecture diagrams | S | Mermaid + Spring Modulith Documenter |
 
 ## 1. Repository hosting
 

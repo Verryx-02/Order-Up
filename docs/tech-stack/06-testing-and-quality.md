@@ -1,17 +1,17 @@
 # Testing and quality
 
-| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
-| --- | --- | --- | --- | --- |
-| **34** | Unit tests and assertions | Framework to write and run small, fast tests of business rules, with readable checks. | S, L | JUnit 6 + AssertJ |
-| **35** | Test doubles (mocking) | Stand-ins for the database, LLM, email or payment inside unit tests. | L | Hand-written fakes + Mockito |
-| **36** | Integration tests | Tests that run the code with a real database and real component interfaces. | S | Testcontainers |
-| **38** | Web end-to-end tests | A bot that uses the web app like a person, running complete workflows. | S, L | Selenium WebDriver |
-| **39** | Mobile end-to-end tests | The same for the Android app. | S | Compose UI tests + Espresso |
-| **40** | Performance tests | Simulated ordinary and peak load (the lunch rush): response-time distributions, throughput, error rates, before and after scaling. | S, L | Gatling |
-| **41** | Code coverage | Measures which lines the tests execute; results imported into the analysis tool. | S | JaCoCo |
-| **42** | Mutation testing | Injects small bugs to check whether the tests catch them; a stronger measure than coverage. | L | PIT |
-| **43** | Static analysis | Reads code without running it and flags bugs, duplication and complexity, for every subproject. | S | SonarQube Cloud + GitHub CodeQL |
-| **44** | Quality gate | The pass/fail rule on analysis results: documented, visible in pull requests, required before merging. | S | SonarQube Cloud default gate |
+| **#** | **Category** | **Required by** | **Tool** |
+| --- | --- | --- | --- |
+| **34** | Unit tests and assertions | S, L | JUnit 6 + AssertJ |
+| **35** | Test doubles (mocking) | L | Hand-written fakes + Mockito |
+| **36** | Integration tests | S | Testcontainers |
+| **38** | Web end-to-end tests | S, L | Selenium WebDriver |
+| **39** | Mobile end-to-end tests | S | Compose UI tests + Espresso |
+| **40** | Performance tests | S, L | Gatling |
+| **41** | Code coverage | S | JaCoCo |
+| **42** | Mutation testing | L | PIT |
+| **43** | Static analysis | S | SonarQube Cloud + GitHub CodeQL |
+| **44** | Quality gate | S | SonarQube Cloud default gate |
 
 ## 34. Unit tests and assertions
 

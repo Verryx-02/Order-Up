@@ -1,13 +1,13 @@
 # Deployment
 
-| **#** | **Category** | **What it means for Order Up** | **Required by** | **Tool** |
-| --- | --- | --- | --- | --- |
-| **52** | Production host | The machine where the deployed system runs.<br>Local servers are explicitly enough. | S | Verryx_02 PC |
-| **53** | Container orchestration | Starts and connects all containers, keeps data volumes, scales the backend. | S (Compose or compatible) | Docker Compose |
-| **54** | Reverse proxy and load balancer | The single entry point: receives requests, spreads them across backend copies, optionally adds HTTPS. Required for scaling. | S | Caddy |
-| **55** | Deployment mechanism | How a new version reaches the host automatically after a merge, with an optional manual approval. | S | Pull script on the host |
-| **56** | Release strategy and rollback | How the old version is replaced, with or without downtime, and how to go back. | S, L (M2) | Blue/green |
-| **57** | Performance test environment | Where load tests run, documented with its limitations. | S | CI runner + performance stack on the host |
+| **#** | **Category** | **Required by** | **Tool** |
+| --- | --- | --- | --- |
+| **52** | Production host | S | Verryx_02 PC |
+| **53** | Container orchestration | S (Compose or compatible) | Docker Compose |
+| **54** | Reverse proxy and load balancer | S | Caddy |
+| **55** | Deployment mechanism | S | Pull script on the host |
+| **56** | Release strategy and rollback | S, L (M2) | Blue/green |
+| **57** | Performance test environment | S | CI runner + performance stack on the host |
 
 ## 52. Production host
 
