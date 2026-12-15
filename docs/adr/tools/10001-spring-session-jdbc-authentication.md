@@ -1,8 +1,8 @@
-# 4001. Keep logins as sessions in our database with Spring Security and Spring Session JDBC
+# 10001. Keep logins as sessions in our database with Spring Security and Spring Session JDBC
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#22 Authentication and sessions](../../tech-stack/04-features.md#22-authentication-and-sessions)
+- Categories: [#22 Authentication and sessions](../../tech-stack/10-features.md#22-authentication-and-sessions)
 
 ## Context
 

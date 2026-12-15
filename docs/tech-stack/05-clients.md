@@ -4,7 +4,7 @@
 
 | **#**  | **Category**            | **What it means for Order Up**                                               | **Required by** | **Tool** |
 | ------ | ----------------------- | ---------------------------------------------------------------------------- | --------------- | -------- |
-| **30** | Web app technology      | How the customer and staff web screens are built.                            | A, S            | React + TypeScript |
+| **30** | Web app technology      | How the customer and staff web screens are built.                            | A, S            | Thymeleaf + htmx |
 | **31** | Mobile platform         | Which phones the small-device app runs on.                                   | A, S            | Android only |
 | **32** | Mobile app technology   | How the mobile app is built.                                                 | S               | Kotlin + Jetpack Compose |
 | **33** | Mobile app distribution | How the installable package from the pipeline gets onto a phone or emulator. | S               | APK on GitHub Releases |
@@ -12,14 +12,14 @@
 ## 30. Web app technology
 
 | Option | Advantages | Disadvantages |
-| --- | --- | --- |
-| **React + TypeScript** | **Used by 41.5% of developers in the Stack Overflow 2026 survey, more than Angular, Vue or Vaadin; a single-page app in the browser that uses the same REST API as the mobile app. React's docs allow building without a framework when an app has constraints not well served by existing frameworks** | **Its own npm toolchain and build step, so a second ecosystem next to Java, and in our setup its own Docker image; the team has to adapt to JavaScript, TypeScript and React** |
-| Next.js (React framework) | The first framework React recommends for new apps | Built for full-stack web applications; our backend is already the Spring application, so its server features would duplicate it |
-| Thymeleaf + htmx | Stays in Java and Spring: a server-side Java template engine that Spring Boot configures automatically, with the templates inside the backend project, so web app and backend deploy as one | With htmx the server responds with HTML, not JSON, so the backend serves HTML for the web app besides the JSON API for the mobile app |
-| Angular or Vue | Can use the same REST API as the mobile app: Angular has a client HTTP API for talking to the backend; Vue builds single-page apps like React | Less used than React, 16.0% and 17.2%; both need Node.js and npm, the same second ecosystem as React |
-| Vaadin Flow | Whole interface written in Java | Not in the survey's list; its own browser-test tool, TestBench, needs a commercial subscription |
+|---|---|---|
+| **Thymeleaf + htmx** | **Stays in Java and Spring. Spring Boot configures Thymeleaf automatically, with the templates inside the backend project, so the web app and backend deploy as one. No separate frontend build process is needed.** | **With htmx, the server responds with HTML, so the backend serves HTML for the web app besides the JSON API for the mobile app.** |
+| React + TypeScript | A single-page app in the browser that uses the same REST API as the mobile app. | In our proposed setup, it requires a separate npm build, frontend unit tests and coverage reporting, a separate Docker image and additional CSRF configuration. The team has no previous experience with React. |
+| Angular or Vue | Both can use the same REST API as the mobile app. | Typical setups introduce a separate frontend build process. |
+| Next.js (React framework) | One of the frameworks React recommends for new apps. | Built for full-stack web applications. Our backend is already the Spring application, so we do not need its additional server-side features. |
+| Vaadin Flow | The whole interface can be written in Java. | Depends on Vaadin-specific UI components. Its own browser testing tool, TestBench, requires a commercial licence. |
 
-**Decision: React + TypeScript.** See [ADR 5001](../adr/tools/5001-react-typescript-web-app.md).
+**Decision: Thymeleaf + htmx.** See [ADR 5001](../adr/tools/5001-thymeleaf-htmx-web-app.md).
 
 ## 31. Mobile platform
 
@@ -34,9 +34,9 @@
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Kotlin + Jetpack Compose** | **Android's recommended modern toolkit for building native UI** | **No code shared with the React web app; the team has to adapt to Kotlin and Compose** |
-| Flutter | Apps for several platforms from a single codebase | Written in Dart, a third language next to Java and TypeScript |
-| React Native | Builds native Android apps using React, the same library as our web app | Android's own recommendation for native UI is Jetpack Compose |
+| **Kotlin + Jetpack Compose** | **Android's recommended modern toolkit for building native UI** | **The team has to adapt to Kotlin and Compose** |
+| Flutter | Apps for several platforms from a single codebase | Requires Dart in addition to Java |
+| React Native | Builds native Android apps using React | Introduces Node.js as an additional development dependency |
 
 **Decision: Kotlin + Jetpack Compose.** See [ADR 5002](../adr/tools/5002-android-kotlin-compose-mobile-app.md).
 

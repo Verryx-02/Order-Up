@@ -40,13 +40,13 @@ We propose one stack that can run in our Docker deployment and shows metrics, re
 | **60: Grafana with Grafana-managed alerts** | **Prometheus and Loki are built-in data sources. Ready-made Spring Boot dashboards to import. Built-in alerting sends emails without an extra container.** | **One more container. Email requires SMTP. Alerts stop if Grafana is down.** |
 | 60: Prometheus rules + Alertmanager | Alerts keep working even if Grafana is down. | One more container and more setup (configure Alertmanager, connect Prometheus to it and write rules in Prometheus). |
 | 60: Prometheus web interface | Built into Prometheus, no extra container. Any query can be shown as a table or a graph. | Meant for ad-hoc queries and debugging. No shared dashboards or alert emails from the web page itself. |
-| **61: cAdvisor** | **Per-container CPU and memory in Prometheus format, shown in Grafana next to the response times.** | **One more container with privileged access and host mounts. Setup problems were reported with older versions on Docker Desktop under WSL2.** |
+| **61: cAdvisor** | **Per-container CPU and memory in Prometheus format, shown in Grafana next to the response times.** | **One more container. The standard Docker setup uses privileged access and host mounts. Setup problems were reported with older versions on Docker Desktop under WSL2.** |
 | 61: Telegraf (fallback) | Reads container metrics via the Docker API and exposes them to Prometheus. | We must configure Docker input and Prometheus output plugins. |
 | 61: Alloy with cAdvisor | One Alloy instance can collect logs and container metrics, saving a container. | Requires Alloy earlier and extra configuration to forward metrics. Both depend on Alloy. The cAdvisor component runs only on Linux. |
 | 61: Beszel | Lightweight. Per-container CPU, memory and network history. Built-in alerts. | Two containers (hub and agent). The community Beszel Metrics Exporter adds a third for Prometheus and may break after Beszel updates. |
 | 61: Node Exporter | Detailed metrics of the whole Linux host. | No per-container numbers. With access to the WSL2 host, it measures the Linux environment, not the whole Windows PC. |
 | 61: docker stats by hand | Built into Docker, no setup. Per-container CPU, memory, network and disk use. | Shows only current values (live or one snapshot). No recorded history for the performance report. |
-| **62: Loki + Grafana Alloy** | **Logs kept after containers are replaced. Built into Grafana, next to the metrics, without a plugin.** | **Two more containers. Loki indexes labels rather than log text, so text searches may be slower. Alloy needs access to the Docker socket.** |
+| **62: Loki + Grafana Alloy** | **Logs kept after containers are replaced. Built into Grafana, next to the metrics, without a plugin.** | **Two more containers. Loki indexes labels rather than log text, so text searches may be slower. Restricting Alloy's access to the Docker API requires additional configuration.** |
 | 62: VictoriaLogs | Full-text search. Uses less RAM and disk than Loki according to its makers' benchmarks. | Grafana needs a plugin for VictoriaLogs. |
 | 62: Dozzle | Lightweight web view of all container logs, live, with filters. One container. | Stores no logs of its own. History depends on what Docker keeps. |
 | 62: Docker logs | No setup, no extra container. Can filter by time. | No independent archive. We must collect and search the available logs across backend copies ourselves. |
@@ -58,6 +58,7 @@ We propose one stack that can run in our Docker deployment and shows metrics, re
 - (58) Percentile histograms are enabled for HTTP requests, so Grafana shows response-time distributions (p50, p95, p99) for the performance report.
 - (59) Prometheus keeps data for 15 days by default. We set retention to cover the first demonstration through the February 2027 interviews and store the data outside the container.
 - (60) Grafana's dashboards and data sources are stored as files in the repository. We must configure SMTP and the test mailbox for email alerts.
-- (61) cAdvisor is tested on the real host early. If it does not report CPU and memory per container under WSL2, Telegraf is the fallback.
+- (61) We test cAdvisor early on the production host to verify whether it can report CPU and memory per container under WSL2 without privileged mode or direct Docker socket access. If not, we evaluate Telegraf as a fallback.
 - (62) Loki does not delete old logs by default. We store them outside the container and set retention to cover the same period as Prometheus.
 - (62) Loki and Alloy bring the number of monitoring containers from three to five for Milestone 2. They share CPU, memory and disk space with Order Up.
+- (62) We will test collecting container logs through a restricted Docker socket proxy, without giving Alloy direct access to the Docker socket.

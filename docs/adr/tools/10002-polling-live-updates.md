@@ -1,8 +1,8 @@
-# 4002. Deliver live updates by polling
+# 10002. Deliver live updates by polling
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#23 Live updates](../../tech-stack/04-features.md#23-live-updates)
+- Categories: [#23 Live updates](../../tech-stack/10-features.md#23-live-updates)
 
 ## Context
 
@@ -24,7 +24,7 @@ Its price is a delay of a few seconds, which is acceptable because no requiremen
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Polling every few seconds** | **Every backend copy can answer, because the state comes from the database; no broadcast, no extra container, no extra library; normal short requests, so no browser connection limit; tested like any other request** | **A delay of a few seconds; more requests than strictly needed, also when nothing has changed** |
+| **Polling every few seconds** | **Every backend copy can answer, because the state comes from the database; no broadcast, no extra container, no extra library; normal short requests, without keeping a connection occupied between updates; tested like any other request** | **A delay of a few seconds; more requests than strictly needed, also when nothing has changed** |
 | SSE + PostgreSQL LISTEN/NOTIFY | Changes arrive immediately; no extra container; browsers reconnect by themselves | Needs a broadcast between backend copies, which we must write ourselves with the database's NOTIFY, with little help from the Java driver; the mobile app needs an extra SSE library (add-on code); without HTTP/2 a browser keeps at most 6 SSE connections open to one website across all its tabs; changes sent while an app is disconnected are missed, so it must reload the state after reconnecting (our conclusion) |
 | SSE + Redis | Changes arrive immediately; Redis passes the changes between backend copies | Extra container (a Redis server); the mobile app needs an extra SSE library; the same 6-connection browser limit |
 | WebSocket (STOMP) + message broker | Changes arrive immediately; messages in both directions (not needed by us) | Needs a message broker (a separate program that delivers messages to the right receivers): Spring's built-in one keeps its subscriptions in memory and "is not suitable for clustering", that is, for several copies of our app, so we would need an external broker such as RabbitMQ, an extra container; the most complex option |

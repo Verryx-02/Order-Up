@@ -1,8 +1,8 @@
-# 4004. Catch test emails with Mailpit
+# 10004. Catch test emails with Mailpit
 
 - Status: accepted
 - Date: 2026-12-13
-- Categories: [#29 Test mailbox](../../tech-stack/04-features.md#29-test-mailbox)
+- Categories: [#29 Test mailbox](../../tech-stack/10-features.md#29-test-mailbox)
 
 ## Context
 

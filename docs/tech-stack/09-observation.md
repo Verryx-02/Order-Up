@@ -46,7 +46,7 @@
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **cAdvisor** | **Per-container CPU and memory in Prometheus format, shown in Grafana next to the response times.** | **One more container with privileged access and host mounts. Setup problems were reported with older versions on Docker Desktop under WSL2.** |
+| **cAdvisor** | **Per-container CPU and memory in Prometheus format, shown in Grafana next to the response times.** | **One more container. The standard Docker setup uses privileged access and host mounts. Setup problems were reported with older versions on Docker Desktop under WSL2.** |
 | Telegraf (fallback) | Reads container metrics via the Docker API and exposes them to Prometheus. | We must configure Docker input and Prometheus output plugins. |
 | Alloy with cAdvisor | One Alloy instance can collect logs and container metrics, saving a container. | Requires Alloy earlier and extra configuration to forward metrics. Both depend on Alloy. The cAdvisor component runs only on Linux. |
 | Beszel | Lightweight. Per-container CPU, memory and network history. Built-in alerts. | Two containers (hub and agent). The community Beszel Metrics Exporter adds a third for Prometheus and may break after Beszel updates. |
@@ -61,7 +61,7 @@
 | --- | --- | --- |
 | Grafana Cloud (free tier) | No storage or dashboards to run ourselves. A local agent pushes the data out, so no inbound ports are needed. | 14-day retention on the free tier is too short for the February interviews. Separate account. Data leaves the machine. |
 | SigNoz or OpenObserve | Metrics, logs and traces in one product, with dashboards and alerts in one interface. | SigNoz needs ClickHouse and at least 4 GB allocated to Docker. Its Windows guide specifies native Docker Engine in WSL2. For OpenObserve logs in Grafana, we would install an extra plugin. |
-| **Loki + Grafana Alloy** | **Logs kept after containers are replaced. Built into Grafana, next to the metrics, without a plugin.** | **Two more containers. Loki indexes labels rather than log text, so text searches may be slower. Alloy needs access to the Docker socket.** |
+| **Loki + Grafana Alloy** | **Logs kept after containers are replaced. Built into Grafana, next to the metrics, without a plugin.** | **Two more containers. Loki indexes labels rather than log text, so text searches may be slower. Restricting Alloy's access to the Docker API requires additional configuration.** |
 | VictoriaLogs | Full-text search. Uses less RAM and disk than Loki according to its makers' benchmarks. | Grafana needs a plugin for VictoriaLogs. |
 | Dozzle | Lightweight web view of all container logs, live, with filters. One container. | Stores no logs of its own. History depends on what Docker keeps. |
 | Docker logs | No setup, no extra container. Can filter by time. | No independent archive. We must collect and search the available logs across backend copies ourselves. |

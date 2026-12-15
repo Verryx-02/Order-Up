@@ -1,8 +1,8 @@
-# 4003. Take online payments through the Stripe sandbox, tested with Mockito
+# 10003. Take online payments through the Stripe sandbox, tested with Mockito
 
 - Status: accepted
 - Date: 2026-12-13
-- Categories: [#28 Payment simulation](../../tech-stack/04-features.md#28-payment-simulation)
+- Categories: [#28 Payment simulation](../../tech-stack/10-features.md#28-payment-simulation)
 
 ## Context
 
