@@ -31,7 +31,7 @@
 
 ## 54. Reverse proxy and load balancer
 
-For the scaling demo the backend service must not publish a fixed host port: only the proxy is reachable from outside, and it forwards requests to the backend copies.
+For the scaling demo the backend service must not publish a fixed host port: only the proxy is reachable from outside, and it forwards requests to the web app and to the backend copies.
 
 On a local network HTTPS is optional: the Android emulator can call plain HTTP if the app allows it in its network security configuration.
 

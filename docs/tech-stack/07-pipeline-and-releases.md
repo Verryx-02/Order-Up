@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | **Dockerfile (multi-stage)** | **Every step visible; standard; same approach for the web app image** | **You write and maintain it** |
 | Spring Boot buildpacks (`spring-boot:build-image`) | No Dockerfile; sensible defaults | Less control; needs a Docker daemon; slow first build |
-| Jib | No Docker daemon needed; fast layered builds | Java only, so the web app image needs another method |
+| Jib | No Docker daemon needed; fast layered builds | Less common than a Dockerfile; another Maven plugin to learn |
 
 **Decision: multi-stage Dockerfiles**, one per deployed service (backend and web app).
 
@@ -57,7 +57,7 @@
 | **Dependabot** | **Built into GitHub; free for private repositories too** | **One pull request per dependency unless grouped** |
 | Renovate | Very configurable; groups updates | Extra app and configuration to learn |
 
-**Decision: Dependabot** for Maven, Gradle, npm (if the web app uses it), Docker and GitHub Actions.
+**Decision: Dependabot** for Maven, Gradle, Docker and GitHub Actions.
 
 ## 50. Secret scanning
 

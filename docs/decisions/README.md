@@ -15,9 +15,10 @@ It answers the question "why is it like this?"
 | Record | What goes there | Folder |
 | --- | --- | --- |
 | Architecture Decision Record (ADR) | How the system is structured: architectural style, modules, communication, data | [adr/](adr/) |
-| Tool Decision Record (TDR) | Which tools we use | [tdr/](tdr/) |
+| Tool Decision Record (TDR) | Which tools we use, and how we build, test and release with them | [tdr/](tdr/) |
 
-If the decision would still make sense after replacing the tool, it is an ADR.
+An ADR describes the structure: the parts of the system and how they communicate.
+Every other choice, about tools, hosting or the way we build, test and release, is a TDR.
 For example, "deliver live updates by polling" is an ADR, "use Caddy as reverse proxy" is a TDR.
 
 The overview of all the tools is in the [technical stack](../tech-stack/README.md).

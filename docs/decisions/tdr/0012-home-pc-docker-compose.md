@@ -52,4 +52,4 @@ Container orchestration:
 
 - The system is available only while the PC is on. 
 - Application data lives in named Docker volumes, so it survives container replacement.
-- The backend publishes no host port: the reverse proxy ([TDR 0013](0013-caddy-reverse-proxy.md)) is the single entry point.
+- The backend and the web app publish no host port: the reverse proxy ([TDR 0013](0013-caddy-reverse-proxy.md)) is the single entry point.

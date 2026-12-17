@@ -42,7 +42,7 @@ We use an external provider, because that is what the system we build will actua
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | **Spring AI tools** | **Run inside the backend and call the other modules' public APIs; tools, prompt and validator ship and are evaluated together; plain Spring beans, easy to unit test; can later be exposed through Spring AI's MCP server starter** | **Changing a tool means redeploying the backend; only our own assistant can use the tools** |
-| Spring MCP server | New or changed tools without redeploying the chat agent; tools reusable by other agents and clients | Microservice architecture: second deployable, pipeline and service-to-service authentication; Easy to break components boundaries (from the exagonal architecture), e.g. by reading the database directly and duplicating the availability rule; tool changes reach the assistant without running the evaluation |
+| Spring MCP server | New or changed tools without redeploying the chat agent; tools reusable by other agents and clients | Microservice architecture: second deployable, pipeline and service-to-service authentication; Easy to break components boundaries (from the hexagonal architecture), e.g. by reading the database directly and duplicating the availability rule; tool changes reach the assistant without running the evaluation |
 
 **Decision: Spring AI tools.** See [ADR 0005](../decisions/adr/0005-assistant-tools-in-backend.md). Reasons:
 
