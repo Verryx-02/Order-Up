@@ -1,8 +1,8 @@
-# 2002. Hexagonal architecture inside every module
+# 0002. Hexagonal architecture inside every module
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#9.b Code architecture](../../tech-stack/02-backend-architecture.md#9b-code-architecture)
+- Categories: [#9.b Code architecture](../../tech-stack/02-backend.md#9b-code-architecture)
 
 ## Context
 

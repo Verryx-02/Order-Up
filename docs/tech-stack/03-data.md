@@ -38,7 +38,7 @@ A common mix: JPA for ordinary data, plain SQL for the stock and capacity reserv
 
 How the pieces fit: JPA is the specification (annotations such as `@Entity` and `@Version`), Hibernate is the library that implements it, and Spring Data JPA adds repository interfaces on top. One dependency, `spring-boot-starter-data-jpa`, brings in both; none of them replaces PostgreSQL.
 
-Concurrency: ACID transactions alone do not prevent lost updates under PostgreSQL's default Read Committed level. We use optimistic locking (`@Version`) on orders, order lines and table status; database constraints everywhere; `SELECT … FOR UPDATE` for the stock and capacity reservation; and `@Transactional` on service methods.
+Concurrency: ACID transactions alone do not prevent lost updates under PostgreSQL's default Read Committed level. We use optimistic locking (`@Version`) on orders, order lines and table status; database constraints everywhere; `SELECT … FOR UPDATE` for the stock and capacity reservation; and `@Transactional` on service methods. See [ADR 0004](../decisions/adr/0004-concurrency-control.md).
 
 ## 19. Schema migrations
 
@@ -59,7 +59,7 @@ With either tool, migrations must stay compatible with the previous application 
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| S3-compatible storage container (Garage, SeaweedFS) | Standard S3 interface; scales well | One more service to run and learn |
+| **S3-compatible storage container (Garage, SeaweedFS)** | Standard S3 interface; scales well | One more service to run and learn |
 | In PostgreSQL (binary column) | No extra service; included in database backups; every backend copy sees the photos | The database grows; images are served through the application |
 | Shared Docker volume on disk | Plain files; fast | Every backend copy must mount the same volume; needs its own backup |
 | Fixed images in the repository | Trivial | Managers cannot upload photos for new dishes |

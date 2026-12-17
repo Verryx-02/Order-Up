@@ -1,4 +1,4 @@
-# 8001. Deploy on a team member's home PC with Docker Compose
+# 0012. Deploy on a team member's home PC with Docker Compose
 
 - Status: accepted
 - Date: 2026-12-12
@@ -28,7 +28,7 @@ We deploy on that PC with Docker Compose. Order Up runs as its own Docker Compos
 Manual scaling uses `docker compose up --scale backend=N`.
 
 The PC is free, powerful and allowed by the course.  
-Releases without downtime are the deployment script's job ([ADR 8003](8003-pull-based-deployment-blue-green.md)).
+Releases without downtime are the deployment script's job ([TDR 0014](0014-pull-based-deployment-blue-green.md)).
 
 ## Alternatives considered
 
@@ -52,4 +52,4 @@ Container orchestration:
 
 - The system is available only while the PC is on. 
 - Application data lives in named Docker volumes, so it survives container replacement.
-- The backend publishes no host port: the reverse proxy ([ADR 8002](8002-caddy-reverse-proxy.md)) is the single entry point.
+- The backend publishes no host port: the reverse proxy ([TDR 0013](0013-caddy-reverse-proxy.md)) is the single entry point.

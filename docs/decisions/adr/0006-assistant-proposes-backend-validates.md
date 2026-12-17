@@ -1,4 +1,4 @@
-# 4002. The menu assistant proposes, the backend validates, the customer confirms
+# 0006. The menu assistant proposes, the backend validates, the customer confirms
 
 - Status: accepted
 - Date: 2026-12-13
@@ -6,7 +6,7 @@
 
 ## Context
 
-The menu assistant must propose only meals that fit recipe quantities, prices, available stock and dietary constraints. It must never invent dishes, substitutions or stock levels, never infer allergen safety from a dish name or missing information, and must ask for confirmation before adding items to the cart ([requirements](../../requirements.md)). Tools ([ADR 4001](4001-assistant-tools-in-backend.md)) give the model the real data, but the model can still misread it, and an instruction in the prompt is no guarantee.
+The menu assistant must propose only meals that fit recipe quantities, prices, available stock and dietary constraints. It must never invent dishes, substitutions or stock levels, never infer allergen safety from a dish name or missing information, and must ask for confirmation before adding items to the cart ([requirements](../../requirements.md)). Tools ([ADR 0005](0005-assistant-tools-in-backend.md)) give the model the real data, but the model can still misread it, and an instruction in the prompt is no guarantee.
 
 What matters most is enforcing these rules with code that gives the same result every time, since a wrong allergen answer can hurt a customer, and showing the same proposals in the web and Android apps.
 

@@ -1,8 +1,8 @@
-# 2001. Modular monolith as the system architecture
+# 0001. Modular monolith as the system architecture
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#9.a System architecture](../../tech-stack/02-backend-architecture.md#9a-system-architecture)
+- Categories: [#9.a System architecture](../../tech-stack/02-backend.md#9a-system-architecture)
 
 ## Context
 

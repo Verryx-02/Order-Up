@@ -1,4 +1,4 @@
-# 6006. Analyse code with SonarQube Cloud and CodeQL, gated by "Sonar way"
+# 0010. Analyse code with SonarQube Cloud and CodeQL, gated by "Sonar way"
 
 - Status: accepted
 - Date: 2026-12-12
@@ -12,7 +12,7 @@ Complementary tools may cover other languages or subprojects, and exclusions mus
 Our situation:
 
 - three components in one repository: a Java backend, a web app and a Kotlin Android app;
-- the repository is public ([ADR 1002](1002-public-repository.md));
+- the repository is public ([TDR 0002](0002-public-repository.md));
 - SonarQube Cloud's free plan has no custom quality gates and analyses only pull requests that target the main branch;
 - SonarQube Community Build, the self-hosted edition, does not analyse pull requests.
 

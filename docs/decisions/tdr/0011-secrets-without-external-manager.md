@@ -1,4 +1,4 @@
-# 7001. Keep secrets in GitHub Actions and in Docker Compose secret files
+# 0011. Keep secrets in GitHub Actions and in Docker Compose secret files
 
 - Status: accepted
 - Date: 2026-12-12
@@ -15,9 +15,9 @@ Order Up needs secrets:
 
 Our situation:
 
-- the repository is public ([ADR 1002](1002-public-repository.md));
-- the production host pulls each release itself ([ADR 8003](8003-pull-based-deployment-blue-green.md)), so no deployment job in GitHub needs production secrets;
-- the host is a home PC that also runs personal services ([ADR 8001](8001-home-pc-docker-compose.md)).
+- the repository is public ([TDR 0002](0002-public-repository.md));
+- the production host pulls each release itself ([TDR 0014](0014-pull-based-deployment-blue-green.md)), so no deployment job in GitHub needs production secrets;
+- the host is a home PC that also runs personal services ([TDR 0012](0012-home-pc-docker-compose.md)).
 
 What matters most in the choice:
 

@@ -1,0 +1,76 @@
+# Decision records
+
+This folder holds the decisions of Order Up that are expensive to change or that someone could reasonably question.
+
+A decision record is a short, versioned document about one significant decision:
+- the situation that required it,
+- what we decided,
+- which alternatives we considered,
+- what follows from the choice.
+
+It answers the question "why is it like this?"
+
+## ADR or TDR?
+
+| Record | What goes there | Folder |
+| --- | --- | --- |
+| Architecture Decision Record (ADR) | How the system is structured: architectural style, modules, communication, data | [adr/](adr/) |
+| Tool Decision Record (TDR) | Which tools we use | [tdr/](tdr/) |
+
+If the decision would still make sense after replacing the tool, it is an ADR.
+For example, "deliver live updates by polling" is an ADR, "use Caddy as reverse proxy" is a TDR.
+
+The overview of all the tools is in the [technical stack](../tech-stack/README.md).
+
+## When to write one
+
+One record holds one decision: categories that are decided together share a record.
+Choices fixed by the course, or with no real alternative, only need their row in the technical stack table.
+
+An accepted decision is never rewritten. If it changes, add a new record and mark the old one as replaced.
+
+## How to add one
+
+1. Copy the [template](#template) into a new file in `adr/` or `tdr/`, named `NNNN-short-title.md` in kebab-case.
+2. Take the next free number of that folder on `main`. Each folder has its own sequence, from `0001`.
+3. If another pull request with the same number is merged first, take the next number before merging yours.
+
+## How to keep references working
+
+- After the merge, the number and the file name never change. A replaced record stays in its folder.
+- Always cite a record with its prefix and a link, for example `[ADR 0001](adr/0001-modular-monolith.md)`.
+- If you rename or move any other file, update the links to it in the same pull request.
+
+## Template
+
+```markdown
+# NNNN. Title
+
+- Status: accepted | replaced by ADR NNNN or TDR NNNN
+- Date: YYYY-MM-DD
+- Categories: [#NN Category](../../tech-stack/0X-section.md#nn-category)
+
+## Context
+
+Describe the problem:
+
+- What must we solve? Which requirements does it come from (assignment, shared requirements, lectures)?
+- What matters most in the choice, for example simplicity, reliability, cost, team skills?
+- What limits our options, for example our stack, deadlines, course rules?
+
+## Decision
+
+We use / We build ... because ...
+
+## Alternatives considered
+
+Include the chosen option too.
+
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+|  |  |  |
+
+## Consequences
+
+What this choice forces us to do or to watch out for in Order Up.
+```

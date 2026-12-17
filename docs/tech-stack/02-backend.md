@@ -5,12 +5,12 @@
 | **9.a** | System architecture | S, L | Modular monolith |
 | **9.b** | Code architecture | S, L | Hexagonal (all modules) |
 | **10** | Backend language | S | Java |
-| **11** | Backend framework | S | Spring |
+| **11** | Backend framework | S | Spring Boot 4 |
 | **12** | Build tool | L, P | Maven (backend) |
 | **13** | Module boundary checks | L | Spring Modulith + ArchUnit |
 | **14** | API style | S | REST (JSON) |
 | **15** | API documentation | P |  |
-| **16** | Scheduled jobs |  | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
+| **16** | Scheduled jobs | A | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
 
 ## 9.a. System architecture
 
@@ -20,7 +20,7 @@
 | Modular monolith | One deployable; reserving ingredients and slot capacity together is a single database transaction; easy to test and deploy for a small team; lectures recommend "monolith first" | Module boundaries must be enforced by tools ([row 13](#13-module-boundary-checks)); the whole application scales as one unit |
 | Microservices | Each service deploys and scales on its own | Reserving stock and capacity across services needs a distributed protocol; many containers, pipelines and network failures; the course says they are not mandatory |
 
-**Decision: modular monolith.** Reasons:
+**Decision: modular monolith.** See [ADR 0001](../decisions/adr/0001-modular-monolith.md). Reasons:
 
 - **Easy to start.** One application and one deployment need far less organization than microservices, which matters on a tight schedule.
 - **Clean organization and maintainability.** Each module owns its logic and data and is reached only through its public API, so the codebase stays understandable and easier to change later than a plain monolith. The boundaries are enforced by tools ([row 13](#13-module-boundary-checks)).
@@ -39,7 +39,7 @@ How the code is organized *inside* each module of the modular monolith ([row 9.a
 | Layered (controller → service → repository) | Fewest files; the JPA entity can be the model; familiar from most tutorials | Business rules get mixed with Spring and JPA, so testing them usually needs Spring or a database; nothing stops the layers from leaking into each other |
 | Mixed (hexagonal for modules with rules, layered for plain data modules) | Saves boilerplate in modules that only store and show data | Two structures to learn and to check; "which style is this module?" debates; a layered module must be refactored once it gains rules |
 
-**Decision: hexagonal in every module.** Reasons:
+**Decision: hexagonal in every module.** See [ADR 0002](../decisions/adr/0002-hexagonal-architecture.md). Reasons:
 
 - **Almost every module has real business rules.** Ordering has slot capacity, order states and payment expiry; inventory has reserve, consume and release and ingredients shared across dishes. The menu is not plain data either: it has valid option combinations, computed prices, prices kept on submitted orders even if the menu changes, explicit allergen data, and dishes that become unorderable for the rest of the service period when their ingredients run out ([requirements](../requirements.md#menu-and-dishes)).
 - **Consistency.** One structure for the whole codebase means one set of ArchUnit rules ([row 13](#13-module-boundary-checks)) and no debate about which style a module uses.
@@ -71,7 +71,7 @@ Testing follows the same split: fast unit tests on the domain and the use cases 
 | Micronaut | Similar to Quarkus | Same as Quarkus |
 | Jakarta EE | Official Java standard | Heavier set-up; fewer ready integrations |
 
-**Decision: Spring Boot**, mainly for its ecosystem, which covers most of our needs with one consistent set of projects:
+**Decision: Spring Boot 4**, mainly for its ecosystem, which covers most of our needs with one consistent set of projects:
 
 - **Spring AI** for the conversational menu assistant (LLM provider calls and the MCP server). Quarkus has a comparable option (LangChain4j), but the rest of the ecosystem tips the balance.
 - **Spring Modulith** to verify that the modular monolith keeps its boundaries and to generate module diagrams ([row 13](#13-module-boundary-checks)).
@@ -119,7 +119,7 @@ Together they cover the lectures' requirement (cycle checks plus ArchUnit rules)
 | GraphQL | The client asks for exactly the data it needs | More complex security and caching; less familiar |
 | gRPC | Fast and strictly typed | Browsers cannot call it directly; too much for this project |
 
-**Decision: REST with JSON.** Reasons:
+**Decision: REST with JSON.** See [ADR 0003](../decisions/adr/0003-rest-api.md). Reasons:
 
 - **Both clients need the same data.** Per the requirements, the web app and the Android app show very similar screens, so GraphQL's main advantage (each client asks for exactly the fields it needs) brings little here.
 - **OpenAPI tooling.** REST lets us generate the API documentation and the client code for both apps from one OpenAPI spec ([row 15](#15-api-documentation)). GraphQL has its own code generators, but they do not fit that setup.

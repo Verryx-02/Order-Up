@@ -1,4 +1,4 @@
-# 8003. Deploy by pulling releases on the host, with blue/green switching
+# 0014. Deploy by pulling releases on the host, with blue/green switching
 
 - Status: accepted
 - Date: 2026-12-12
@@ -11,8 +11,8 @@ Milestone 2 asks for automatic deployment after a merge and a release strategy o
 
 Our situation:
 
-- the repository is public ([ADR 1002](1002-public-repository.md)), and GitHub recommends self-hosted runners only for private repositories, because a pull request from a fork could run code on the runner's machine;
-- the host is a home PC that also runs personal services ([ADR 8001](8001-home-pc-docker-compose.md));
+- the repository is public ([TDR 0002](0002-public-repository.md)), and GitHub recommends self-hosted runners only for private repositories, because a pull request from a fork could run code on the runner's machine;
+- the host is a home PC that also runs personal services ([TDR 0012](0012-home-pc-docker-compose.md));
 - images are published to GitHub Container Registry, and release-please opens a release pull request with the next version;
 - the backend copies share one PostgreSQL database.
 
@@ -25,7 +25,7 @@ What matters most in the choice:
 
 A script on the host checks GitHub Container Registry at a fixed interval and, when a new version appears, pulls its images and switches to it. Merging the release pull request opened by release-please is the manual approval.
 
-The switch is blue/green through Caddy ([ADR 8002](8002-caddy-reverse-proxy.md)):
+The switch is blue/green through Caddy ([TDR 0013](0013-caddy-reverse-proxy.md)):
 
 1. the new version starts next to the old one;
 2. Caddy moves the traffic once the new version's health check passes;

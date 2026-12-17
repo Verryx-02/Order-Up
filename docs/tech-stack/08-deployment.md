@@ -17,7 +17,7 @@
 | University server | Free; neutral; reachable by the teachers | Unknown whether one is offered; less control |
 | Cloud virtual machine | Always on; Linux; every teammate can reach it | Costs money (student credits may cover it); set-up work |
 
-**Decision: the Windows PC of a team member (Verryx_02)**, which also runs personal Docker services. Order Up runs as its own Compose project, with its own network and volumes, CPU and memory limits on every container, and only the proxy port open to the outside. See [ADR 8001](../adr/tools/8001-home-pc-docker-compose.md).
+**Decision: the Windows PC of a team member (Verryx_02)**, which also runs personal Docker services. Order Up runs as its own Compose project, with its own network and volumes, CPU and memory limits on every container, and only the proxy port open to the outside. See [TDR 0012](../decisions/tdr/0012-home-pc-docker-compose.md).
 
 ## 53. Container orchestration
 
@@ -27,7 +27,7 @@
 | Docker Swarm (`docker stack deploy` with the same Compose file) | Replicas, rolling updates, rollback and built-in load balancing | Few new features in years; Mirantis supports it to about 2030; extra concepts (services, stacks) |
 | Kubernetes (for example k3s) | Industry standard | Not required; far too heavy for this project |
 
-**Decision: Docker Compose.** See [ADR 8001](../adr/tools/8001-home-pc-docker-compose.md). 
+**Decision: Docker Compose.** See [TDR 0012](../decisions/tdr/0012-home-pc-docker-compose.md). 
 
 ## 54. Reverse proxy and load balancer
 
@@ -42,7 +42,7 @@ On a local network HTTPS is optional: the Android emulator can call plain HTTP i
 | Nginx | Best known; very fast | Does not notice new copies without extra settings or a reload; HTTPS set up by hand |
 | HAProxy | Excellent load balancer | More complex configuration |
 
-**Decision: Caddy**, with dynamic upstreams that re-resolve the backend service name. See [ADR 8002](../adr/tools/8002-caddy-reverse-proxy.md). 
+**Decision: Caddy**, with dynamic upstreams that re-resolve the backend service name. See [TDR 0013](../decisions/tdr/0013-caddy-reverse-proxy.md). 
 
 ## 55. Deployment mechanism
 
@@ -53,7 +53,7 @@ On a local network HTTPS is optional: the Android emulator can call plain HTTP i
 | GitHub-hosted runner that deploys over SSH | Standard; the host only needs SSH | SSH must be reachable from the internet; deploy key kept in secrets |
 | GitHub-hosted runner that joins a private Tailscale network and deploys over SSH | No public port on the host; deployment visible in the pipeline | Tailscale account; an auth key stored in GitHub secrets; an SSH server to set up on the host |
 
-**Decision: a script on the host pulls each new release.** It checks GitHub Container Registry at a fixed interval, pulls the images of a new version and starts the switch. See [ADR 8003](../adr/tools/8003-pull-based-deployment-blue-green.md).  
+**Decision: a script on the host pulls each new release.** It checks GitHub Container Registry at a fixed interval, pulls the images of a new version and starts the switch. See [TDR 0014](../decisions/tdr/0014-pull-based-deployment-blue-green.md).  
 Merging the release pull request opened by release-please is the manual approval.
 
 ## 56. Release strategy and rollback
@@ -65,7 +65,7 @@ Merging the release pull request opened by release-please is the manual approval
 | Rolling update across backend copies | No downtime; natural once you run several copies; built into Swarm, possible with Compose through a script or plugin | Old and new versions run side by side, so database and API changes must be backward compatible |
 | Canary (weighted routing in the proxy) | The new version is observed on a few users first, which fits "observed through telemetry" | Most complex; needs good metrics |
 
-**Decision: blue/green through Caddy.** The new version starts next to the old one, Caddy moves the traffic once the health check passes, and the old version stays up for a few minutes. Rollback moves the traffic back. After each switch, error rate and latency are compared per version, and a release that makes them worse is rolled back. Database migrations stay backward compatible with the previous version. A canary can be added later through Caddy's weighted round robin. See [ADR 8003](../adr/tools/8003-pull-based-deployment-blue-green.md).
+**Decision: blue/green through Caddy.** The new version starts next to the old one, Caddy moves the traffic once the health check passes, and the old version stays up for a few minutes. Rollback moves the traffic back. After each switch, error rate and latency are compared per version, and a release that makes them worse is rolled back. Database migrations stay backward compatible with the previous version. A canary can be added later through Caddy's weighted round robin. See [TDR 0014](../decisions/tdr/0014-pull-based-deployment-blue-green.md).
 
 ## 57. Performance test environment
 
@@ -78,5 +78,5 @@ Whatever the choice, the report must document the environment and its limits; fo
 | **The CI runner** | Fully automatic in the pipeline | Small, shared machine: numbers are not representative |
 | A separate machine | Does not disturb production | Different hardware from production |
 
-**Decision: two levels.** In the pipeline, a short Gatling run against the stack started on the CI runner, with loose thresholds, catches performance regressions. The numbers for the report, and the comparison before and after scaling, come from a second Compose stack on the production host, with its own data and the same limits as production, loaded by Gatling from a separate laptop on the same home network. See [ADR 6005](../adr/tools/6005-gatling-performance-tests.md).  
+**Decision: two levels.** In the pipeline, a short Gatling run against the stack started on the CI runner, with loose thresholds, catches performance regressions. The numbers for the report, and the comparison before and after scaling, come from a second Compose stack on the production host, with its own data and the same limits as production, loaded by Gatling from a separate laptop on the same home network. See [TDR 0009](../decisions/tdr/0009-gatling-performance-tests.md).  
 The report states the limits: the home network, and the other services on the same host, which are stopped during the measurements.

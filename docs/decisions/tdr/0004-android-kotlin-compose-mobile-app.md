@@ -1,4 +1,4 @@
-# 5002. Build the mobile app for Android with Kotlin and Jetpack Compose, delivered through GitHub Releases
+# 0004. Build the mobile app for Android with Kotlin and Jetpack Compose, delivered through GitHub Releases
 
 - Status: accepted
 - Date: 2026-12-13
@@ -36,5 +36,5 @@ GitHub Release, because each app version stays attached to its release tag. The 
 
 ## Consequences
 
-- iPhone users are not served; adding iOS later needs a new ADR.
+- iPhone users are not served; adding iOS later needs a new TDR.
 - The team has to adapt to Kotlin and Jetpack Compose.

@@ -1,4 +1,4 @@
-# 9001. Observe Order Up with Actuator, Prometheus, Grafana, cAdvisor and Loki
+# 0015. Observe Order Up with Actuator, Prometheus, Grafana, cAdvisor and Loki
 
 - Status: accepted
 - Date: 2026-12-12
@@ -14,7 +14,7 @@ We must be able to see how Order Up behaves while it runs, during the performanc
 - Good practice: when something fails, the logs of all backend copies must be searchable in one place.
 - What matters most: standard tools that work with Spring Boot and our Docker deployment and that we can explain in the project interviews, few extra containers, no costs and data kept at least until the February 2027 interviews.
 - Limits: we assume everything runs on one machine (Windows PC, Docker inside WSL2), shared with the application and, during load tests, with the load-testing tool.
-- Dependencies: this ADR depends on choices still being decided in other sections: the backend framework (category 11, proposed Spring Boot), the production host (category 52), the reverse proxy (category 54) and the test mailbox (category 29). If one changes, we must review this ADR.
+- Dependencies: this TDR depends on choices made in other sections: the backend framework (category 11, Spring Boot), the production host (category 52), the reverse proxy (category 54) and the test mailbox (category 29). If one changes, we must review this TDR.
 
 ## Decision
 

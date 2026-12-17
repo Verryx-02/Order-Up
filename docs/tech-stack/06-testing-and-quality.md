@@ -25,7 +25,7 @@ Spring Boot 4 ships JUnit 6, and Spring Framework 7 deprecates its JUnit 4 suppo
 | JUnit 4 + AssertJ | Android's default; PIT runs it without a plugin | No release since 2021; Spring deprecates `SpringRunner` and Testcontainers 2.0 dropped JUnit 4; no `@ParameterizedTest`, jqwik or Jazzer |
 | TestNG | Flexible grouping of tests | Not in Spring Boot's test starter; jqwik, Jazzer and ArchUnit's test support run on JUnit only |
 
-**Decision: JUnit 6 + AssertJ for the backend.** See [ADR 6001](../adr/tools/6001-junit6-assertj.md).
+**Decision: JUnit 6 + AssertJ for the backend.** See [TDR 0005](../decisions/tdr/0005-junit6-assertj.md).
 
 - PIT's JUnit plugin is not yet confirmed with JUnit 6 
 
@@ -47,7 +47,7 @@ Spring Boot 4 ships JUnit 6, and Spring Framework 7 deprecates its JUnit 4 suppo
 | In-memory database (H2) | Fast; no Docker | Behaves differently from PostgreSQL, especially locking, which gives false confidence |
 | One shared test database | Simple | Tests interfere with each other and depend on leftover data |
 
-**Decision: Testcontainers** (version managed by Spring Boot), with a real PostgreSQL (module `testcontainers-postgresql`) and Mailpit for the account-recovery emails. See [ADR 6002](../adr/tools/6002-testcontainers.md).  
+**Decision: Testcontainers** (version managed by Spring Boot), with a real PostgreSQL (module `testcontainers-postgresql`) and Mailpit for the account-recovery emails. See [TDR 0006](../decisions/tdr/0006-testcontainers.md).  
 Concurrent stock reservations must be tested against PostgreSQL's own locking.
 
 ## 38. Web end-to-end tests
@@ -58,7 +58,7 @@ Concurrent stock reservations must be tested against PostgreSQL's own locking.
 | Playwright for Java | Waits automatically (less flaky); records traces and videos for debugging; fast | Ships a Node.js driver inside the Java library and downloads its own browsers, which CI must install or cache; smaller Java community than Selenium |
 | REST Assured (API level, no browser) | Tests whole business workflows quickly | Does not test the screens; a complement, not a replacement |
 
-**Decision: Selenium WebDriver**, with the Page Object pattern. Page objects wait with explicit conditions (`WebDriverWait`), never with fixed pauses, so the tests do not depend on timing. See [ADR 6003](../adr/tools/6003-selenium-web-e2e.md).
+**Decision: Selenium WebDriver**, with the Page Object pattern. Page objects wait with explicit conditions (`WebDriverWait`), never with fixed pauses, so the tests do not depend on timing. See [TDR 0007](../decisions/tdr/0007-selenium-web-e2e.md).
 
 ## 39. Mobile end-to-end tests
 
@@ -70,7 +70,7 @@ A mobile end-to-end test starts the app on an Android emulator, goes through a w
 | Maestro | Open source (Apache 2.0); short, readable YAML flows; drives the app from the outside, like a user; waits automatically and tolerates delays | A separate tool and format to learn; less fine-grained control; selectors in YAML are not checked by the compiler, so a change to the screens breaks a flow only when it runs |
 | Appium 4 with the UiAutomator2 driver | Uses WebDriver, the protocol behind Selenium, so the tests can follow the same page-object style as the web tests | An Appium server and driver to install and run; slower and more prone to random failures |
 
-**Decision: Compose UI tests, with Espresso where needed.** See [ADR 6004](../adr/tools/6004-jetpack-compose-ui-tests.md).
+**Decision: Compose UI tests, with Espresso where needed.** See [TDR 0008](../decisions/tdr/0008-jetpack-compose-ui-tests.md).
 
 ## 40. Performance tests
 
@@ -83,7 +83,7 @@ The report must show response-time distributions, throughput, error rates and re
 | k6 | Live dashboard and HTML export; can send its metrics to Prometheus, next to the resource metrics; one lightweight binary | JavaScript or TypeScript, a language the backend does not use; not part of the Maven build; the Prometheus output is still experimental |
 | Locust | Distributed mode built in; web interface | Python, a third language; one CPU core per process, which competes with the application when both run on the same machine |
 
-**Decision: Gatling**, with scenarios in the backend's Maven build. Each performance target is written as a Gatling assertion, so a run that misses it fails. See [ADR 6005](../adr/tools/6005-gatling-performance-tests.md).  
+**Decision: Gatling**, with scenarios in the backend's Maven build. Each performance target is written as a Gatling assertion, so a run that misses it fails. See [TDR 0009](../decisions/tdr/0009-gatling-performance-tests.md).  
 Results before and after scaling are compared from the two HTML reports.
 
 ## 41. Code coverage
@@ -112,7 +112,7 @@ Results before and after scaling are compared from the two HTML reports.
 | Checkstyle + PMD + SpotBugs (Maven plugins) | Free; run in the build and can fail it | No single dashboard; Java only |
 | Android Lint or detekt (Kotlin), ESLint (TypeScript) | Tailored to each language | One tool per subproject |
 
-**Decision: SonarQube Cloud + GitHub CodeQL.** SonarQube Cloud analyses every pull request to `main` and imports the JaCoCo coverage; CodeQL adds security analysis. Both are free for a public repository. See [ADR 6006](../adr/tools/6006-static-analysis-and-quality-gate.md). 
+**Decision: SonarQube Cloud + GitHub CodeQL.** SonarQube Cloud analyses every pull request to `main` and imports the JaCoCo coverage; CodeQL adds security analysis. Both are free for a public repository. See [TDR 0010](../decisions/tdr/0010-static-analysis-and-quality-gate.md). 
 
 ## 44. Quality gate
 
@@ -123,7 +123,7 @@ Results before and after scaling are compared from the two HTML reports.
 | Own gate in the pipeline: minimum coverage (JaCoCo), mutation score (PIT) and zero PMD/SpotBugs violations as a required check | Free; defined and documented by you in the repository | You choose the thresholds; no single dashboard |
 | Default Sonar gate + own pipeline thresholds | Covers both views | Two places to look |
 
-**Decision: the SonarQube Cloud default gate ("Sonar way")**, documented with its conditions on new code: no new bugs, no new vulnerabilities, maintainability rating A, every new security hotspot reviewed, coverage of at least 80% and duplication of at most 3%. Coverage and duplication are not checked when fewer than 20 lines are new. See [ADR 6006](../adr/tools/6006-static-analysis-and-quality-gate.md).
+**Decision: the SonarQube Cloud default gate ("Sonar way")**, documented with its conditions on new code: no new bugs, no new vulnerabilities, maintainability rating A, every new security hotspot reviewed, coverage of at least 80% and duplication of at most 3%. Coverage and duplication are not checked when fewer than 20 lines are new. See [TDR 0010](../decisions/tdr/0010-static-analysis-and-quality-gate.md).
 
 - One SonarQube Cloud project per component (backend, web app, mobile app), each importing its own coverage report, because new code without a coverage report is expected to count as 0% and fail the gate.
 - The required checks on `main` are the CI jobs that run the analyses, one per component, each failing when its gate fails (`sonar.qualitygate.wait`, to be verified when the workflows are written). Separate job names avoid three checks sharing the name "SonarCloud Code Analysis".

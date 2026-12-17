@@ -1,4 +1,4 @@
-# 5001. Build the web app with Thymeleaf and htmx
+# 0003. Build the web app with Thymeleaf and htmx
 
 - Status: accepted
 - Date: 2026-12-13

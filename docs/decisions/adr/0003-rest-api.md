@@ -1,8 +1,8 @@
-# 2003. REST with JSON as the API style
+# 0003. REST with JSON as the API style
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#14 API style](../../tech-stack/02-backend-architecture.md#14-api-style)
+- Categories: [#14 API style](../../tech-stack/02-backend.md#14-api-style)
 
 ## Context
 

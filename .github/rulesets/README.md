@@ -1,7 +1,7 @@
 # Rulesets
 
 `main.json` is the ruleset that protects `main`. GitHub imports and exports it as plain JSON, which allows no comments, so it is explained here.  
-The decision behind it is [ADR 1001](../../docs/adr/tools/1001-branch-protection-rulesets.md).
+The decision behind it is [TDR 0001](../../docs/decisions/tdr/0001-branch-protection-rulesets.md).
 
 | Field | Value | Meaning |
 | --- | --- | --- |
@@ -20,5 +20,5 @@ The decision behind it is [ADR 1001](../../docs/adr/tools/1001-branch-protection
 | `required_review_thread_resolution` | `true` | All review conversations must be resolved |
 | `allowed_merge_methods` | `["squash"]` | Squash merge only: one commit per pull request on `main` |
 
-Required status checks are not in the ruleset yet: they are added once the CI workflows exist ([ADR 6006](../../docs/adr/tools/6006-static-analysis-and-quality-gate.md)).
+Required status checks are not in the ruleset yet: they are added once the CI workflows exist ([TDR 0010](../../docs/decisions/tdr/0010-static-analysis-and-quality-gate.md)).
 

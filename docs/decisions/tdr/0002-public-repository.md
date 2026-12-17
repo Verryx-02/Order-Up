@@ -1,4 +1,4 @@
-# 1002. Keep the repository public
+# 0002. Keep the repository public
 
 - Status: accepted
 - Date: 2026-12-12
@@ -34,4 +34,4 @@ We keep the repository public, because on GitHub Free only a public repository g
 ## Consequences
 
 - Nothing secret or personal goes into the repository: no passwords, keys, real customer data or personal details of the production host. 
-- [ADR 1001](1001-branch-protection-rulesets.md), [ADR 6006](6006-static-analysis-and-quality-gate.md) and secret scanning rely on the repository being public. If it ever becomes private, they must be reviewed.
+- [TDR 0001](0001-branch-protection-rulesets.md), [TDR 0010](0010-static-analysis-and-quality-gate.md) and secret scanning rely on the repository being public. If it ever becomes private, they must be reviewed.

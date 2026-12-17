@@ -1,4 +1,4 @@
-# 10001. Keep logins as sessions in our database with Spring Security and Spring Session JDBC
+# 0016. Keep logins as sessions in our database with Spring Security and Spring Session JDBC
 
 - Status: accepted
 - Date: 2026-12-12
@@ -13,7 +13,7 @@ Users log in from the web app and the Android app, and the backend must recognis
 - Good practice (OWASP): logout must end the session on the server, and the session must be renewed after a password or permission change; after a password change, the application should offer to end the user's other sessions (ASVS 3.3.3).
 - Background, two ways to remember a login: (1) a token: a signed pass the app sends with every request; the server stores nothing, but cannot take a token back before it expires. (2) a session: a record on the server, of which the app gets only a random ID (in a cookie); deleting the record ends the session on the server.
 - What matters most: logout ends the session on the server (good practice above), so a copied token or a removed staff role cannot keep working; every backend copy recognises the user; no extra container and no second login system.
-- Dependencies: the backend framework (category 11, proposed Spring Boot), the database (category 17, proposed PostgreSQL) and the client technologies (section 05).
+- Dependencies: the backend framework (category 11, Spring Boot), the database (category 17, PostgreSQL) and the client technologies (section 05).
 
 ## Decision
 

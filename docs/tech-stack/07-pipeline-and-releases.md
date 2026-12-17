@@ -79,7 +79,7 @@
 | Self-hosted secret manager (OpenBao, the open-source fork of Vault) | Audit log; short-lived database credentials | Ours to run, unseal and back up, on the same machine it protects |
 
 
-**Decision: no external secret manager.** Production secrets never reach GitHub, because the server pulls each release itself. See [ADR 7001](../adr/tools/7001-secrets-without-external-manager.md).
+**Decision: no external secret manager.** Production secrets never reach GitHub, because the server pulls each release itself. See [TDR 0011](../decisions/tdr/0011-secrets-without-external-manager.md).
 
 - On the server: Compose secrets read from files in a folder outside the repository, readable only by the account of the server's owner. Containers see them under `/run/secrets/`; Spring Boot reads them with `spring.config.import=configtree:/run/secrets/` and PostgreSQL with `POSTGRES_PASSWORD_FILE`. They are never passed as environment variables.
 - In the pipeline: GitHub Actions repository secrets, limited to what the jobs need, such as the SonarQube Cloud token and the Android signing key. GitHub does not pass them to workflows triggered by pull requests from forks.

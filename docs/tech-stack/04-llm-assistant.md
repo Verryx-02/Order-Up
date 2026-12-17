@@ -1,4 +1,4 @@
-# Features
+# LLM assistant
 
 | **#** | **Category** | **Required by** | **Tool** |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 **Decision: Spring AI.** Reasons:
 
-- **Same ecosystem as the backend.** The [backend framework](02-backend-architecture.md#11-backend-framework) is Spring Boot, and Spring AI follows its conventions (auto-configuration, beans, properties), so the assistant code looks like the rest of the code base.
+- **Same ecosystem as the backend.** The [backend framework](02-backend.md#11-backend-framework) is Spring Boot, and Spring AI follows its conventions (auto-configuration, beans, properties), so the assistant code looks like the rest of the code base.
 - **Tool calling and structured output.** The model asks our code for dishes and stock ([row 26](#26-llm-actuators)) and returns a structured proposal, which the backend validates before the customer confirms it.
 - **Providers behind one interface.** Switching provider, or moving to a self-hosted model ([row 25](#25-llm-provider)), is a configuration change.
 - **Built-in evaluators** for the secondary check on explanations ([row 27](#27-llm-evaluation)).
@@ -44,13 +44,13 @@ We use an external provider, because that is what the system we build will actua
 | **Spring AI tools** | **Run inside the backend and call the other modules' public APIs; tools, prompt and validator ship and are evaluated together; plain Spring beans, easy to unit test; can later be exposed through Spring AI's MCP server starter** | **Changing a tool means redeploying the backend; only our own assistant can use the tools** |
 | Spring MCP server | New or changed tools without redeploying the chat agent; tools reusable by other agents and clients | Microservice architecture: second deployable, pipeline and service-to-service authentication; Easy to break components boundaries (from the exagonal architecture), e.g. by reading the database directly and duplicating the availability rule; tool changes reach the assistant without running the evaluation |
 
-**Decision: Spring AI tools.** Reasons:
+**Decision: Spring AI tools.** See [ADR 0005](../decisions/adr/0005-assistant-tools-in-backend.md). Reasons:
 
-- **Keeps the modular monolith.** The tools live in the assistant module and call only the other modules' public APIs, which the [module boundary checks](02-backend-architecture.md#13-module-boundary-checks) verify. A separate MCP server would be a second deployable: in effect the microservice extraction that the [architectural style](02-backend-architecture.md#9-architectural-style) leaves for later.
+- **Keeps the modular monolith.** The tools live in the assistant module and call only the other modules' public APIs, which the [module boundary checks](02-backend.md#13-module-boundary-checks) verify. A separate MCP server would be a second deployable: in effect the microservice extraction that the [architectural style](02-backend.md#9a-system-architecture) leaves for later.
 - **One implementation of availability.** Stock after existing reservations is computed only by the stock module; nothing duplicates the rule or reads its tables directly.
 - **Tool changes go through the evaluation.** Tool names and descriptions steer the model, so they ship with the prompt and the validator, and every change runs the golden set ([row 27](#27-llm-evaluation)).
 - **Easy to test.** Tools are plain Spring beans, tested with a mocked chat model on every pull request.
-- **Read-only tools.** No tool changes data. Adding to the cart is a normal cart API call made by the client after the customer confirms the proposal, which is how the assistant meets the confirmation requirement ([ADR 4002](../adr/architecture/4002-assistant-proposes-backend-validates.md)).
+- **Read-only tools.** No tool changes data. Adding to the cart is a normal cart API call made by the client after the customer confirms the proposal, which is how the assistant meets the confirmation requirement ([ADR 0006](../decisions/adr/0006-assistant-proposes-backend-validates.md)).
 
 We revisit this if a second consumer (another agent or an external client) needs the tools: Spring AI can expose the same tool beans as an MCP server.
 
