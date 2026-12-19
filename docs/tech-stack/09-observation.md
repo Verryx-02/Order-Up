@@ -13,7 +13,7 @@
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | **Spring Boot Actuator + Micrometer** | **Built into Spring Boot, which configures Micrometer automatically. With the registry available, one line of code increments the order counter.** | **Works only with Spring Boot. The Prometheus endpoint must be enabled and exposed internally.** |
-| OpenTelemetry | Vendor-neutral. Covers metrics, traces and logs across services in several languages. | More setup and concepts. Spring Boot's own OTLP metrics export still uses Micrometer. We have little need for tracing across services in a single Java monolith. |
+| OpenTelemetry | Vendor-neutral. Covers metrics, traces and logs across services in several languages. | More setup and concepts. Spring Boot's own OTLP metrics export still uses Micrometer. We have little need for tracing with only two Java applications. |
 
 **Decision: Spring Boot Actuator + Micrometer.** See [TDR 0015](../decisions/tdr/0015-prometheus-grafana-loki-observation.md).
 

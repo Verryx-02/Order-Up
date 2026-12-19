@@ -12,7 +12,7 @@
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | **Thymeleaf + htmx** | **Stays in Java and Spring, and Spring Boot configures Thymeleaf automatically. No separate frontend build process is needed.** | **The web app is a second Spring Boot application to run, and each page needs a call to the backend.** |
-| Thymeleaf + htmx inside the backend | One application and one Docker image; the login needs no extra step. | The shared requirements list the backend and the web application as separate components (p. 2). The two could not be released or scaled separately. |
+| Thymeleaf + htmx inside the backend | One application and one Docker image; the login needs no extra step. | Pages and business rules share one application, so they are easier to mix. The two could not be released or scaled separately. |
 | React + TypeScript | A single-page app in the browser that uses the same REST API as the mobile app. | In our proposed setup, it requires a separate npm build, frontend unit tests and coverage reporting, and additional CSRF configuration. The team has no previous experience with React. |
 | Angular or Vue | Both can use the same REST API as the mobile app. | Typical setups introduce a separate frontend build process. |
 | Next.js (React framework) | One of the frameworks React recommends for new apps. | Built for full-stack web applications. Our backend is already the Spring application, so we do not need its additional server-side features. |

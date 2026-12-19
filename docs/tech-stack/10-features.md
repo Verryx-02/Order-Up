@@ -11,7 +11,7 @@
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Spring Security + Spring Session JDBC** | **Ends the session on the server; every backend copy finds the session; uses the database we already have, so no new database or container** | **One database lookup per request; Android app must keep the session cookie and fetch a CSRF token; we write the password-reset flow** |
+| **Spring Security + Spring Session JDBC** | **Ends the session on the server; every backend copy finds the session; uses the database we already have, so no new database or container** | **One database lookup per request; the web app must forward the session cookie and the CSRF token; the Android app must keep the session cookie and fetch a CSRF token; we write the password-reset flow** |
 | Spring Security + JWT tokens | Nothing stored on the server; any copy accepts the token; no CSRF handling on Android (our reasoning: the app adds the token itself, so no browser sends it automatically) | A token works until it expires; to end logins on the server, the server must keep a list of cancelled tokens and check it on every request ("JWT denylist"), so it stores login data after all |
 | Keycloak (separate login server) | Login pages, reset emails and roles ready-made | A second system and container to run and configure; staff roles live in Keycloak, so our backend must call Keycloak to change them |
 | Sticky sessions at the reverse proxy | Each backend copy keeps its own sessions in memory; nothing shared needed | The reverse proxy always sends a user to the same backend copy. Our conclusion: when that copy is stopped, its users are logged out |

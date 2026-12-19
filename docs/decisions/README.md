@@ -2,7 +2,7 @@
 
 This folder holds the decisions of Order Up that are expensive to change or that someone could reasonably question.
 
-A decision record is a short, versioned document about one significant decision:
+A decision record is a short document about one significant decision:
 - the situation that required it,
 - what we decided,
 - which alternatives we considered,
@@ -28,7 +28,13 @@ The overview of all the tools is in the [technical stack](../tech-stack/README.m
 One record holds one decision: categories that are decided together share a record.
 Choices fixed by the course, or with no real alternative, only need their row in the technical stack table.
 
-An accepted decision is never rewritten. If it changes, add a new record and mark the old one as replaced.
+## Records do not change
+
+Once a record is on `main`, its content is never changed.
+If the decision changes, add a new record and change the status of the old one from `accepted` to `replaced by` the new one.
+The only other edits allowed are typos and links to files that moved, because they do not touch the decision.
+
+These rules apply from the merge of [pull request 26](https://github.com/Verryx-02/Order-Up/pull/26), which renamed all the records and changed some of them as a one-time cleanup.
 
 ## How to add one
 
