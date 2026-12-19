@@ -6,7 +6,7 @@
 
 ## Context
 
-Almost every module has real business rules: slot capacity, order states and payment expiry in ordering; reserve, consume and release of shared ingredients in inventory; ... .
+Almost every module has real business rules: order states and payment expiry in ordering; slot capacity and dish limits in capacity; reserve, consume and release of shared ingredients in inventory; ... .
 
 What matters most is testing business rules quickly and in isolation, as the shared requirements ask, with one structure the team can learn and tools can check.
 

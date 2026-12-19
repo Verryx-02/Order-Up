@@ -41,7 +41,7 @@ How the code is organized *inside* each module of the modular monolith ([row 9.a
 
 **Decision: hexagonal in every module.** See [ADR 0002](../decisions/adr/0002-hexagonal-architecture.md). Reasons:
 
-- **Almost every module has real business rules.** Ordering has slot capacity, order states and payment expiry; inventory has reserve, consume and release and ingredients shared across dishes. The menu is not plain data either: it has valid option combinations, computed prices, prices kept on submitted orders even if the menu changes, explicit allergen data, and dishes that become unorderable for the rest of the service period when their ingredients run out ([requirements](../requirements.md#menu-and-dishes)).
+- **Almost every module has real business rules.** Ordering has order states and payment expiry; capacity has collection slots and dish limits; inventory has reserve, consume and release and ingredients shared across dishes. The menu is not plain data either: it has valid option combinations, computed prices, prices kept on submitted orders even if the menu changes, explicit allergen data, and dishes that become unorderable for the rest of the service period when their ingredients run out ([requirements](../requirements.md#menu-and-dishes)).
 - **Consistency.** One structure for the whole codebase means one set of ArchUnit rules ([row 13](#13-module-boundary-checks)) and no debate about which style a module uses.
 - **Low cost.** The extra files only feel like overhead in a small module such as identity (accounts and roles), where Spring Security does most of the work anyway.
 
