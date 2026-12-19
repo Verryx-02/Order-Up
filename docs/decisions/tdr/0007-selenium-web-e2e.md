@@ -1,4 +1,4 @@
-# 6003. Test web user journeys with Selenium WebDriver
+# 0007. Test web user journeys with Selenium WebDriver
 
 - Status: accepted
 - Date: 2026-12-12

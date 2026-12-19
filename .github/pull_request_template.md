@@ -15,4 +15,4 @@ Closes #
 - [ ] Title follows the commit convention in CONTRIBUTING.md
 - [ ] Linked to its issue above
 - [ ] Tests added or updated
-- [ ] Documentation updated where needed (README, docs, ADR)
+- [ ] Documentation updated where needed (README, docs, ADR, TDR)

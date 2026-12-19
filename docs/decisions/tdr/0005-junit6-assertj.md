@@ -1,4 +1,4 @@
-# 6001. Write backend tests with JUnit 6 and AssertJ
+# 0005. Write backend tests with JUnit 6 and AssertJ
 
 - Status: accepted
 - Date: 2026-12-12
@@ -36,5 +36,5 @@ We write backend tests with JUnit 6 and AssertJ, because both are already in Spr
 
 ## Consequences
 
-- PIT's JUnit plugin is not yet confirmed with JUnit 6 ([pitest-junit5-plugin #113](https://github.com/pitest/pitest-junit5-plugin/issues/113)). We try it once the backend skeleton exists; if it fails, a new ADR revisits mutation testing.
+- PIT's JUnit plugin is not yet confirmed with JUnit 6 ([pitest-junit5-plugin #113](https://github.com/pitest/pitest-junit5-plugin/issues/113)). We try it once the backend skeleton exists; if it fails, a new TDR revisits mutation testing.
 - The Android app keeps JUnit 4, Android's default for local unit tests, with AssertJ too: two JUnit versions in the repository, one assertion style.

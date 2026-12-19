@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | **Dockerfile (multi-stage)** | **Every step visible; standard; same approach for the web app image** | **You write and maintain it** |
 | Spring Boot buildpacks (`spring-boot:build-image`) | No Dockerfile; sensible defaults | Less control; needs a Docker daemon; slow first build |
-| Jib | No Docker daemon needed; fast layered builds | Java only, so the web app image needs another method |
+| Jib | No Docker daemon needed; fast layered builds | Less common than a Dockerfile; another Maven plugin to learn |
 
 **Decision: multi-stage Dockerfiles**, one per deployed service (backend and web app).
 
@@ -57,7 +57,7 @@
 | **Dependabot** | **Built into GitHub; free for private repositories too** | **One pull request per dependency unless grouped** |
 | Renovate | Very configurable; groups updates | Extra app and configuration to learn |
 
-**Decision: Dependabot** for Maven, Gradle, npm (if the web app uses it), Docker and GitHub Actions.
+**Decision: Dependabot** for Maven, Gradle, Docker and GitHub Actions.
 
 ## 50. Secret scanning
 
@@ -79,7 +79,7 @@
 | Self-hosted secret manager (OpenBao, the open-source fork of Vault) | Audit log; short-lived database credentials | Ours to run, unseal and back up, on the same machine it protects |
 
 
-**Decision: no external secret manager.** Production secrets never reach GitHub, because the server pulls each release itself. See [ADR 7001](../adr/tools/7001-secrets-without-external-manager.md).
+**Decision: no external secret manager.** Production secrets never reach GitHub, because the server pulls each release itself. See [TDR 0011](../decisions/tdr/0011-secrets-without-external-manager.md).
 
 - On the server: Compose secrets read from files in a folder outside the repository, readable only by the account of the server's owner. Containers see them under `/run/secrets/`; Spring Boot reads them with `spring.config.import=configtree:/run/secrets/` and PostgreSQL with `POSTGRES_PASSWORD_FILE`. They are never passed as environment variables.
 - In the pipeline: GitHub Actions repository secrets, limited to what the jobs need, such as the SonarQube Cloud token and the Android signing key. GitHub does not pass them to workflows triggered by pull requests from forks.

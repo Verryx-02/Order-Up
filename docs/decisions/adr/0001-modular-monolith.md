@@ -1,8 +1,8 @@
-# 2001. Modular monolith as the system architecture
+# 0001. Modular monolith as the system architecture
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#9.a System architecture](../../tech-stack/02-backend-architecture.md#9a-system-architecture)
+- Categories: [#9.a System architecture](../../tech-stack/02-backend.md#9a-system-architecture)
 
 ## Context
 
@@ -12,7 +12,7 @@ What matters most is simplicity and maintainability for a small team.
 
 ## Decision
 
-We build Order Up as a **modular monolith**: one application, one deployment and one database, split into business modules (for example ordering, inventory, menu and identity). Each module owns its logic and its data and is reached by other modules only through its public API.
+We build the backend of Order Up as a **modular monolith**: one application, one deployment and one database, split into business modules (for example ordering, inventory, menu and identity). Each module owns its logic and its data and is reached by other modules only through its public API.
 
 ## Alternatives considered
 
@@ -27,5 +27,5 @@ We build Order Up as a **modular monolith**: one application, one deployment and
 - **Boundaries must be enforced**: "Continuous" checks to guarantee module boundaries integrity.
 - **No fault isolation**: The application is still one process: a crash, a memory leak or an exhausted database connection pool in one module affects the whole application.
 - **Scaling is all or nothing**: The whole backend is scaled as one unit. The backend must therefore be stateless, and anything that runs in the background must be safe when several copies run it at once.
-- **Testing and delivery stay simple**: One build, one container image and one pipeline. Reservation logic can be tested as a single transaction, including concurrent orders, against one database.
+- **Testing and delivery stay simple**: The backend has one build, one container image and one pipeline. Reservation logic can be tested as a single transaction, including concurrent orders, against one database.
 - **Later changes**: If a module ever needs to scale or deploy on its own, it can be extracted along its existing boundary. That change would be recorded in a new ADR replacing this one.

@@ -1,4 +1,4 @@
-# 10004. Catch test emails with Mailpit
+# 0018. Catch test emails with Mailpit
 
 - Status: accepted
 - Date: 2026-12-13

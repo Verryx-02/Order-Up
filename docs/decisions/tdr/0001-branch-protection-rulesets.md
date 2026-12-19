@@ -1,4 +1,4 @@
-# 1001. Protect main with a GitHub ruleset
+# 0001. Protect main with a GitHub ruleset
 
 - Status: accepted
 - Date: 2026-12-12

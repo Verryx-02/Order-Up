@@ -1,24 +1,22 @@
 # Features
 
-[Back to the index](README.md). "Required by" codes are explained there.
-
-| **#**  | **Category**                | **What it means for Order Up**                                                                                                                                      | **Required by** | **Tool**     |
-| ------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------------ |
-| **22** | Authentication and sessions | Registration, login, password change and email recovery, roles, and how the backend remembers who is logged in, for browser and app, across several backend copies. | A, S            | Spring Security + Spring Session JDBC |
-| **23** | Live updates                | How new orders reach the kitchen board and notifications reach customers without reloading, consistently across staff and backend copies.                           | A               | Polling |
-| **28** | Payment simulation          | Fake online payment with failures, duplicate confirmations, late payments and refunds.                                                                              | A               | Stripe sandbox + Mockito |
-| **29** | Test mailbox                | Where password-recovery emails arrive in demos and tests.                                                                                                           | A               | Mailpit |
+| **#** | **Category** | **Required by** | **Tool** |
+| --- | --- | --- | --- |
+| **22** | Authentication and sessions | A, S | Spring Security + Spring Session JDBC |
+| **23** | Live updates | A | Polling |
+| **28** | Payment simulation | A | Stripe sandbox + Mockito |
+| **29** | Test mailbox | A | Mailpit |
 
 ## 22. Authentication and sessions
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Spring Security + Spring Session JDBC** | **Ends the session on the server; every backend copy finds the session; uses the database we already have, so no new database or container** | **One database lookup per request; Android app must keep the session cookie and fetch a CSRF token; we write the password-reset flow** |
+| **Spring Security + Spring Session JDBC** | **Ends the session on the server; every backend copy finds the session; uses the database we already have, so no new database or container** | **One database lookup per request; the web app must forward the session cookie and the CSRF token; the Android app must keep the session cookie and fetch a CSRF token; we write the password-reset flow** |
 | Spring Security + JWT tokens | Nothing stored on the server; any copy accepts the token; no CSRF handling on Android (our reasoning: the app adds the token itself, so no browser sends it automatically) | A token works until it expires; to end logins on the server, the server must keep a list of cancelled tokens and check it on every request ("JWT denylist"), so it stores login data after all |
 | Keycloak (separate login server) | Login pages, reset emails and roles ready-made | A second system and container to run and configure; staff roles live in Keycloak, so our backend must call Keycloak to change them |
 | Sticky sessions at the reverse proxy | Each backend copy keeps its own sessions in memory; nothing shared needed | The reverse proxy always sends a user to the same backend copy. Our conclusion: when that copy is stopped, its users are logged out |
 
-**Decision: Spring Security + Spring Session JDBC.** See [ADR 10001](../adr/tools/10001-spring-session-jdbc-authentication.md).
+**Decision: Spring Security + Spring Session JDBC.** See [TDR 0016](../decisions/tdr/0016-spring-session-jdbc-authentication.md).
 
 ## 23. Live updates
 
@@ -29,7 +27,7 @@
 | SSE + Redis | Changes arrive immediately; Redis passes the changes between backend copies | Extra container (a Redis server); the mobile app needs an extra SSE library; the same 6-connection browser limit |
 | WebSocket (STOMP) + message broker | Changes arrive immediately; messages in both directions (not needed by us) | Needs a message broker (a separate program that delivers messages to the right receivers): Spring's built-in one keeps its subscriptions in memory and "is not suitable for clustering", that is, for several copies of our app, so we would need an external broker such as RabbitMQ, an extra container; the most complex option |
 
-**Decision: Polling.** See [ADR 10002](../adr/tools/10002-polling-live-updates.md).
+**Decision: Polling.** See [ADR 0007](../decisions/adr/0007-polling-live-updates.md).
 
 ## 28. Payment simulation
 
@@ -41,7 +39,7 @@
 | PayPal sandbox | Provider checkout and negative testing for selected errors. | Also needs external access and credentials. No identified requirement favours it over Stripe. |
 | stripe-mock | Local checks of Stripe API request formats. | Stateless and cannot reproduce selected failures. Insufficient for complete payment workflows. |
 
-**Decision: Stripe sandbox + Mockito.** See [ADR 10003](../adr/tools/10003-stripe-sandbox-mockito-payments.md).
+**Decision: Stripe sandbox + Mockito.** See [TDR 0017](../decisions/tdr/0017-stripe-sandbox-mockito-payments.md).
 
 ## 29. Test mailbox
 
@@ -52,4 +50,4 @@
 | MailHog | Web inbox and an HTTP API for reading messages, like Mailpit | No longer maintained |
 | Real mail account | Real delivery | Could send mail to real people; a password to protect; not needed, a local test mailbox is sufficient (assignment) |
 
-**Decision: Mailpit.** See [ADR 10004](../adr/tools/10004-mailpit-test-mailbox.md).
+**Decision: Mailpit.** See [TDR 0018](../decisions/tdr/0018-mailpit-test-mailbox.md).

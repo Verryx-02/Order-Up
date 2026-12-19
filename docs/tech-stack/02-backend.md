@@ -5,12 +5,12 @@
 | **9.a** | System architecture | S, L | Modular monolith |
 | **9.b** | Code architecture | S, L | Hexagonal (all modules) |
 | **10** | Backend language | S | Java |
-| **11** | Backend framework | S | Spring |
-| **12** | Build tool | L, P | Maven (backend) |
+| **11** | Backend framework | S | Spring Boot 4 |
+| **12** | Build tool | L, P | Maven (backend and web app) |
 | **13** | Module boundary checks | L | Spring Modulith + ArchUnit |
 | **14** | API style | S | REST (JSON) |
 | **15** | API documentation | P |  |
-| **16** | Scheduled jobs |  | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
+| **16** | Scheduled jobs | A | Spring `@Scheduled` sweep + PostgreSQL conditional updates |
 
 ## 9.a. System architecture
 
@@ -20,7 +20,7 @@
 | Modular monolith | One deployable; reserving ingredients and slot capacity together is a single database transaction; easy to test and deploy for a small team; lectures recommend "monolith first" | Module boundaries must be enforced by tools ([row 13](#13-module-boundary-checks)); the whole application scales as one unit |
 | Microservices | Each service deploys and scales on its own | Reserving stock and capacity across services needs a distributed protocol; many containers, pipelines and network failures; the course says they are not mandatory |
 
-**Decision: modular monolith.** Reasons:
+**Decision: modular monolith.** See [ADR 0001](../decisions/adr/0001-modular-monolith.md). Reasons:
 
 - **Easy to start.** One application and one deployment need far less organization than microservices, which matters on a tight schedule.
 - **Clean organization and maintainability.** Each module owns its logic and data and is reached only through its public API, so the codebase stays understandable and easier to change later than a plain monolith. The boundaries are enforced by tools ([row 13](#13-module-boundary-checks)).
@@ -39,9 +39,9 @@ How the code is organized *inside* each module of the modular monolith ([row 9.a
 | Layered (controller → service → repository) | Fewest files; the JPA entity can be the model; familiar from most tutorials | Business rules get mixed with Spring and JPA, so testing them usually needs Spring or a database; nothing stops the layers from leaking into each other |
 | Mixed (hexagonal for modules with rules, layered for plain data modules) | Saves boilerplate in modules that only store and show data | Two structures to learn and to check; "which style is this module?" debates; a layered module must be refactored once it gains rules |
 
-**Decision: hexagonal in every module.** Reasons:
+**Decision: hexagonal in every module.** See [ADR 0002](../decisions/adr/0002-hexagonal-architecture.md). Reasons:
 
-- **Almost every module has real business rules.** Ordering has slot capacity, order states and payment expiry; inventory has reserve, consume and release and ingredients shared across dishes. The menu is not plain data either: it has valid option combinations, computed prices, prices kept on submitted orders even if the menu changes, explicit allergen data, and dishes that become unorderable for the rest of the service period when their ingredients run out ([requirements](../requirements.md#menu-and-dishes)).
+- **Almost every module has real business rules.** Ordering has order states and payment expiry; capacity has collection slots and dish limits; inventory has reserve, consume and release and ingredients shared across dishes. The menu is not plain data either: it has valid option combinations, computed prices, prices kept on submitted orders even if the menu changes, explicit allergen data, and dishes that become unorderable for the rest of the service period when their ingredients run out ([requirements](../requirements.md#menu-and-dishes)).
 - **Consistency.** One structure for the whole codebase means one set of ArchUnit rules ([row 13](#13-module-boundary-checks)) and no debate about which style a module uses.
 - **Low cost.** The extra files only feel like overhead in a small module such as identity (accounts and roles), where Spring Security does most of the work anyway.
 
@@ -71,13 +71,13 @@ Testing follows the same split: fast unit tests on the domain and the use cases 
 | Micronaut | Similar to Quarkus | Same as Quarkus |
 | Jakarta EE | Official Java standard | Heavier set-up; fewer ready integrations |
 
-**Decision: Spring Boot**, mainly for its ecosystem, which covers most of our needs with one consistent set of projects:
+**Decision: Spring Boot 4**, mainly for its ecosystem, which covers most of our needs with one consistent set of projects:
 
-- **Spring AI** for the conversational menu assistant (LLM provider calls and the MCP server). Quarkus has a comparable option (LangChain4j), but the rest of the ecosystem tips the balance.
+- **Spring AI** for the conversational menu assistant (LLM provider calls and the [assistant tools](04-llm-assistant.md#26-llm-actuators)). Quarkus has a comparable option (LangChain4j), but the rest of the ecosystem tips the balance.
 - **Spring Modulith** to verify that the modular monolith keeps its boundaries and to generate module diagrams ([row 13](#13-module-boundary-checks)).
 - **API documentation** options such as springdoc-openapi or Spring REST Docs ([row 15](#15-api-documentation)).
 - **Spring Data** for data access, **Spring Security** for login and roles, **Spring Web** for the REST API, and **Micrometer** for observability ([Observation](09-observation.md)).
-- It is also the course default.
+- It is also the course default. We use version 4 because it already brings JUnit 6, which we use for the tests ([TDR 0005](../decisions/tdr/0005-junit6-assertj.md)).
 
 ## 12. Build tool
 
@@ -86,13 +86,13 @@ Testing follows the same split: fast unit tests on the domain and the use cases 
 | Maven | Course default; declarative `pom.xml`; used in lecture examples. <br><br>It's easy to use and we will use it for most of the work | Verbose XML; <br>the Android app still needs Gradle, so the repository has two build tools. |
 | Gradle | One tool for backend and Android; faster | Build scripts are code, harder for beginners; course examples use Maven |
 
-**Decision: Maven for the backend.** Reasons:
+**Decision: Maven for the backend and the web app**, which are both Spring Boot applications. Reasons:
 
 - **Flatter learning curve.** The `pom.xml` is declarative and every Maven project has the same fixed structure and lifecycle, so builds stay predictable.
 - **Course alignment.** The lecture examples use Maven.
 - **No tool forces Gradle.** Spring Boot, Spring Modulith, ArchUnit, PIT and openapi-generator all support Maven. Gradle's speed advantage is small at our project size.
 
-Note on the Android client: a native Android app is built with Gradle (the Android Gradle Plugin; there is no maintained Maven alternative). This does not affect the backend: the two are separate builds, and the only link between them is the OpenAPI spec ([row 15](#15-api-documentation)). The backend's Maven build produces the spec, and the Android project's Gradle build generates its client code from it with openapi-generator's Gradle plugin. The Android build tool itself depends on the mobile app technology, still open in [Clients](05-clients.md#32-mobile-app-technology).
+Note on the Android client: a native Android app is built with Gradle (the Android Gradle Plugin; there is no maintained Maven alternative). This does not affect the backend: the two are separate builds, and the only link between them is the OpenAPI spec ([row 15](#15-api-documentation)). The backend's Maven build can produce the spec, and the Android project's Gradle build can generate its client code from it with openapi-generator's Gradle plugin. Gradle is the build tool of the Android app because the app is native Kotlin ([row 32](05-clients.md#32-mobile-app-technology)).
 
 ## 13. Module boundary checks
 
@@ -115,17 +115,17 @@ Together they cover the lectures' requirement (cycle checks plus ArchUnit rules)
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| REST with JSON | Simplest; works from browser and Android; easy to test; best tooling for documentation | Complex screens may need several requests |
+| REST with JSON | Simplest; works from the web app and Android; easy to test; best tooling for documentation | Complex screens may need several requests |
 | GraphQL | The client asks for exactly the data it needs | More complex security and caching; less familiar |
-| gRPC | Fast and strictly typed | Browsers cannot call it directly; too much for this project |
+| gRPC | Fast and strictly typed | Binary messages are harder to read and test by hand; too much for this project |
 
-**Decision: REST with JSON.** Reasons:
+**Decision: REST with JSON.** See [ADR 0003](../decisions/adr/0003-rest-api.md). Reasons:
 
 - **Both clients need the same data.** Per the requirements, the web app and the Android app show very similar screens, so GraphQL's main advantage (each client asks for exactly the fields it needs) brings little here.
 - **OpenAPI tooling.** REST lets us generate the API documentation and the client code for both apps from one OpenAPI spec ([row 15](#15-api-documentation)). GraphQL has its own code generators, but they do not fit that setup.
 - **No learning curve.** The team already knows REST; GraphQL adds a new query language, plus harder caching and protection against expensive queries, which the schedule does not leave time for.
 
-Scope: this row covers only the API between our clients and our backend. Calls to the LLM provider use whatever the provider offers, and the MCP server uses JSON-RPC; Spring AI handles both, so they do not affect this choice.
+Scope: this row covers only the API between our clients and our backend. Calls to the LLM provider use whatever the provider offers; Spring AI handles them, so they do not affect this choice.
 
 ## 15. API documentation
 
@@ -134,12 +134,12 @@ The backend is shared by two clients (web app and Android app). The candidates b
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
 | springdoc-openapi (code first) | Generates the OpenAPI description and a Swagger UI from the controllers | Documentation is only as precise as the annotations |
-| OpenAPI first + openapi-generator | Write the contract first, then generate server interfaces and the Android or TypeScript client code | The contract must be written before the code |
+| OpenAPI first + openapi-generator | Write the contract first, then generate server interfaces and the Java (web app) and Kotlin (Android) client code | The contract must be written before the code |
 | Spring REST Docs | Documentation produced by passing tests, so it is always correct | More work per endpoint; no client generation |
-| **Candidate:** springdoc-openapi + openapi-generator (generated clients) | The backend publishes an OpenAPI spec (a machine-readable contract: endpoints, request and response data). openapi-generator turns it into ready-made client code: data models (`Order`, `MenuItem`, `TimeSlot`) and API functions (`createOrder()`, `getMenu()`) in TypeScript for the web app and in Kotlin for Android. Models and requests are not written twice; a renamed backend field shows up as a compile error in both clients after regenerating; client work can start as soon as the spec is agreed | One more step in the build; generated code can be clunky; the spec is only as precise as the controller annotations |
+| **Candidate:** springdoc-openapi + openapi-generator (generated clients) | The backend publishes an OpenAPI spec (a machine-readable contract: endpoints, request and response data). openapi-generator turns it into ready-made client code: data models (`Order`, `MenuItem`, `TimeSlot`) and API functions (`createOrder()`, `getMenu()`) in Java for the web app and in Kotlin for Android. Models and requests are not written twice; a renamed backend field shows up as a compile error in both clients after regenerating; client work can start as soon as the spec is agreed | One more step in the build; generated code can be clunky; the spec is only as precise as the controller annotations |
 | **Candidate:** Spring REST Docs + restdocs-api-spec (OpenAPI from tests) | Same generated clients as above, but the spec comes from passing tests, so it always matches the real API | Third-party extension; more work per endpoint, since every endpoint needs a documenting test |
 
-> **Open point: check compatibility with the Android client.** The generated Android code must match the language and framework the Android app is built with, which is not decided yet (row 32, [Mobile app technology](05-clients.md#32-mobile-app-technology)). openapi-generator's Kotlin output (for example on Retrofit or OkHttp) fits a native Kotlin app. A React Native or Capacitor app would use the TypeScript output instead, and Kotlin Multiplatform has its own variant. To discuss with the teammate responsible for the Android client before choosing a candidate here.
+> **Open point: choose a candidate.** The technologies of both clients are decided: the web app is a Spring Boot application in Java ([row 30](05-clients.md#30-web-app-technology)) and the Android app is native Kotlin ([row 32](05-clients.md#32-mobile-app-technology)). openapi-generator can generate client code in both languages. We still have to decide whether it is worth the extra build step.
 
 ## 16. Scheduled jobs
 

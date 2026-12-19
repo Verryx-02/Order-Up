@@ -1,4 +1,4 @@
-# 6005. Run performance tests with Gatling on two levels
+# 0009. Run performance tests with Gatling on two levels
 
 - Status: accepted
 - Date: 2026-12-12
@@ -13,7 +13,7 @@ Milestone 2 asks for performance tests in the pipeline.
 Our situation:
 
 - the backend is Java, built with Maven;
-- the production host is a home PC that also runs personal services ([ADR 8001](8001-home-pc-docker-compose.md));
+- the production host is a home PC that also runs personal services ([TDR 0012](0012-home-pc-docker-compose.md));
 - GitHub's runners are small, shared machines.
 
 What matters most in the choice:

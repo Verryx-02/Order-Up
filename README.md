@@ -25,7 +25,7 @@ It has a web app for customers and staff and an Android app for customers on the
 | What Order Up must do                    | [Requirements](docs/requirements.md) (original text: [assignment](docs/assignment/order-up.md)) |
 | The course's technical requirements      | [Shared requirements](docs/assignment/00_shared_requirements.pdf)                               |
 | Which tools we use, and the alternatives | [Technical stack](docs/tech-stack/README.md)                                                    |
-| Why the architecture is the way it is    | [Architecture Decision Records](docs/adr/README.md)                                             |
+| Why we made each decision | [Decision records](docs/decisions/README.md) |
 | How we name things and work together     | [Contributing guide](CONTRIBUTING.md)                                                           |
 | What we are working on, and when         | [Project board](https://github.com/Verryx-02/Order-Up/projects) (GitHub Projects)               |
 
@@ -40,7 +40,7 @@ It has a web app for customers and staff and an Android app for customers on the
     ├── assignment/       Original course documents
     ├── requirements.md   Structured requirements and open questions
     ├── tech-stack/       Technical stack: categories, options and choices
-    └── adr/              Architecture Decision Records
+    └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
 ```
 
 The backend, the web app, the Android app and the deployment configuration will get their own top-level folders as they are added.

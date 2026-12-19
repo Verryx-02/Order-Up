@@ -8,7 +8,7 @@
 | **4** | Project board | S | GitHub Projects |
 | **5** | Requirements traceability | S | GitHub links |
 | **6** | Code review | S, L, Fixed | GitHub reviews |
-| **7** | Architecture decision records | S, L | MADR (Markdown) |
+| **7** | Decision records | S, L | MADR (Markdown) |
 | **8** | Architecture diagrams | S | Mermaid + Spring Modulith Documenter |
 
 ## 1. Repository hosting
@@ -23,7 +23,7 @@ Fixed by the course: one GitHub repository. The only decision left is the folder
 | Private, owner on GitHub Pro (free with the Student Developer Pack) | Code stays hidden; Pro unlocks branch protection and environments on private repositories | Deployment "required reviewers" and secret scanning stay unavailable; monthly limit on Actions minutes; SonarQube Cloud free tier limited to 50,000 lines |
 | Private on GitHub Free | Code stays hidden | No branch protection at all, so the rule "main requires checks and approval" cannot be enforced |
 
-**Decision: public.** See [ADR 1002](../adr/tools/1002-public-repository.md).
+**Decision: public.** See [TDR 0002](../decisions/tdr/0002-public-repository.md).
 
 ## 3. Branch protection
 
@@ -35,7 +35,7 @@ They can protect the same branch together, in which case the most restrictive ru
 | Classic branch protection rules | Simple, widely documented; "Do not allow bypassing" binds the owner too | Settings visible only to admins; the configuration exists only in the repository settings |
 | **Rulesets** | **Visible to everyone with read access, teachers included; exportable as JSON and versioned in the repository; status checks can be named before CI exists** | **More settings to understand; owner bypass on a personal repository is not documented, so it is checked after set-up** |
 
-**Decision: a ruleset on `main`**, replacing the classic rule. See [ADR 1001](../adr/tools/1001-branch-protection-rulesets.md).
+**Decision: a ruleset on `main`**, replacing the classic rule. See [TDR 0001](../decisions/tdr/0001-branch-protection-rulesets.md).
 
 ## 4. Project board
 
@@ -73,15 +73,15 @@ They can protect the same branch together, in which case the most restrictive ru
 Fixed by the course: GitHub pull request reviews with at least one approval. 
 An AI reviewer is an optional addition: it catches small issues early, but cannot replace a teammate's review.
 
-## 7. Architecture decision records
+## 7. Decision records
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| Markdown files in `docs/adr/`, Nygard template (Context, Decision, Consequences) | Shortest format | Little room for comparing alternatives |
+| Markdown files, Nygard template (Context, Decision, Consequences) | Shortest format | Little room for comparing alternatives |
 | **Markdown files, MADR template** | **Explicit "considered options" with pros and cons, matching "decisions and trade-offs"** | **Slightly longer to write** |
-| Log4brains on top of either | Turns the ADR files into a browsable website | Extra Node.js tool; optional |
+| Log4brains on top of either | Turns the records into a browsable website | Extra Node.js tool; optional |
 
-**Decision: Markdown files with our reduced MADR template** ([template](../adr/template.md)).
+**Decision: Markdown files with our reduced MADR template**, split into architecture decisions (ADRs) and tool decisions (TDRs). See the [guide and template](../decisions/README.md).
 
 ## 8. Architecture diagrams
 

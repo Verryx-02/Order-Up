@@ -1,4 +1,4 @@
-# 4001. Menu assistant tools run inside the backend
+# 0005. Menu assistant tools run inside the backend
 
 - Status: accepted
 - Date: 2026-12-13
@@ -24,5 +24,5 @@ We implement the tools as **Spring AI tools inside the assistant module**, calli
 ## Consequences
 
 - **No new deployable**: The assistant ships with the backend, through the normal pull request, pipeline and release.
-- **Boundaries stay enforced**: Tools call only inbound ports, and availability is computed only by inventory; the [module boundary checks](../../tech-stack/02-backend-architecture.md#13-module-boundary-checks) catch any shortcut.
+- **Boundaries stay enforced**: Tools call only inbound ports, and availability is computed only by inventory; the [module boundary checks](../../tech-stack/02-backend.md#13-module-boundary-checks) catch any shortcut.
 - **Tool changes are evaluated**: Tool names and descriptions steer the model, so every tool change runs the LLM golden set ([#27](../../tech-stack/04-llm-assistant.md#27-llm-evaluation)).

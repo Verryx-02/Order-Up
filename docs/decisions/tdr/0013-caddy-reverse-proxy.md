@@ -1,4 +1,4 @@
-# 8002. Use Caddy as reverse proxy and load balancer
+# 0013. Use Caddy as reverse proxy and load balancer
 
 - Status: accepted
 - Date: 2026-12-12
@@ -7,11 +7,11 @@
 ## Context
 
 Manual scaling needs a single entry point that spreads requests across the backend copies and notices when copies are added or removed.  
-Releases without downtime ([ADR 8003](8003-pull-based-deployment-blue-green.md)) need it to switch traffic between two versions.
+Releases without downtime ([TDR 0014](0014-pull-based-deployment-blue-green.md)) need it to switch traffic between two versions.
 
 Our situation:
 
-- the production host is a home PC that also holds personal data ([ADR 8001](8001-home-pc-docker-compose.md));
+- the production host is a home PC that also holds personal data ([TDR 0012](0012-home-pc-docker-compose.md));
 - Docker Compose's internal DNS resolves service names to container addresses;
 
 What matters most in the choice:

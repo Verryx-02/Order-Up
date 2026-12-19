@@ -1,4 +1,4 @@
-# 3001. Concurrency control for orders, stock and capacity
+# 0004. Concurrency control for orders, stock and capacity
 
 - Status: accepted
 - Date: 2026-12-13
