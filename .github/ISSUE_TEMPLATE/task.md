@@ -2,7 +2,7 @@
 name: Task
 about: Technical or documentation work that is neither a feature nor a bug
 title: ""
-labels: ""
+labels: "type: task"
 assignees: ""
 ---
 

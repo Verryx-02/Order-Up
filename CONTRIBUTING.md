@@ -4,12 +4,12 @@ How we name things and how changes reach `main`.
 
 ## Naming
 
-| What                | Convention                                          | Examples                                                                             |
-| ------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Folders             | Lowercase kebab-case, English, no spaces or accents | `docs/tech-stack/`, `docs/decisions/`                                                      |
-| Documentation files | Lowercase kebab-case, `.md`                         | `requirements.md`, `docs/decisions/adr/0001-modular-monolith.md`                               |
-| Ordered files       | Zero-padded number prefix                           | `01-repository-and-process.md`; <br>ADRs and TDRs use four digits: `0001-modular-monolith.md` |
-| External documents  | Keep the original name given by the course          | `docs/assignment/00_shared_requirements.pdf`                                         |
+| What | Convention | Examples |
+| --- | --- | --- |
+| Folders | Lowercase kebab-case, English, no spaces or accents | `docs/tech-stack/`, `docs/decisions/` |
+| Documentation files | Lowercase kebab-case, `.md` | `requirements.md`, `docs/decisions/adr/0001-modular-monolith.md` |
+| Ordered files | Zero-padded number prefix | `01-repository-and-process.md`; <br>ADRs and TDRs use four digits: `0001-modular-monolith.md` |
+| External documents | Keep the original name given by the course | `docs/assignment/00_shared_requirements.pdf` |
 
 Source code follows the conventions of its language and build tool instead, for example lowercase Java packages (`com.orderup.ordering`), PascalCase Java classes and the standard Android project layout.
 
@@ -22,6 +22,18 @@ Source code follows the conventions of its language and build tool instead, for 
 - Automated tests and continuous integration run on every pull request
 - Significant decisions are recorded as [decision records](docs/decisions/README.md): ADRs for the architecture, TDRs for the tools
 
+## Definition of Done
+
+A piece of work is done when every point below holds.
+Only then is its issue closed, which moves it to Done on the [project board](https://github.com/users/Verryx-02/projects/6).
+Points marked *(code)* apply only to changes to code: documentation-only work skips them.
+
+1. **Acceptance criteria met.** Every acceptance criterion in the issue is satisfied. *(code)* Each criterion of a feature is checked by an acceptance test, which names its issue in a tag, for example `@Tag("issue-41")`.
+2. **Tests and quality checks pass.** *(code)* New or changed behavior is covered by unit tests, and by integration tests where it touches the database or another component. All tests and the quality gate pass.
+3. **Review findings resolved.** Another team member has approved the pull request after the last change.
+4. **Documentation updated.** The README, docs, ADRs and diagrams affected by the change are updated in the same pull request.
+5. **Integrated and deployable.** The pull request is merged into `main`. *(code)* What we deploy builds from `main`.
+
 ## Commit messages and pull request titles
 
 We write commit messages and pull request titles following [Conventional Commits](https://www.conventionalcommits.org/), a common format with a fixed structure.
@@ -31,12 +43,12 @@ We write commit messages and pull request titles following [Conventional Commits
 type(scope): description
 ```
 
-| Part          | What it is                                                                                   | Rules                                                                                              |
-| ------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `type`        | The kind of change                                                                           | One of the types below, lowercase                                                                  |
-| `(scope)`     | Where the change is: a module or area such as `ordering`, `kitchen`, `web`, `android`, `adr`, `tdr` | Optional, in round brackets, no space before it                                                    |
-| `: `          | Separator                                                                                    | A colon followed by one space                                                                      |
-| `description` | What the change does                                                                         | Lowercase, imperative ("add", not "added" or "adds"), no full stop at the end, under 72 characters |
+| Part | What it is | Rules |
+| --- | --- | --- |
+| `type` | The kind of change | One of the types below, lowercase |
+| `(scope)` | Where the change is: a module or area such as `ordering`, `kitchen`, `web`, `android`, `adr`, `tdr` | Optional, in round brackets, no space before it |
+| `: ` | Separator | A colon followed by one space |
+| `description` | What the change does | Lowercase, imperative ("add", not "added" or "adds"), no full stop at the end, under 72 characters |
 
 Tip for the description: it should complete the sentence *"If applied, this commit will …"*, for example "… **add a cancel button to the order page**".
 

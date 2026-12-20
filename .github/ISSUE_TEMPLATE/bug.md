@@ -2,7 +2,7 @@
 name: Bug
 about: Something that does not work as expected
 title: ""
-labels: bug
+labels: "type: bug"
 assignees: ""
 ---
 

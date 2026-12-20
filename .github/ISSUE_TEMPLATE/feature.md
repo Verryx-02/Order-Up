@@ -2,7 +2,7 @@
 name: Feature
 about: Something the system should do
 title: ""
-labels: enhancement
+labels: "type: feature"
 assignees: ""
 ---
 
