@@ -47,8 +47,8 @@ They can protect the same branch together, in which case the most restrictive ru
 
 **Decision: GitHub Projects**, on the [Order Up board](https://github.com/users/Verryx-02/projects/6). How we use it:
 
-- Status: Todo, In progress, In review, Done. Whoever starts an issue moves it to In progress by hand; closing the issue or merging its pull request moves it to Done automatically.
-- Every issue has a milestone and at least one assignee. Issues the whole team owns, such as milestone goals and course submissions, are assigned to all three of us.
+- Status: Backlog, Todo, In progress, In review, Done. An issue stays in Backlog while another issue blocks it, and moves to Todo when it can start. Whoever starts an issue moves it to In progress by hand; closing the issue or merging its pull request moves it to Done automatically.
+- Every issue has a milestone. Issues without an assignee are free: whoever has nothing left to start takes the first one that is not blocked. Issues the whole team owns, such as milestone goals and course submissions, are assigned to all three of us.
 - Large pieces of work are split into sub-issues, so the parent issue shows the progress.
 - Priorities are agreed verbally and are not tracked on the board.
 - The history of each issue (status changes, assignments, links) is the evidence of planning that the course asks for.
@@ -65,7 +65,7 @@ They can protect the same branch together, in which case the most restrictive ru
 
 - Issue -> acceptance criteria: a task list in the issue. A criterion is ticked only when its acceptance test exists, with the test's name written next to it, so the issue list shows incomplete coverage ("2 of 5").
 - Issue -> pull requests: "Closes #N" in the pull request. The search `is:open -linked:pr` lists the issues that no pull request implements yet.
-- Criterion -> acceptance test: the test identifier carries the issue number, in the format that `CONTRIBUTING.md` defines together with the first acceptance test.
+- Criterion -> acceptance test: the test identifier carries the issue number, in the format that `CONTRIBUTING.md` defines.
 - Pull request -> release: the release notes list the merged pull requests, each linked to its issue, with the tool chosen for versioning and release notes.
 
 ## 6. Code review

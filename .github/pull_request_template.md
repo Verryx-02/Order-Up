@@ -10,9 +10,15 @@ Closes #
 
 <!-- Tests added or run, and any manual checks. -->
 
-## Checklist
+## Definition of Done
+
+<!-- See the Definition of Done in CONTRIBUTING.md. Tick each point before asking for review.
+For documentation-only work, write "n/a" after the (code) points.
+The reviewer checks this list before approving. -->
 
 - [ ] Title follows the commit convention in CONTRIBUTING.md
 - [ ] Linked to its issue above
-- [ ] Tests added or updated
-- [ ] Documentation updated where needed (README, docs, ADR, TDR)
+- [ ] Every acceptance criterion of the issue is met
+- [ ] (code) Each acceptance criterion of a feature is checked by an acceptance test
+- [ ] (code) Unit and integration tests added or updated; all tests and quality checks pass
+- [ ] Documentation updated where needed (README, docs, ADR, TDR, diagrams)
