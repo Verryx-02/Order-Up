@@ -1,4 +1,4 @@
-# 10002. Deliver live updates by polling
+# 0007. Deliver live updates by polling
 
 - Status: accepted
 - Date: 2026-12-12
@@ -13,7 +13,7 @@ The kitchen board and the customers' order status must show changes (new orders,
 - Background, two ways to get updates: (1) polling: the app asks the backend every few seconds "anything new?". (2) push: the app keeps a connection open and the backend sends each change immediately, one-way (Server-Sent Events, SSE) or in both directions (WebSocket). With push and several backend copies, the copy that handles a change (for example the cook's "ready" click on copy A) must pass it to the copy the customer is connected to (copy B); this is called a broadcast. With polling, the customer's app asks copy B, and copy B reads the current state from the database.
 - Which fits us (our reasoning): push brings immediate updates and less load. Neither is needed: neither the assignment nor the shared requirements set a maximum delay, and for one restaurant the extra polling requests are few. A broadcast, on the other hand, means more to build or run, more that can go wrong (missed changes when a copy starts or stops, or when an app reconnects) and harder tests, which is extra work and risk for a team of three.
 - What matters most: works with several backend copies without a broadcast; no extra library in the apps; no extra container.
-- Dependencies: the backend framework (category 11, proposed Spring Boot) and the client technologies (section 05).
+- Dependencies: the backend framework (category 11, Spring Boot) and the client technologies (section 05).
 
 ## Decision
 

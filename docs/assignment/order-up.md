@@ -6,7 +6,7 @@ Build a platform that coordinates takeaway orders from menu selection through pr
 
 ## Key features
 
-The [shared technical requirements and course framework](00_shared_requirements.md) apply in addition to the product features below. Features marked **Optional** are extension ideas. Teams can choose which ones to implement in addition to the mandatory features.
+The [shared technical requirements and course framework](00_shared_requirements.pdf) apply in addition to the product features below. Features marked **Optional** are extension ideas. Teams can choose which ones to implement in addition to the mandatory features.
 
 - **Registration, login, and permissions:** Customers can register, log in, log out, and manage their account. Support restaurant managers, kitchen staff, and collection staff. Managers maintain the menu, recipes, and stock and assign staff roles. Kitchen staff manage preparation and record ingredient usage or waste. Collection staff confirm handover. Customers can access only their own orders and payment information, and cannot self-assign staff roles.
 - **Account access and recovery:** Let users change their password and recover a forgotten password through a time-limited, single-use link delivered to their registered email address. A local test mailbox is sufficient for demonstration. Make these flows accessible from both applications.

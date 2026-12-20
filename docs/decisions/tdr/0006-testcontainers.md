@@ -1,4 +1,4 @@
-# 6002. Run integration tests against real services with Testcontainers
+# 0006. Run integration tests against real services with Testcontainers
 
 - Status: accepted
 - Date: 2026-12-12

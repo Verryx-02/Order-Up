@@ -1,4 +1,4 @@
-# 10003. Take online payments through the Stripe sandbox, tested with Mockito
+# 0017. Take online payments through the Stripe sandbox, tested with Mockito
 
 - Status: accepted
 - Date: 2026-12-13

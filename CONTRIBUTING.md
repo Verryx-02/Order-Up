@@ -6,9 +6,9 @@ How we name things and how changes reach `main`.
 
 | What                | Convention                                          | Examples                                                                             |
 | ------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Folders             | Lowercase kebab-case, English, no spaces or accents | `docs/tech-stack/`, `docs/adr/`                                                      |
-| Documentation files | Lowercase kebab-case, `.md`                         | `requirements.md`, `docs/adr/0001-modular-monolith.md`                               |
-| Ordered files       | Zero-padded number prefix                           | `01-repository-and-process.md`; <br>ADRs use four digits: `0001-modular-monolith.md` |
+| Folders             | Lowercase kebab-case, English, no spaces or accents | `docs/tech-stack/`, `docs/decisions/`                                                      |
+| Documentation files | Lowercase kebab-case, `.md`                         | `requirements.md`, `docs/decisions/adr/0001-modular-monolith.md`                               |
+| Ordered files       | Zero-padded number prefix                           | `01-repository-and-process.md`; <br>ADRs and TDRs use four digits: `0001-modular-monolith.md` |
 | External documents  | Keep the original name given by the course          | `docs/assignment/00_shared_requirements.pdf`                                         |
 
 Source code follows the conventions of its language and build tool instead, for example lowercase Java packages (`com.orderup.ordering`), PascalCase Java classes and the standard Android project layout.
@@ -20,7 +20,7 @@ Source code follows the conventions of its language and build tool instead, for 
 - Changes reach `main` only through pull requests reviewed and approved by another team member; [code owners](.github/CODEOWNERS) are asked for review automatically
 - Pull requests are squash-merged, so each one becomes a single commit on `main` whose message is the pull request title
 - Automated tests and continuous integration run on every pull request
-- Design decisions are recorded as [Architecture Decision Records](docs/adr/README.md)
+- Significant decisions are recorded as [decision records](docs/decisions/README.md): ADRs for the architecture, TDRs for the tools
 
 ## Commit messages and pull request titles
 
@@ -34,7 +34,7 @@ type(scope): description
 | Part          | What it is                                                                                   | Rules                                                                                              |
 | ------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `type`        | The kind of change                                                                           | One of the types below, lowercase                                                                  |
-| `(scope)`     | Where the change is: a module or area such as `ordering`, `kitchen`, `web`, `android`, `adr` | Optional, in round brackets, no space before it                                                    |
+| `(scope)`     | Where the change is: a module or area such as `ordering`, `kitchen`, `web`, `android`, `adr`, `tdr` | Optional, in round brackets, no space before it                                                    |
 | `: `          | Separator                                                                                    | A colon followed by one space                                                                      |
 | `description` | What the change does                                                                         | Lowercase, imperative ("add", not "added" or "adds"), no full stop at the end, under 72 characters |
 

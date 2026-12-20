@@ -1,12 +1,12 @@
-# 2002. Hexagonal architecture inside every module
+# 0002. Hexagonal architecture inside every module
 
 - Status: accepted
 - Date: 2026-12-12
-- Categories: [#9.b Code architecture](../../tech-stack/02-backend-architecture.md#9b-code-architecture)
+- Categories: [#9.b Code architecture](../../tech-stack/02-backend.md#9b-code-architecture)
 
 ## Context
 
-Almost every module has real business rules: slot capacity, order states and payment expiry in ordering; reserve, consume and release of shared ingredients in inventory; ... .
+Almost every module has real business rules: order states and payment expiry in ordering; slot capacity and dish limits in capacity; reserve, consume and release of shared ingredients in inventory; ... .
 
 What matters most is testing business rules quickly and in isolation, as the shared requirements ask, with one structure the team can learn and tools can check.
 

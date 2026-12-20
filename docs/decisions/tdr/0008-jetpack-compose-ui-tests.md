@@ -1,4 +1,4 @@
-# 6004. Test mobile user journeys with Jetpack Compose UI tests
+# 0008. Test mobile user journeys with Jetpack Compose UI tests
 
 - Status: accepted
 - Date: 2026-12-12
@@ -10,7 +10,7 @@ The shared requirements ask us to automate the important end-to-end user journey
 
 Our situation:
 
-- this ADR assumes the Android app is written in Kotlin with Jetpack Compose;
+- this TDR assumes the Android app is written in Kotlin with Jetpack Compose;
 - the app's unit tests use JUnit 4 and AssertJ;
 - in CI the emulator runs on GitHub's Linux runners and each run takes several minutes.
 
@@ -34,4 +34,4 @@ We test mobile user journeys with Jetpack Compose UI tests, and use Espresso for
 ## Consequences
 
 - Emulator runs are slow, so only the main journeys get an end-to-end test. In CI they run against the backend started with Docker Compose on the same runner.
-- If the mobile app technology turns out to be other than Kotlin with Jetpack Compose, this ADR is superseded.
+- If the mobile app technology turns out to be other than Kotlin with Jetpack Compose, this TDR is replaced.
