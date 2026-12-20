@@ -31,7 +31,7 @@ Points marked *(code)* apply only to changes to code: documentation-only work sk
 1. **Acceptance criteria met.** Every acceptance criterion in the issue is satisfied. *(code)* Each criterion of a feature is checked by an acceptance test, which names its issue in a tag, for example `@Tag("issue-41")`.
 2. **Tests and quality checks pass.** *(code)* New or changed behavior is covered by unit tests, and by integration tests where it touches the database or another component. All tests and the quality gate pass.
 3. **Review findings resolved.** Another team member has approved the pull request after the last change.
-4. **Documentation updated.** The README, docs, ADRs and diagrams affected by the change are updated in the same pull request.
+4. **Documentation updated.** The README, docs, ADRs, TDRs and diagrams affected by the change are updated in the same pull request.
 5. **Integrated and deployable.** The pull request is merged into `main`. *(code)* What we deploy builds from `main`.
 
 ## Commit messages and pull request titles
