@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
+/** Temporary sample dishes, until a client that calls the backend replaces this class. */
 @Component
 public class FakeMenuClient implements MenuClient {
 
