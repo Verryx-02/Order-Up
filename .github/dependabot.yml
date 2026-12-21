@@ -1,6 +1,8 @@
 # Tells Dependabot to propose new versions of what we use, once a month.
 # Each block opens at most one pull request, with all its updates together.
 # Fixes for known security problems do not wait: they arrive as soon as they exist.
+
+# The version of this file format, not of our project. 2 is the only accepted value.
 version: 2
 
 updates:
