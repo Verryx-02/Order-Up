@@ -1,0 +1,61 @@
+# Tells Dependabot to propose new versions of what we use, once a month.
+# Each block opens at most one pull request, with all its updates together.
+# Fixes for known security problems do not wait: they arrive as soon as they exist.
+version: 2
+
+updates:
+  # The libraries of the web app
+  - package-ecosystem: maven
+    directory: /web-app
+    schedule:
+      interval: monthly
+    groups:
+      web-app-libraries:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  # The Java images in the Dockerfile of the web app
+  - package-ecosystem: docker
+    directory: /web-app
+    schedule:
+      interval: monthly
+    groups:
+      java-images:
+        patterns: ["*"]
+    ignore:
+      # We stay on Java 25, the long-term version
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  # The programs that run with Docker Compose
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule:
+      interval: monthly
+    groups:
+      compose-images:
+        patterns: ["*"]
+    ignore:
+      # We stay on PostgreSQL 18, the newest version that Flyway supports (TDR 0019)
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  # The actions used by the workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+      include: scope
