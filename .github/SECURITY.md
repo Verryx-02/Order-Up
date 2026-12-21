@@ -2,9 +2,8 @@
 
 ## Report a problem
 
-Please do not open a public issue. Use [Report a vulnerability](https://github.com/Verryx-02/Order-Up/security/advisories/new), which keeps your message private.
-
-Order Up is a university project: we fix problems in the latest version only.
+Please do not open a public issue. 
+Use [Report a vulnerability](https://github.com/Verryx-02/Order-Up/security/advisories/new), which keeps your message private.
 
 ## Active protections
 
