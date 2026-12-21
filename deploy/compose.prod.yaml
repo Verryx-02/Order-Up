@@ -1,0 +1,35 @@
+# Runs Order Up on the production PC. The steps are in deploy/README.md.
+# For your own computer, use compose.yaml instead.
+#
+# For now there are only the web app and Caddy. The backend and the services it
+# needs (database, photos, emails) will be added together.
+
+name: order-up-prod
+
+services:
+  # The entry point: receives every request and forwards it to the web app.
+  caddy:
+    image: caddy:2.11.9
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.prod"]
+    # The only open port. 127.0.0.1 means that only the PC itself can reach it:
+    # Tailscale makes it available to the other devices.
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - ./caddy:/etc/caddy:ro
+    depends_on:
+      web-app:
+        condition: service_healthy # wait until the web app answers
+    restart: unless-stopped # start again after a crash or a restart of the PC
+    cpus: 0.5
+    mem_limit: 128m
+
+  web-app:
+    build: ../web-app
+    healthcheck:
+      # Asks for the home page, to know if the web app is ready.
+      test: wget -q --spider http://127.0.0.1:8081/
+      start_period: 60s
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 512m

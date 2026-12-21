@@ -1,0 +1,63 @@
+# Deploy on the production PC
+
+These steps run Order Up on the production PC, a Windows machine with Docker Desktop, Git and Tailscale. Type the commands in PowerShell, also through SSH. To work on your own computer, follow the main [README](../README.md) instead.
+
+For now only the web app and Caddy run there. The backend and its services will be added together.  
+The image is built on the PC. Later the PC will download each release by itself ([TDR 0014](../docs/decisions/tdr/0014-pull-based-deployment-blue-green.md)).
+
+## The first time
+
+1. Download the repository and enter this folder:
+
+   ```powershell
+   git clone https://github.com/Verryx-02/Order-Up.git
+   cd Order-Up/deploy
+   ```
+
+2. Build and start everything. The command ends when the web app answers:
+
+   ```powershell
+   docker compose -f compose.prod.yaml up -d --build --wait
+   ```
+
+3. Check that a page opens on the PC itself:
+
+   ```powershell
+   curl.exe http://localhost:8000/menu
+   ```
+
+4. Make it available to the other devices of the Tailscale network. This stays active after a restart:
+
+   ```powershell
+   tailscale serve --bg --http=8000 8000
+   ```
+
+5. On another device connected to Tailscale, open `http://<name of the PC>:8000`.
+
+Nothing is reachable from the internet or from the home network: only Tailscale devices can open the page, and Tailscale encrypts the connection.
+
+## Install a new version
+
+```powershell
+git pull
+docker compose -f compose.prod.yaml up -d --build --wait
+```
+
+The site does not answer for a few seconds while the web app restarts.
+
+## When something is wrong
+
+```powershell
+# What is running, and whether it is healthy
+docker compose -f compose.prod.yaml ps
+# The latest messages of the web app
+docker compose -f compose.prod.yaml logs --tail 50 web-app
+```
+
+If Docker does not answer after a restart of the PC, log in to Windows: Docker Desktop starts with the user's session.
+
+## Stop everything
+
+```powershell
+docker compose -f compose.prod.yaml down
+```
