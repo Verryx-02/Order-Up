@@ -98,3 +98,5 @@ How to read the arrows:
 | **Dependency inversion between modules**          | The domain never uses another module directly. It defines a port for what it needs, and an adapter calls the public interface of the other module. <br>In tests a fake replaces the adapter.                      |
 | **Events for side effects**                       | The module that publishes an event does not know who listens, so we can add a listener without changing it. <br>We use a direct call when the caller needs the answer, or when both changes must succeed together |
 | **Login stays at the edge**                       | The security layer gives each request the user ID and the roles, so no module calls `identity` to know who the user is                                                                                            |
+
+Next level: [Code](code.md) of a module.
