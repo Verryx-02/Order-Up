@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(title='Menu', content=~{::main})}">
+<body>
+    <main>
+        <h1>Menu</h1>
+        <ul>
+            <li th:each="dish : ${dishes}">
+                <span th:text="${dish.name}">Dish name</span>:
+                <span th:text="${dish.price} + ' €'">0.00 €</span>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

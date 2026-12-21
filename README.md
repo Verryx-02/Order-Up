@@ -36,14 +36,15 @@ It has a web app for customers and staff and an Android app for customers on the
 ├── .github/              Issue and pull request templates, code owners
 ├── README.md             How to navigate the project
 ├── CONTRIBUTING.md       Naming conventions and workflow
-└── docs/
-    ├── assignment/       Original course documents
-    ├── requirements.md   Structured requirements and open questions
-    ├── tech-stack/       Technical stack: categories, options and choices
-    └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+├── docs/
+│   ├── assignment/       Original course documents
+│   ├── requirements.md   Structured requirements and open questions
+│   ├── tech-stack/       Technical stack: categories, options and choices
+│   └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+└── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
 
-The backend, the web app, the Android app and the deployment configuration will get their own top-level folders as they are added.
+The backend, the Android app and the deployment configuration will get their own top-level folders as they are added.
 
 ## 👨‍💻 Team
 
@@ -51,7 +52,7 @@ The backend, the web app, the Android app and the deployment configuration will 
 | ------------------------------------------------------------- |
 | [Francesco Verrengia](https://github.com/Verryx-02)           |
 | [Riccardo Gottardi](https://github.com/Riccardo-Gottardi)     |
-| [polyxeni-sgouroglou](https://github.com/polyxeni-sgouroglou) |
+| [Polyxeni Sgouroglou](https://github.com/polyxeni-sgouroglou) |
 
 ## 🤝 Use of AI
 
