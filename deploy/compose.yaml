@@ -1,0 +1,76 @@
+# Starts the ready-made programs that Order Up needs, each in its own container.
+#
+# What the words below mean:
+#   image        the program to download, and its version
+#   environment  the settings passed to the program; ${NAME} is read from the .env file
+#   ports        address and port to reach the program
+#   volumes      what is kept outside the container; "name:/path" is storage managed by Docker,
+#                "./file:/path" is a file of this folder, and ":ro" makes it read-only
+#   healthcheck  the command Docker runs to know if the program is ready
+#
+# The README of the project explains how to start and stop everything.
+
+name: order-up
+
+services:
+  # The database: orders, stock, menus and accounts.
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: orderup # also the name of the database
+      # The text after ":?" is the error shown when the password is missing.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Without this line, the data would be lost with the container.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U orderup
+      # While starting, Docker checks every 5 seconds. After that, every 30.
+      start_period: 30s
+
+  # The S3 photo storage. 
+  garage:
+    image: dxflrs/garage:v2.6.0
+    # Runs as a single server, and creates the bucket and its access key on the first start.
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?copy .env.example to .env}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_ACCESS_KEY:?copy .env.example to .env}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_SECRET_KEY:?copy .env.example to .env}
+      GARAGE_DEFAULT_BUCKET: photos # an S3 bucket is like a folder for files
+    ports:
+      - "127.0.0.1:3900:3900"
+    volumes:
+      - ./garage/garage.toml:/etc/garage.toml:ro
+      - garage-data:/var/lib/garage
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      start_period: 30s
+
+  # The test mailbox: keeps every email instead of delivering it to real people.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    ports:
+      - "127.0.0.1:1025:1025" # the backend sends emails here
+      - "127.0.0.1:8025:8025" # the inbox, to open in the browser
+    volumes:
+      - mailpit-data:/data
+
+  # The entry point: it will receive every request and forward it to the web app or the backend.
+  # For now it only shows a fixed message, because neither of them runs in Docker yet.
+  caddy:
+    image: caddy:2.11.9
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - ./caddy:/etc/caddy:ro
+
+# The storage used above. It survives "docker compose down", but not "docker compose down -v".
+volumes:
+  postgres-data:
+  garage-data:
+  mailpit-data:

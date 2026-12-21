@@ -20,14 +20,14 @@ It has a web app for customers and staff and an Android app for customers on the
 
 ## 🧭 To navigate the project
 
-| To understand…                           | Read                                                                                            |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| What Order Up must do                    | [Requirements](docs/requirements.md) (original text: [assignment](docs/assignment/order-up.md)) |
-| The course's technical requirements      | [Shared requirements](docs/assignment/00_shared_requirements.pdf)                               |
-| Which tools we use, and the alternatives | [Technical stack](docs/tech-stack/README.md)                                                    |
+| To understand… | Read |
+| --- | --- |
+| What Order Up must do | [Requirements](docs/requirements.md) (original text: [assignment](docs/assignment/order-up.md)) |
+| The course's technical requirements | [Shared requirements](docs/assignment/00_shared_requirements.pdf) |
+| Which tools we use, and the alternatives | [Technical stack](docs/tech-stack/README.md) |
 | Why we made each decision | [Decision records](docs/decisions/README.md) |
-| How we name things and work together     | [Contributing guide](CONTRIBUTING.md)                                                           |
-| What we are working on, and when         | [Project board](https://github.com/Verryx-02/Order-Up/projects) (GitHub Projects)               |
+| How we name things and work together | [Contributing guide](CONTRIBUTING.md) |
+| What we are working on, and when | [Project board](https://github.com/Verryx-02/Order-Up/projects) (GitHub Projects) |
 
 ## 📁 Repository structure
 
@@ -36,6 +36,7 @@ It has a web app for customers and staff and an Android app for customers on the
 ├── .github/              Issue and pull request templates, code owners
 ├── README.md             How to navigate the project
 ├── CONTRIBUTING.md       Naming conventions and workflow
+├── deploy/               Docker Compose file and configuration of the ready-made services
 ├── docs/
 │   ├── assignment/       Original course documents
 │   ├── requirements.md   Structured requirements and open questions
@@ -44,14 +45,35 @@ It has a web app for customers and staff and an Android app for customers on the
 └── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
 
-The backend, the Android app and the deployment configuration will get their own top-level folders as they are added.
+The backend and the Android app will get their own top-level folders as they are added.
+
+## 🚀 Start the services
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/).
+
+```bash
+cd deploy
+cp .env.example .env            # only the first time
+docker compose up -d --wait     # starts all the services
+```
+
+| Service | Address | Login |
+| --- | --- | --- |
+| PostgreSQL | `localhost:5432`, database `orderup` | user `orderup`, password in `.env` |
+| Garage (photo storage) | `http://localhost:3900`, bucket `photos`, region `garage` | keys in `.env` |
+| Mailpit (test mailbox) | inbox at <http://localhost:8025>, SMTP at `localhost:1025` | none |
+| Caddy (proxy) | <http://localhost:8000> | none |
+
+Caddy only shows a fixed message until the web app and the backend run in Docker.
+
+From the same folder, `docker compose down` stops everything and keeps the data. `docker compose down -v` also **deletes the data**.
 
 ## 👨‍💻 Team
 
-| GitHub Profiles                                               |
-| ------------------------------------------------------------- |
-| [Francesco Verrengia](https://github.com/Verryx-02)           |
-| [Riccardo Gottardi](https://github.com/Riccardo-Gottardi)     |
+| GitHub Profiles |
+| --- |
+| [Francesco Verrengia](https://github.com/Verryx-02) |
+| [Riccardo Gottardi](https://github.com/Riccardo-Gottardi) |
 | [Polyxeni Sgouroglou](https://github.com/polyxeni-sgouroglou) |
 
 ## 🤝 Use of AI

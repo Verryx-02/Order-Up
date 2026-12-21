@@ -5,7 +5,7 @@
 | **17** | Database | A | PostgreSQL |
 | **18** | Data access | P | Spring Data JPA (Hibernate) |
 | **19** | Schema migrations | S | Flyway (Community) |
-| **20** | Photo storage | A | S3-compatible storage container |
+| **20** | Photo storage | A | Garage (S3-compatible storage container) |
 | **21** | Data persistence and recovery | S | Docker named volumes + scheduled `pg_dump` backups |
 
 ## 17. Database
@@ -24,6 +24,8 @@ Why PostgreSQL:
 - The data is relational, with foreign keys and constraints the database enforces
 - One instance handles far more load than one restaurant generates; indexes and read replicas are the next steps if needed
 - First-class support in Spring, and JSONB columns if a flexible field is ever needed
+
+See [TDR 0019](../decisions/tdr/0019-postgresql-18-alpine.md).
 
 ## 18. Data access
 

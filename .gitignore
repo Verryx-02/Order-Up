@@ -7,3 +7,6 @@ notes/
 
 # Course slides: local reference only, not to be published
 slide-prof/
+
+# Local passwords and keys: copy .env.example to .env
+.env
