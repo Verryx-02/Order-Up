@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Order Up'">Order Up</title>
+    <script th:src="@{/js/htmx.min.js}" defer></script>
+</head>
+<body>
+    <header>
+        <a th:href="@{/}">Order Up</a>
+    </header>
+
+    <main th:replace="${content}">
+        The page content goes here.
+    </main>
+
+    <footer>
+        Order Up · Advanced Software Engineering
+    </footer>
+</body>
+</html>
