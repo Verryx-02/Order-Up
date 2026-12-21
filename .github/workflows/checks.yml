@@ -1,0 +1,56 @@
+# Builds, tests and checks the quality of every component.
+# Runs on every pull request, also when only documents change: a required
+# check that does not start would block the merge.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  # Also after a merge, to check the final state of main
+  push:
+    branches: [main]
+
+# The jobs can only read the repository
+permissions:
+  contents: read
+
+# A new push to a pull request stops the run of the previous one
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web-app:
+    name: Web app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web-app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The whole history: SonarQube uses it to tell new code from old code
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          # Keeps the downloaded libraries for the next run
+          cache: maven
+          cache-dependency-path: web-app/pom.xml
+
+      # Compiles, runs the tests and writes the coverage report
+      - name: Build and test
+        run: ./mvnw --batch-mode verify
+
+      # Sends the code and the coverage to SonarQube Cloud, then waits for the
+      # quality gate. The job fails when the gate fails (TDR 0010).
+      - name: Check the quality
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          ./mvnw --batch-mode
+          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.qualitygate.wait=true
