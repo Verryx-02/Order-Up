@@ -20,38 +20,42 @@ It has a web app for customers and staff and an Android app for customers on the
 
 ## 🧭 To navigate the project
 
-| To understand…                           | Read                                                                                            |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| What Order Up must do                    | [Requirements](docs/requirements.md) (original text: [assignment](docs/assignment/order-up.md)) |
-| The course's technical requirements      | [Shared requirements](docs/assignment/00_shared_requirements.pdf)                               |
-| Which tools we use, and the alternatives | [Technical stack](docs/tech-stack/README.md)                                                    |
+| To understand… | Read |
+| --- | --- |
+| What Order Up must do | [Requirements](docs/requirements.md) (original text: [assignment](docs/assignment/order-up.md)) |
+| The course's technical requirements | [Shared requirements](docs/assignment/00_shared_requirements.pdf) |
+| Which tools we use, and the alternatives | [Technical stack](docs/tech-stack/README.md) |
+| How the system is structured | [Architecture](docs/architecture/README.md) (C4 diagrams) |
+| How the backend is split into modules | [Components](docs/architecture/components.md) |
 | Why we made each decision | [Decision records](docs/decisions/README.md) |
-| How we name things and work together     | [Contributing guide](CONTRIBUTING.md)                                                           |
-| What we are working on, and when         | [Project board](https://github.com/Verryx-02/Order-Up/projects) (GitHub Projects)               |
+| How we name things and work together | [Contributing guide](CONTRIBUTING.md) |
+| What we are working on, and when | [Project board](https://github.com/Verryx-02/Order-Up/projects) (GitHub Projects) |
 
 ## 📁 Repository structure
 
 ```
 .
-├── .github/              Issue and pull request templates, code owners
+├── .github/              Issue and pull request templates, code owners, branch ruleset
 ├── README.md             How to navigate the project
 ├── CONTRIBUTING.md       Naming conventions and workflow
-└── docs/
-    ├── assignment/       Original course documents
-    ├── requirements.md   Structured requirements and open questions
-    ├── tech-stack/       Technical stack: categories, options and choices
-    └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+├── docs/
+│   ├── assignment/       Original course documents
+│   ├── requirements.md   Structured requirements and open questions
+│   ├── tech-stack/       Technical stack: categories, options and choices
+│   ├── architecture/     C4 diagrams (context, containers, components, code)
+│   └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+└── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
 
-The backend, the web app, the Android app and the deployment configuration will get their own top-level folders as they are added.
+The backend, the Android app and the deployment configuration will get their own top-level folders as they are added.
 
 ## 👨‍💻 Team
 
-| GitHub Profiles                                               |
-| ------------------------------------------------------------- |
-| [Francesco Verrengia](https://github.com/Verryx-02)           |
-| [Riccardo Gottardi](https://github.com/Riccardo-Gottardi)     |
-| [polyxeni-sgouroglou](https://github.com/polyxeni-sgouroglou) |
+| GitHub Profiles |
+| --- |
+| [Francesco Verrengia](https://github.com/Verryx-02) |
+| [Riccardo Gottardi](https://github.com/Riccardo-Gottardi) |
+| [Polyxeni Sgouroglou](https://github.com/polyxeni-sgouroglou) |
 
 ## 🤝 Use of AI
 
