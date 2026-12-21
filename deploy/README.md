@@ -73,10 +73,17 @@ docker compose -f compose.prod.yaml ps
 docker compose -f compose.prod.yaml logs --tail 50 web-app
 ```
 
-If Docker does not answer after a restart of the PC, log in to Windows: Docker Desktop starts with the user's session.
+If the start stops with `port is already allocated`, another program uses port 8090. Choose a free one in `compose.prod.yaml`, and use it in the `tailscale serve` command too.
+
+## After the PC is turned off
+
+Order Up starts again together with Docker Desktop, which starts when someone logs in to Windows. For this, turn on "Start Docker Desktop when you sign in" in its settings.  
+The page can show an error for a few seconds, until the web app is ready.
 
 ## Stop everything
 
 ```powershell
 docker compose -f compose.prod.yaml down
+# Closes the access from the other devices
+tailscale serve --http=8090 off
 ```
