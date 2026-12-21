@@ -14,7 +14,7 @@ services:
     # The only open port. 127.0.0.1 means that only the PC itself can reach it:
     # Tailscale makes it available to the other devices.
     ports:
-      - "127.0.0.1:8000:80"
+      - "127.0.0.1:8090:80"
     volumes:
       - ./caddy:/etc/caddy:ro
     depends_on:

@@ -5,6 +5,25 @@ These steps run Order Up on the production PC, a Windows machine with Docker Des
 For now only the web app and Caddy run there. The backend and its services will be added together.  
 The image is built on the PC. Later the PC will download each release by itself ([TDR 0014](../docs/decisions/tdr/0014-pull-based-deployment-blue-green.md)).
 
+## Before using Docker through SSH
+
+Skip this part if you are sitting at the PC.
+
+Through SSH, Docker cannot read the login saved in Windows, and stops with `A specified logon session does not exist`. Our images are public, so we use a second Docker configuration without any login.
+
+Create it once:
+
+```powershell
+mkdir $HOME\.docker-orderup
+@{ auths = @{ 'none.invalid' = @{} }; cliPluginsExtraDirs = @("$HOME\.docker\cli-plugins", "$env:ProgramFiles\Docker\cli-plugins", "$env:ProgramFiles\Docker\Docker\resources\cli-plugins") } | ConvertTo-Json -Depth 5 | Set-Content -Encoding ascii $HOME\.docker-orderup\config.json
+```
+
+Then choose it every time you connect:
+
+```powershell
+$env:DOCKER_CONFIG = "$HOME\.docker-orderup"
+```
+
 ## The first time
 
 1. Download the repository and enter this folder:
@@ -23,16 +42,16 @@ The image is built on the PC. Later the PC will download each release by itself 
 3. Check that a page opens on the PC itself:
 
    ```powershell
-   curl.exe http://localhost:8000/menu
+   curl.exe http://localhost:8090/menu
    ```
 
 4. Make it available to the other devices of the Tailscale network. This stays active after a restart:
 
    ```powershell
-   tailscale serve --bg --http=8000 8000
+   tailscale serve --bg --http=8090 8090
    ```
 
-5. On another device connected to Tailscale, open `http://<name of the PC>:8000`.
+5. On another device connected to Tailscale, open `http://<name of the PC>:8090`.
 
 Nothing is reachable from the internet or from the home network: only Tailscale devices can open the page, and Tailscale encrypts the connection.
 
