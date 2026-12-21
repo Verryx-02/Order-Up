@@ -66,7 +66,10 @@ docker compose up -d --wait     # starts all the services
 
 Caddy only shows a fixed message until the web app and the backend run in Docker.
 
-From the same folder, `docker compose down` stops everything and keeps the data. `docker compose down -v` also **deletes the data**.
+From the same folder, `docker compose down` stops everything and keeps the data.
+
+> [!WARNING]
+> `docker compose down -v` also **deletes the data**.
 
 ## 👨‍💻 Team
 
