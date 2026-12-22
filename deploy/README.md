@@ -2,7 +2,8 @@
 
 These steps run Order Up on the production PC, a Windows machine with Docker Desktop, Git and Tailscale. Type the commands in PowerShell, also through SSH. To work on your own computer, follow the main [README](../README.md) instead.
 
-For now only the web app and Caddy run there. The backend and its services will be added together.  
+Caddy, the web app, the backend and PostgreSQL run there. Only the web app can be opened from outside: the backend and the database have no open port.  
+Garage and Mailpit will be added with the first features that use them.  
 The image is built on the PC. Later the PC will download each release by itself ([TDR 0014](../docs/decisions/tdr/0014-pull-based-deployment-blue-green.md)).
 
 ## Before using Docker through SSH
@@ -33,25 +34,36 @@ $env:DOCKER_CONFIG = "$HOME\.docker-orderup"
    cd Order-Up/deploy
    ```
 
-2. Build and start everything. The command ends when the web app answers:
+2. Create the password of the database. It is random, and it goes in a folder next to the repository, so it can never end up on GitHub:
+
+   ```powershell
+   mkdir ../../order-up-secrets
+   $bytes = New-Object byte[] 32
+   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+   -join ($bytes | ForEach-Object { $_.ToString('x2') }) | Set-Content -NoNewline -Encoding ascii ../../order-up-secrets/postgres-password.txt
+   ```
+
+   Only your Windows account and the administrators can read a folder inside your user folder. If the repository is somewhere else, check who can read it.
+
+3. Build and start everything. The command ends when the web app and the backend answer:
 
    ```powershell
    docker compose -f compose.prod.yaml up -d --build --wait
    ```
 
-3. Check that a page opens on the PC itself:
+4. Check that a page opens on the PC itself:
 
    ```powershell
    curl.exe http://localhost:8090/menu
    ```
 
-4. Make it available to the other devices of the Tailscale network. This stays active after a restart:
+5. Make it available to the other devices of the Tailscale network. This stays active after a restart:
 
    ```powershell
    tailscale serve --bg --http=8090 8090
    ```
 
-5. On another device connected to Tailscale, open `http://<name of the PC>:8090`.
+6. On another device connected to Tailscale, open `http://<name of the PC>:8090`.
 
 Nothing is reachable from the internet or from the home network: only Tailscale devices can open the page, and Tailscale encrypts the connection.
 
@@ -62,7 +74,7 @@ git pull
 docker compose -f compose.prod.yaml up -d --build --wait
 ```
 
-The site does not answer for a few seconds while the web app restarts.
+The site does not answer for a few seconds while the programs restart. The data in the database stays.
 
 ## When something is wrong
 
@@ -71,14 +83,18 @@ The site does not answer for a few seconds while the web app restarts.
 docker compose -f compose.prod.yaml ps
 # The latest messages of the web app
 docker compose -f compose.prod.yaml logs --tail 50 web-app
+# The latest messages of the backend
+docker compose -f compose.prod.yaml logs --tail 50 backend
 ```
 
 If the start stops with `port is already allocated`, another program uses port 8090. Choose a free one in `compose.prod.yaml`, and use it in the `tailscale serve` command too.
 
+If the backend stops with `password authentication failed`, the password file changed after the database was created. PostgreSQL reads the file only the first time: put the old password back.
+
 ## After the PC is turned off
 
 Order Up starts again together with Docker Desktop, which starts when someone logs in to Windows. For this, turn on "Start Docker Desktop when you sign in" in its settings.  
-The page can show an error for a few seconds, until the web app is ready.
+The page can show an error for a few seconds, until the web app is ready. The backend can restart a few times by itself, until the database is ready.
 
 ## Stop everything
 
@@ -87,3 +103,5 @@ docker compose -f compose.prod.yaml down
 # Closes the access from the other devices
 tailscale serve --http=8090 off
 ```
+
+The data stays, and comes back at the next start. `docker compose -f compose.prod.yaml down -v` also **deletes the database**.

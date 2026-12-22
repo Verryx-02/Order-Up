@@ -1,8 +1,8 @@
 # Runs Order Up on the production PC. The steps are in deploy/README.md.
 # For your own computer, use compose.yaml instead.
 #
-# For now there are only the web app and Caddy. The backend and the services it
-# needs (database, photos, emails) will be added together.
+# Garage (photos) and Mailpit (emails) are not here yet: we add each one together
+# with the first feature that uses it.
 
 name: order-up-prod
 
@@ -24,6 +24,49 @@ services:
     cpus: 0.5
     mem_limit: 128m
 
+  # Only the containers of this file can reach the backend: it has no open port
+  # and Caddy does not forward requests to it.
+  backend:
+    build: ../backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/orderup
+      SPRING_DATASOURCE_USERNAME: orderup
+      # Every file in this folder is a setting: the name of the file is the name
+      # of the setting. This is how the backend gets the password.
+      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+    secrets:
+      - source: postgres-password
+        target: spring.datasource.password
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # Also checks the connection to the database.
+      test: wget -q --spider http://127.0.0.1:8080/actuator/health
+      start_period: 60s
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 768m
+
+  # The database. No open port: only the backend uses it.
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: orderup # also the name of the database
+      # Used only the first time, when the database is created.
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    secrets:
+      - postgres-password
+    volumes:
+      # Without this line, the data would be lost with the container.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U orderup
+      start_period: 30s
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 512m
+
   web-app:
     build: ../web-app
     healthcheck:
@@ -33,3 +76,13 @@ services:
     restart: unless-stopped
     cpus: 1
     mem_limit: 512m
+
+# The passwords are files next to the repository, never inside it (TDR 0011).
+# deploy/README.md explains how to create them.
+secrets:
+  postgres-password:
+    file: ../../order-up-secrets/postgres-password.txt
+
+# Survives "docker compose down", but not "docker compose down -v".
+volumes:
+  postgres-data:
