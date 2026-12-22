@@ -22,10 +22,10 @@ flowchart TB
         reporting["<b>reporting</b><br>[Component: Spring module]<br>Service summaries"]:::component
         notification["<b>notification</b><br>[Component: Spring module]<br>In-app notifications and emails"]:::component
         ordering["<b>ordering</b><br>[Component: Spring module]<br>Cart and order lifecycle"]:::component
-        menu["<b>menu</b><br>[Component: Spring module]<br>Dishes, options, dish limits and portions left"]:::component
+        menu["<b>menu</b><br>[Component: Spring module]<br>Dishes, options and portions left"]:::component
         payment["<b>payment</b><br>[Component: Spring module]<br>Payments and refunds"]:::component
         inventory["<b>inventory</b><br>[Component: Spring module]<br>Ingredient stock"]:::component
-        capacity["<b>capacity</b><br>[Component: Spring module]<br>Service hours and collection slots"]:::component
+        capacity["<b>capacity</b><br>[Component: Spring module]<br>Service hours, slots and dish limits"]:::component
         identity["<b>identity</b><br>[Component: Spring module]<br>Users, roles and login"]:::component
     end
 
@@ -45,12 +45,12 @@ flowchart TB
     reporting -->|"reads service periods"| capacity
     notification -.->|"listens to order events"| ordering
     notification -.->|"listens to account events"| identity
-    ordering -->|"reads prices and recipes, reserves and releases dish portions"| menu
+    ordering -->|"reads prices and recipes"| menu
     ordering -->|"reserves, consumes and releases ingredients"| inventory
-    ordering -->|"reserves and releases collection slots"| capacity
+    ordering -->|"reserves and releases slots and dish limits"| capacity
     ordering -->|"requests payments and refunds, listens to results"| payment
     menu -->|"reads available stock"| inventory
-    menu -->|"reads service periods"| capacity
+    menu -->|"reads dish limits"| capacity
 
 	menu -->|"stores photos [S3 API]"| photos
     assistant -->|"asks for suggestions [HTTPS]"| llm
@@ -74,9 +74,9 @@ How to read the arrows:
 | Module | Responsibility | Data it owns |
 | --- | --- | --- |
 | `identity` | Registration, login, account management, roles, password change and reset | Users, roles, password reset tokens |
-| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable; dish limits per service period; computes how many portions can still be ordered, from the stock in `inventory`, the recipes and its own dish limits | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references, dish limits and the portions reserved against them |
+| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable; computes how many portions can still be ordered, from the stock in `inventory`, the recipes and the dish limits in `capacity` | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
 | `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, stock movement history |
-| `capacity` | Service hours, collection slots and their capacity | Service periods, slots, slot reservations |
+| `capacity` | Service hours, collection slots and their capacity, dish limits per service period | Service periods, slots, slot reservations, dish limits |
 | `ordering` | Cart, checkout recheck, order lifecycle and its timeline, rejection and cancellation, payment deadline expiry, collection estimate, handover, closing of uncollected orders | Carts, orders with agreed prices and options, status timeline |
 | `payment` | Online (simulated) and pay-on-collection payments, duplicate confirmations, refunds | Payments, refunds |
 | `kitchen` | Kitchen board; who prepares which order. The order state itself stays in `ordering` | Preparation assignments |
