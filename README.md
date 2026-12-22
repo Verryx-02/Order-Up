@@ -48,8 +48,6 @@ It has a web app for customers and staff and an Android app for customers on the
 └── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
 
-The backend, the Android app and the deployment configuration will get their own top-level folders as they are added.
-
 ## 👨‍💻 Team
 
 | GitHub Profiles |
