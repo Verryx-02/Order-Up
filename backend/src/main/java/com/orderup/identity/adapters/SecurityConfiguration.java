@@ -20,7 +20,10 @@ class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers("/csrf").permitAll()
+                        // Open without login:
+                        // /csrf, because nobody could log in without it
+                        // /actuator/health, because the health check on the production PC has no login and would be refused
+                        .requestMatchers("/csrf", "/actuator/health").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(login -> login
                         .loginProcessingUrl("/login")
