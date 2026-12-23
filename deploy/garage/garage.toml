@@ -1,0 +1,19 @@
+# Settings of Garage, the photo storage.
+# The secrets are not here: they come from the .env file, see compose.yaml.
+
+# Where Garage keeps its data, inside the container. compose.yaml saves this folder in a volume.
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+db_engine = "sqlite"
+
+# One server, so one copy of each photo.
+replication_factor = 1
+
+# Communication between Garage servers. Required, even if we have only one.
+rpc_bind_addr = "[::]:3901"
+rpc_public_addr = "127.0.0.1:3901"
+
+# Where the backend connects to save and read photos. "[::]" means every address of the container.
+[s3_api]
+s3_region = "garage"
+api_bind_addr = "[::]:3900"
