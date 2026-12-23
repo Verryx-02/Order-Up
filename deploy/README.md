@@ -94,6 +94,7 @@ If the backend stops with `password authentication failed`, the password file ch
 ## After the PC is turned off
 
 Order Up starts again together with Docker Desktop, which starts when someone logs in to Windows. For this, turn on "Start Docker Desktop when you sign in" in its settings.  
+This also works when the containers were stopped before turning off the PC. To keep Order Up off, use the commands in [Stop everything](#stop-everything).  
 The page can show an error for a few seconds, until the web app is ready. The backend can restart a few times by itself, until the database is ready.
 
 ## Stop everything

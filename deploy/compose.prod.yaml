@@ -20,7 +20,9 @@ services:
     depends_on:
       web-app:
         condition: service_healthy # wait until the web app answers
-    restart: unless-stopped # start again after a crash or a restart of the PC
+    # Start again after a crash or a restart of the PC. Not "unless-stopped": it
+    # would leave off the containers that were stopped before turning off the PC.
+    restart: always
     cpus: 0.5
     mem_limit: 128m
 
@@ -44,7 +46,7 @@ services:
       # Also checks the connection to the database.
       test: wget -q --spider http://127.0.0.1:8080/actuator/health
       start_period: 60s
-    restart: unless-stopped
+    restart: always
     cpus: 1
     mem_limit: 768m
 
@@ -63,7 +65,7 @@ services:
     healthcheck:
       test: pg_isready -h 127.0.0.1 -U orderup
       start_period: 30s
-    restart: unless-stopped
+    restart: always
     cpus: 1
     mem_limit: 512m
 
@@ -73,7 +75,7 @@ services:
       # Asks for the home page, to know if the web app is ready.
       test: wget -q --spider http://127.0.0.1:8081/
       start_period: 60s
-    restart: unless-stopped
+    restart: always
     cpus: 1
     mem_limit: 512m
 
