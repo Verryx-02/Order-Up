@@ -12,9 +12,11 @@ services:
     image: caddy:2.11.9
     command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.prod"]
     # The only open port. 127.0.0.1 means that only the PC itself can reach it:
-    # Tailscale makes it available to the other devices.
+    # Tailscale makes it available to the other devices, on port 8090.
+    # The two numbers must be different: with the same one, Docker does not open
+    # its port when Tailscale starts first, and shows no error.
     ports:
-      - "127.0.0.1:8090:80"
+      - "127.0.0.1:8091:80"
     volumes:
       - ./caddy:/etc/caddy:ro
     depends_on:

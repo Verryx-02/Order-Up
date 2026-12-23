@@ -1,5 +1,5 @@
 # Settings of Caddy on the production PC.
-# ":80" is the port inside the container. Outside it is 8090, see compose.prod.yaml.
+# ":80" is the port inside the container. Outside it is 8091, see compose.prod.yaml.
 :80 {
 	# "web-app" is the name of the service in compose.prod.yaml.
 	reverse_proxy web-app:8081

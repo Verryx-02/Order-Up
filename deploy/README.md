@@ -54,13 +54,13 @@ $env:DOCKER_CONFIG = "$HOME\.docker-orderup"
 4. Check that a page opens on the PC itself:
 
    ```powershell
-   curl.exe http://localhost:8090/menu
+   curl.exe http://localhost:8091/menu
    ```
 
-5. Make it available to the other devices of the Tailscale network. This stays active after a restart:
+5. Make it available to the other devices of the Tailscale network, on port 8090. This stays active after a restart:
 
    ```powershell
-   tailscale serve --bg --http=8090 8090
+   tailscale serve --bg --http=8090 8091
    ```
 
 6. On another device connected to Tailscale, open `http://<name of the PC>:8090`.
@@ -87,7 +87,9 @@ docker compose -f compose.prod.yaml logs --tail 50 web-app
 docker compose -f compose.prod.yaml logs --tail 50 backend
 ```
 
-If the start stops with `port is already allocated`, another program uses port 8090. Choose a free one in `compose.prod.yaml`, and use it in the `tailscale serve` command too.
+If the start stops with `port is already allocated`, another program uses port 8091. Choose a free one in `compose.prod.yaml`, different from 8090, and use it as the last number of the `tailscale serve` command.
+
+If the page shows error 502, Tailscale works but Caddy does not answer. Check with `ps` that Caddy is running and shows `127.0.0.1:8091->80/tcp`.
 
 If the backend stops with `password authentication failed`, the password file changed after the database was created. PostgreSQL reads the file only the first time: put the old password back.
 
