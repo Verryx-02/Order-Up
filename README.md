@@ -38,6 +38,7 @@ It has a web app for customers and staff and an Android app for customers on the
 ├── .github/              Issue and pull request templates, code owners, branch ruleset
 ├── README.md             How to navigate the project
 ├── CONTRIBUTING.md       Naming conventions and workflow
+├── deploy/               Docker Compose file and configuration of the ready-made services
 ├── docs/
 │   ├── assignment/       Original course documents
 │   ├── requirements.md   Structured requirements and open questions
@@ -47,6 +48,30 @@ It has a web app for customers and staff and an Android app for customers on the
 ├── backend/              Spring Boot backend, a modular monolith
 └── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
+
+## 🚀 Start the services
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/).
+
+```bash
+cd deploy
+cp .env.example .env            # only the first time
+docker compose up -d --wait     # starts all the services
+```
+
+| Service | Address | Login |
+| --- | --- | --- |
+| PostgreSQL | `localhost:5432`, database `orderup` | user `orderup`, password in `.env` |
+| Garage (photo storage) | `http://localhost:3900`, bucket `photos`, region `garage` | keys in `.env` |
+| Mailpit (test mailbox) | inbox at <http://localhost:8025>, SMTP at `localhost:1025` | none |
+| Caddy (proxy) | <http://localhost:8000> | none |
+
+Caddy only shows a fixed message until the web app and the backend run in Docker.
+
+From the same folder, `docker compose down` stops everything and keeps the data.
+
+> [!WARNING]
+> `docker compose down -v` also **deletes the data**.
 
 ## 👨‍💻 Team
 

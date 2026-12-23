@@ -1,0 +1,6 @@
+# Settings of Caddy, the entry point of Order Up.
+# ":80" is the port inside the container. On your computer it is http://localhost:8000, see compose.yaml.
+:80 {
+	# Placeholder answer, until there is an application to forward the requests to.
+	respond "Order Up: Caddy is running"
+}
