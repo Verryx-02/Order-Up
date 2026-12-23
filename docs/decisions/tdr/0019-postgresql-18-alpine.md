@@ -16,11 +16,12 @@ We need a database, a version of it and a Docker image to run it.
 
 ## Decision
 
-We use PostgreSQL 18 with the official Alpine image, `postgres:18.7-alpine`.
+We use PostgreSQL 18 with the official Alpine image, `postgres:18.7-alpine`, and ICU to sort text.
 
 - PostgreSQL, because it has reliable transactions and row locking, it fits linked data, and two team members already know it.
 - Version 18, because Flyway does not support version 19 yet: both the release used by Spring Boot (12.11.0) and the latest one (13.15.0) stop at 18.
-- The Alpine image, because it takes 441 MB on disk instead of 702 MB, and its only drawback for us is how it sorts text. (Almond, Zucchini, avocado instead of Almond, avocado, Zucchini)
+- The Alpine image, because it takes 441 MB on disk instead of 702 MB.
+- ICU, a library that sorts text by the rules of a language, because the default sorting of the Alpine image puts lowercase and accented names last. The image already includes it.
 
 ## Alternatives considered
 
@@ -44,12 +45,23 @@ Image:
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Alpine** | **441 MB on disk** | **Sorts uppercase letters before lowercase ones, and accented letters last** |
+| **Alpine** | **441 MB on disk** | **Needs one setting to sort text as people expect** |
 | Debian (default) | Sorts text as people expect | 702 MB on disk |
+
+Sorting of text:
+
+| Option | Example | Advantages | Disadvantages |
+| --- | --- | --- | --- |
+| **ICU, set for the whole database** | **Almond, Àncora, avocado, Zucchini** | **Every list is sorted correctly, without thinking about it** | **Chosen when the database is created; slower to sort, but not noticeable for us: 0.18 ms instead of 0.13 ms for 200 names** |
+| ICU, set on single columns | Almond, Àncora, avocado, Zucchini | Can be added later | Easy to forget on a new column |
+| A second column with a simplified name, without capital letters and accents | Almond, Àncora, avocado, Zucchini | Fastest to sort | One more column for each name, to keep updated |
+| Default of the Alpine image | Almond, Zucchini, avocado, Àncora | No setting | Lowercase and accented names come last |
 
 ## Consequences
 
-- The backend saves the names of dishes and ingredients with a capital first letter, so that lists sorted by name look right. Names that start with an accented letter still come last.
+- Every database is created with `POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en"`: on our computers, in the tests and in production.
+- A database created without this setting must be created again.
+- A new version of the image can include a new version of ICU. PostgreSQL then shows a warning, and we rebuild the indexes with `REINDEX`.
 - Integration tests use the same image as production ([TDR 0006](0006-testcontainers.md)).
-- Changing to the Debian image later means exporting the data and importing it into a new database, because the two images sort text differently.
+- Changing to the Debian image later means exporting the data and importing it into a new database, because the two images can sort text differently.
 - Moving to version 19 needs Flyway to support it first, and a migration of the data.

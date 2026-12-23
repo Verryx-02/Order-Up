@@ -20,6 +20,9 @@ services:
       POSTGRES_USER: orderup # also the name of the database
       # The text after ":?" is the error shown when the password is missing.
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      # Sorts names as people expect: Almond, Àncora, avocado, Zucchini.
+      # Used only the first time, when the database is created.
+      POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en"
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
