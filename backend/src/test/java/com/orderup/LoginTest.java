@@ -97,6 +97,13 @@ class LoginTest {
         }
     }
 
+    @Test
+    void testUsersDoNotExistWithoutTheLocalProfile() {
+        Integer testUsers = jdbc.queryForObject(
+                "select count(*) from users where email like '%@orderup.test'", Integer.class);
+        assertThat(testUsers).isZero();
+    }
+
     private String createUser(String role) {
         String email = UUID.randomUUID() + "@example.com";
         Long id = jdbc.queryForObject("insert into users (email, password_hash) values (?, ?) returning id",
