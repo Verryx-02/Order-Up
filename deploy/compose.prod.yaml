@@ -75,6 +75,9 @@ services:
 
   web-app:
     build: ../web-app
+    environment:
+      # Where the web app finds the backend
+      BACKEND_URL: http://backend:8080
     healthcheck:
       # Asks for the home page, to know if the web app is ready.
       test: wget -q --spider http://127.0.0.1:8081/
