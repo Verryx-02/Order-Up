@@ -53,6 +53,6 @@ classDiagram
 How to read it:
 
 - A dashed line with a triangle means "implements". A solid arrow means "depends on".
-- The core of `ordering` knows only its own interfaces. Only `InventoryAdapter` knows that `inventory` exists.
+- The core of `ordering` knows only its own interfaces. Only `AvailabilityAdapter` knows that `availability` exists.
 - In the tests of `OrderService`, a fake replaces each adapter.
 - `availability` shows the others only its interfaces, here `ReserveItems`. `AvailabilityService` stays hidden and can change freely.
