@@ -34,6 +34,34 @@ updates:
       prefix: build
       include: scope
 
+  # The libraries of the backend
+  - package-ecosystem: maven
+    directory: /backend
+    schedule:
+      interval: monthly
+    groups:
+      backend-libraries:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  # The Java images in the Dockerfile of the backend
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: monthly
+    groups:
+      java-images:
+        patterns: ["*"]
+    ignore:
+      # We stay on Java 25, the long-term version
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: build
+      include: scope
+
   # The programs that run with Docker Compose
   - package-ecosystem: docker-compose
     directory: /deploy

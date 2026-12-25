@@ -35,10 +35,10 @@ It has a web app for customers and staff and an Android app for customers on the
 
 ```
 .
-├── .github/              Issue and pull request templates, code owners, branch ruleset
+├── .github/              Issue and pull request templates, code owners, automatic checks, branch ruleset
 ├── README.md             How to navigate the project
 ├── CONTRIBUTING.md       Naming conventions and workflow
-├── deploy/               Docker Compose file and configuration of the ready-made services
+├── deploy/               Docker Compose files, for our computers and for production
 ├── docs/
 │   ├── assignment/       Original course documents
 │   ├── requirements.md   Structured requirements and open questions
@@ -66,12 +66,14 @@ docker compose up -d --wait     # starts all the services
 | Mailpit (test mailbox) | inbox at <http://localhost:8025>, SMTP at `localhost:1025` | none |
 | Caddy (proxy) | <http://localhost:8000> | none |
 
-Caddy only shows a fixed message until the web app and the backend run in Docker.
+Caddy only shows a fixed message here, because on our computers the web app and the backend run outside Docker.
 
 From the same folder, `docker compose down` stops everything and keeps the data.
 
 > [!WARNING]
 > `docker compose down -v` also **deletes the data**.
+
+To run Order Up on the production PC, follow the [deployment guide](deploy/README.md).
 
 ## 👨‍💻 Team
 

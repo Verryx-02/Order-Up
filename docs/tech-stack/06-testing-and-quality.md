@@ -126,5 +126,5 @@ Results before and after scaling are compared from the two HTML reports.
 **Decision: the SonarQube Cloud default gate ("Sonar way")**, documented with its conditions on new code: no new bugs, no new vulnerabilities, maintainability rating A, every new security hotspot reviewed, coverage of at least 80% and duplication of at most 3%. Coverage and duplication are not checked when fewer than 20 lines are new. See [TDR 0010](../decisions/tdr/0010-static-analysis-and-quality-gate.md).
 
 - One SonarQube Cloud project per component (backend, web app, mobile app), each importing its own coverage report, because new code without a coverage report is expected to count as 0% and fail the gate.
-- The required checks on `main` are the CI jobs that run the analyses, one per component, each failing when its gate fails (`sonar.qualitygate.wait`, to be verified when the workflows are written). Separate job names avoid three checks sharing the name "SonarCloud Code Analysis".
+- The required checks on `main` are the CI jobs that run the analyses, one per component, each failing when its gate fails (`sonar.qualitygate.wait`). Separate job names avoid three checks sharing the name "SonarCloud Code Analysis".
 - Code is excluded from analysis only with a written justification.
