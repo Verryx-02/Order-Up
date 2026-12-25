@@ -72,6 +72,8 @@ Nothing is reachable from the internet or from the home network: only Tailscale 
 ```powershell
 git pull
 docker compose -f compose.prod.yaml up -d --build --wait
+# Caddy reads its settings only when it starts
+docker compose -f compose.prod.yaml restart caddy
 ```
 
 The site does not answer for a few seconds while the programs restart. The data in the database stays, and the backend creates the new tables by itself.
