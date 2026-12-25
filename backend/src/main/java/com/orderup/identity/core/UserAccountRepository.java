@@ -6,4 +6,5 @@ import java.util.Optional;
 public interface UserAccountRepository {
 
     Optional<UserAccount> findByEmail(String email);
+    Optional<UserAccount> findById(long id);
 }

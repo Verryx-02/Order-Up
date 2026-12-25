@@ -46,6 +46,10 @@ class UserEntity {
         this.roles = roles;
     }
 
+    Long getId() {
+        return id;
+    }
+    
     String getEmail() {
         return email;
     }

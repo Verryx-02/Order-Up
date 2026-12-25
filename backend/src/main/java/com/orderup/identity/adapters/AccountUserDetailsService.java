@@ -25,7 +25,8 @@ class AccountUserDetailsService implements UserDetailsService {
         UserAccount account = accounts.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("No account with this email"));
 
-        return User.withUsername(account.email())
+        // Spring Security calls it "username", but we give it the user ID: an email can change, an ID never does
+        return User.withUsername(String.valueOf(account.id()))
                 .password(account.passwordHash())
                 .roles(account.roles().stream().map(Role::name).toArray(String[]::new))
                 .build();

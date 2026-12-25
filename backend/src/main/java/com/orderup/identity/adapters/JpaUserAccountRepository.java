@@ -22,7 +22,15 @@ class JpaUserAccountRepository implements UserAccountRepository {
     @Override
     public Optional<UserAccount> findByEmail(String email) {
         // The table only stores lowercase emails
-        return users.findByEmail(email.toLowerCase(Locale.ROOT))
-                .map(user -> new UserAccount(user.getEmail(), user.getPasswordHash(), Set.copyOf(user.getRoles())));
+        return users.findByEmail(email.toLowerCase(Locale.ROOT)).map(this::toAccount);
+    }
+    
+    @Override
+    public Optional<UserAccount> findById(long id) {
+        return users.findById(id).map(this::toAccount);
+    }
+
+    private UserAccount toAccount(UserEntity user) {
+        return new UserAccount(user.getId(), user.getEmail(), user.getPasswordHash(), Set.copyOf(user.getRoles()));
     }
 }

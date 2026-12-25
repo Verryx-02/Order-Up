@@ -20,6 +20,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Logs in and out over real HTTP, like the web app does. Every test creates its own user. */
 @Tag("issue-32")
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-@Import({TestcontainersConfiguration.class, LoginTest.ManagerOnlyController.class})
+@Import({TestcontainersConfiguration.class, LoginTest.ManagerOnlyController.class, LoginTest.UserIdController.class})
 class LoginTest {
 
     private static final String PASSWORD = "a-test-password";
@@ -54,6 +55,20 @@ class LoginTest {
         HttpResponse<String> me = client.get("/me");
         assertThat(me.statusCode()).isEqualTo(200);
         assertThat(me.body()).contains(email, "KITCHEN");
+    }
+
+    @Test
+    void theUserIdStaysTheSameWhenTheEmailChanges() throws Exception {
+        String email = createUser("CUSTOMER");
+        Long id = jdbc.queryForObject("select id from users where email = ?", Long.class, email);
+        Client client = new Client();
+        client.logIn(email, PASSWORD);
+
+        String newEmail = "new-" + email;
+        jdbc.update("update users set email = ? where id = ?", newEmail, id);
+
+        assertThat(client.get("/test/user-id").body()).isEqualTo(id.toString());
+        assertThat(client.get("/me").body()).contains(newEmail);
     }
 
     @Test
@@ -127,6 +142,16 @@ class LoginTest {
         @PreAuthorize("hasRole('MANAGER')")
         String managerOnly() {
             return "ok";
+        }
+    }
+
+    /** Asks who is logged in, the way the cart and the orders will do it. */
+    @RestController
+    static class UserIdController {
+
+        @GetMapping("/test/user-id")
+        String userId(Authentication user) {
+            return user.getName();
         }
     }
 

@@ -1,4 +1,4 @@
--- The email is the login name. 100 characters, the most that spring_session can store.
+-- Users log in with their email. Because an email can change, other tables must remember the user by id, not by email.
 CREATE TABLE users (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     email         VARCHAR(100) NOT NULL UNIQUE CHECK (email = lower(email)),
