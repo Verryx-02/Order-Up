@@ -17,6 +17,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @Profile("local")
+// SonarQube warns about the password in the code. It is public on purpose, see above
+@SuppressWarnings({"java:S2068", "java:S6437"})
 class TestUsers implements ApplicationRunner {
 
     private static final String PASSWORD = "order-up";

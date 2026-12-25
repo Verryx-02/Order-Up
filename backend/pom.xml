@@ -34,6 +34,8 @@
 		<sonar.projectKey>Verryx-02_Order-Up_backend</sonar.projectKey>
 		<!-- By default only the Java code is checked: this adds the other files, such as the settings -->
 		<sonar.sources>pom.xml,src/main</sonar.sources>
+		<!-- Copied from Spring Session, so we do not change it. SonarQube reads it as Oracle SQL and asks for types that PostgreSQL does not have -->
+		<sonar.exclusions>**/V2026.12.23.19.43__create_spring_session.sql</sonar.exclusions>
 	</properties>
 	<dependencies>
 		<dependency>
