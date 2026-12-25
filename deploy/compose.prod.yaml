@@ -59,6 +59,8 @@ services:
       POSTGRES_USER: orderup # also the name of the database
       # Used only the first time, when the database is created.
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+      # Sorts names as people expect, like in compose.yaml. Also used only the first time.
+      POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en"
     secrets:
       - postgres-password
     volumes:
