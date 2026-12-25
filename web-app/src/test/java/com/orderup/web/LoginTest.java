@@ -75,6 +75,21 @@ class LoginTest {
     }
 
     @Test
+    void anOldLoginPageAsksToTryAgain() throws Exception {
+        assertThat(send("/login", "email=anna@example.com&password=right", "old-token").body())
+                .contains("This page is out of date. Please try again.");
+    }
+
+    @Test
+    void whoIsAlreadyLoggedInGoesToTheHomePage() throws Exception {
+        send("/login", "email=anna@example.com&password=right");
+
+        // The login page in a second tab still has the old token
+        assertThat(send("/login", "email=anna@example.com&password=right", "old-token").body())
+                .contains("Welcome to Order Up");
+    }
+
+    @Test
     void whoIsNotLoggedInIsSentToTheLoginPage() throws Exception {
         assertThat(open("/test/needs-login").body()).contains("<h1>Log in</h1>");
     }
@@ -100,9 +115,13 @@ class LoginTest {
     }
 
     private HttpResponse<String> send(String path, String form) throws Exception {
+        return send(path, form, "test-token");
+    }
+
+    private HttpResponse<String> send(String path, String form, String csrfToken) throws Exception {
         return browser.send(request(path)
                 .header("Content-Type", "application/x-www-form-urlencoded")
-                .POST(HttpRequest.BodyPublishers.ofString(form + "&csrfToken=test-token"))
+                .POST(HttpRequest.BodyPublishers.ofString(form + "&csrfToken=" + csrfToken))
                 .build(), HttpResponse.BodyHandlers.ofString());
     }
 
@@ -149,7 +168,11 @@ class LoginTest {
             });
             server.createContext("/login", call -> {
                 String form = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-                boolean right = form.contains("password=right") && hasCsrfToken(call);
+                if (!hasCsrfToken(call)) {
+                    answer(call, 403, "");
+                    return;
+                }
+                boolean right = form.contains("password=right");
                 if (right) {
                     call.getResponseHeaders().add("Set-Cookie", "SESSION=anna; Path=/; HttpOnly");
                 }

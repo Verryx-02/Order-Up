@@ -5,6 +5,7 @@
     <main>
         <h1>Log in</h1>
         <p th:if="${param.error}" role="alert">The email or the password is wrong.</p>
+        <p th:if="${param.expired}" role="alert">This page is out of date. Please try again.</p>
         <form method="post" th:action="@{/login}">
             <input type="hidden" name="csrfToken" th:value="${csrfToken}">
             <p>

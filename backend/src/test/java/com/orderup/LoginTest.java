@@ -71,6 +71,13 @@ class LoginTest {
     }
 
     @Test
+    void anOldPageIsNotMistakenForAWrongPassword() throws Exception {
+        String rightLogin = "email=" + createUser("CUSTOMER") + "&password=" + PASSWORD;
+
+        assertThat(new Client().post("/login", rightLogin, "old-token")).isEqualTo(403);
+    }
+
+    @Test
     void logoutEndsTheSessionOnTheServer() throws Exception {
         String email = createUser("CUSTOMER");
         Client client = new Client();
@@ -134,7 +141,10 @@ class LoginTest {
         }
 
         int post(String path, String form) throws Exception {
-            String csrfToken = JsonMapper.shared().readTree(get("/csrf").body()).get("token").asString();
+            return post(path, form, JsonMapper.shared().readTree(get("/csrf").body()).get("token").asString());
+        }
+
+        int post(String path, String form, String csrfToken) throws Exception {
             HttpRequest request = HttpRequest.newBuilder(uri(path))
                     .header("X-CSRF-TOKEN", csrfToken)
                     .header("Content-Type", "application/x-www-form-urlencoded")
