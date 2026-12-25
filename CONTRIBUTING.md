@@ -22,6 +22,31 @@ Source code follows the conventions of its language and build tool instead, for 
 - Automated tests and continuous integration run on every pull request
 - Significant decisions are recorded as [decision records](docs/decisions/README.md): ADRs for the architecture, TDRs for the tools
 
+## Database migrations
+
+The database tables are created and changed only by migrations: SQL files that [Flyway](docs/tech-stack/03-data.md#19-schema-migrations) runs once each, in order, when the backend starts.
+
+To change the database, add a file to `backend/src/main/resources/db/migration`, named after the date and time when you create it:
+
+```
+V<year>.<month>.<day>.<hour>.<minute>__<what_it_does>.sql
+```
+
+For example, `V2026.12.23.14.30__create_dishes.sql`. With date and time, two branches do not use the same version by accident.
+
+- Month, day, hour and minute always have two digits.
+- Two underscores separate the date from the description.
+- The description is in English, lowercase, with single underscores between the words.
+
+A wrong name makes the build fail: `MigrationNamesTest` checks them all.
+
+Three rules to follow:
+
+- **A migration on `main` never changes.** Flyway notices the change and the backend does not start. To correct it, add a new migration.
+- **Wait for what you need.** Branches are merged in any order. If your migration uses a table that is not on `main` yet, merge the other branch first.
+- **Run `./mvnw clean` after you rename or delete a migration, or change branch.** Otherwise the old file stays in `target/`, and Flyway still runs it.
+  If the backend then stops with `Detected applied migration not resolved locally`, your local database has a table from the other branch: start again from an empty database.
+
 ## Definition of Done
 
 A piece of work is done when every point below holds.
