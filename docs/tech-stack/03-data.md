@@ -5,7 +5,7 @@
 | **17** | Database | A | PostgreSQL |
 | **18** | Data access | P | Spring Data JPA (Hibernate) |
 | **19** | Schema migrations | S | Flyway (Community) |
-| **20** | Photo storage | A | S3-compatible storage container |
+| **20** | Photo storage | A | Garage (S3-compatible storage container) |
 | **21** | Data persistence and recovery | S | Docker named volumes + scheduled `pg_dump` backups |
 
 ## 17. Database
@@ -24,6 +24,8 @@ Why PostgreSQL:
 - The data is relational, with foreign keys and constraints the database enforces
 - One instance handles far more load than one restaurant generates; indexes and read replicas are the next steps if needed
 - First-class support in Spring, and JSONB columns if a flexible field is ever needed
+
+See [TDR 0019](../decisions/tdr/0019-postgresql-18-alpine.md).
 
 ## 18. Data access
 
@@ -44,12 +46,12 @@ Concurrency: ACID transactions alone do not prevent lost updates under PostgreSQ
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **Flyway (Community)** | Plain numbered SQL files; Spring Boot runs them at start-up | Undo migrations are only in the paid editions, so rollback means a new forward migration or restoring a backup |
+| **Flyway (Community)** | Plain SQL files, run in order of version; Spring Boot runs them at start-up | Undo migrations are only in the paid editions, so rollback means a new forward migration or restoring a backup |
 | Liquibase | Rollback instructions included in the free version; SQL, XML or YAML | More concepts to learn (changelogs, changesets) |
 
 Why Flyway:
 
-- Simplicity: each migration is a plain SQL file named by version (`V6__add_tip_to_orders.sql`), so there is no changelog format to learn
+- Simplicity: each migration is a plain SQL file named by date and time (`V2026.12.23.14.30__add_tip_to_orders.sql`, see [how to add one](../../CONTRIBUTING.md#database-migrations)), so there is no changelog format to learn
 - We expect future migrations to be small (adding or dropping columns and tables), so Liquibase's extra flexibility is not needed
 - Rollback is a new forward migration, or restoring a backup (see 21)
 

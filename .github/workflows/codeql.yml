@@ -1,0 +1,47 @@
+# Looks for security problems in the code with GitHub CodeQL.
+# The results are in the pull request and in the Security tab.
+name: CodeQL
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # Every Monday, because new kinds of problems are added over time
+  schedule:
+    - cron: "30 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Needed to publish the results
+      security-events: write
+    strategy:
+      # One failed language does not stop the other
+      fail-fast: false
+      matrix:
+        # "actions" checks these workflow files
+        language: [java-kotlin, actions]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          # Reads the source code without compiling it
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
