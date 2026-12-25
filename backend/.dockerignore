@@ -1,0 +1,6 @@
+# What Docker does not need to build the image
+target/
+.idea/
+.vscode/
+Dockerfile
+.dockerignore

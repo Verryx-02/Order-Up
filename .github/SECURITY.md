@@ -14,7 +14,9 @@ Use [Report a vulnerability](https://github.com/Verryx-02/Order-Up/security/advi
 | Dependabot alerts | Warn us when a library we use has a known security problem | GitHub settings |
 | Dependabot security updates | Open a pull request with the fixed version | GitHub settings |
 | Dependabot version updates | Propose new versions once a month | [dependabot.yml](dependabot.yml) |
-| Rules on `main` | Every change needs a pull request approved by another person | [rulesets](rulesets/README.md) |
+| CodeQL | Looks for security problems in the code and in the workflows | [codeql.yml](workflows/codeql.yml) |
+| SonarQube | Checks the quality and the security of new code | [checks.yml](workflows/checks.yml) |
+| Rules on `main` | Every change needs a pull request approved by another person, and all the checks must pass | [rulesets](rulesets/README.md) |
 
 ## Passwords and keys
 
