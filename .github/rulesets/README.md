@@ -19,6 +19,12 @@ The decision behind it is [TDR 0001](../../docs/decisions/tdr/0001-branch-protec
 | `require_last_push_approval` | `true` | The approval must come from someone other than the last pusher |
 | `required_review_thread_resolution` | `true` | All review conversations must be resolved |
 | `allowed_merge_methods` | `["squash"]` | Squash merge only: one commit per pull request on `main` |
+| `required_status_checks` | `Backend`, `Web app` | Both jobs of [checks.yml](../workflows/checks.yml) must pass: build, tests and quality gate ([TDR 0010](../../docs/decisions/tdr/0010-static-analysis-and-quality-gate.md)) |
+| `integration_id` | `15368` | Only GitHub Actions can report these checks |
+| `strict_required_status_checks_policy` | `false` | A branch can be merged without the latest `main`: the checks run again on `main` after every merge |
+| `do_not_enforce_on_create` | `false` | No exception when a branch is created |
+| `code_scanning` | `CodeQL` | CodeQL must have analysed the pull request, and its new problems can block the merge |
+| `security_alerts_threshold` | `high_or_higher` | Security problems of high or critical severity block the merge |
+| `alerts_threshold` | `errors` | Among the other problems, only errors block the merge |
 
-Required status checks are not in the ruleset yet: they are added once the CI workflows exist ([TDR 0010](../../docs/decisions/tdr/0010-static-analysis-and-quality-gate.md)).
-
+If you rename a job in `checks.yml`, change its name here and in the settings too. Otherwise every pull request waits for a check that never starts.
