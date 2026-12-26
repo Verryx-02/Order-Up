@@ -4,6 +4,7 @@ import java.util.Locale;
 import java.util.Set;
 
 import com.orderup.identity.core.Role;
+import com.orderup.identity.core.UserAccountRepository;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -23,11 +24,11 @@ class TestUsers implements ApplicationRunner {
 
     private static final String PASSWORD = "order-up";
 
-    private final UserJpaRepository users;
+    private final UserAccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
 
-    TestUsers(UserJpaRepository users, PasswordEncoder passwordEncoder) {
-        this.users = users;
+    TestUsers(UserAccountRepository accounts, PasswordEncoder passwordEncoder) {
+        this.accounts = accounts;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -35,8 +36,8 @@ class TestUsers implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         for (Role role : Role.values()) {
             String email = role.name().toLowerCase(Locale.ROOT) + "@orderup.test";
-            if (users.findByEmail(email).isEmpty()) {
-                users.save(new UserEntity(email, passwordEncoder.encode(PASSWORD), Set.of(role)));
+            if (accounts.findByEmail(email).isEmpty()) {
+                accounts.add(email, passwordEncoder.encode(PASSWORD), Set.of(role));
             }
         }
     }

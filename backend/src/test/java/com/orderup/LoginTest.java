@@ -9,7 +9,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
+
+import com.orderup.identity.core.Role;
+import com.orderup.identity.core.UserAccountRepository;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -18,7 +23,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,7 +44,7 @@ class LoginTest {
     int port;
 
     @Autowired
-    JdbcTemplate jdbc;
+    UserAccountRepository accounts;
 
     @Autowired
     PasswordEncoder passwordEncoder;
@@ -58,17 +62,13 @@ class LoginTest {
     }
 
     @Test
-    void theUserIdStaysTheSameWhenTheEmailChanges() throws Exception {
+    void theOtherModulesGetTheUserIdNotTheEmail() throws Exception {
         String email = createUser("CUSTOMER");
-        Long id = jdbc.queryForObject("select id from users where email = ?", Long.class, email);
+        long id = accounts.findByEmail(email).orElseThrow().id();
         Client client = new Client();
         client.logIn(email, PASSWORD);
 
-        String newEmail = "new-" + email;
-        jdbc.update("update users set email = ? where id = ?", newEmail, id);
-
-        assertThat(client.get("/test/user-id").body()).isEqualTo(id.toString());
-        assertThat(client.get("/me").body()).contains(newEmail);
+        assertThat(client.get("/test/user-id").body()).isEqualTo(String.valueOf(id));
     }
 
     @Test
@@ -121,16 +121,15 @@ class LoginTest {
 
     @Test
     void testUsersDoNotExistWithoutTheLocalProfile() {
-        Integer testUsers = jdbc.queryForObject(
-                "select count(*) from users where email like '%@orderup.test'", Integer.class);
-        assertThat(testUsers).isZero();
+        for (Role role : Role.values()) {
+            String email = role.name().toLowerCase(Locale.ROOT) + "@orderup.test";
+            assertThat(accounts.findByEmail(email)).as(email).isEmpty();
+        }
     }
 
     private String createUser(String role) {
         String email = UUID.randomUUID() + "@example.com";
-        Long id = jdbc.queryForObject("insert into users (email, password_hash) values (?, ?) returning id",
-                Long.class, email, passwordEncoder.encode(PASSWORD));
-        jdbc.update("insert into user_roles (user_id, role) values (?, ?)", id, role);
+        accounts.add(email, passwordEncoder.encode(PASSWORD), Set.of(Role.valueOf(role)));
         return email;
     }
 

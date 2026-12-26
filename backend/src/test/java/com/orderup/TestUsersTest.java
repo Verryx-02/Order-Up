@@ -1,13 +1,16 @@
 package com.orderup;
 
-import java.util.List;
+import java.util.Locale;
+
+import com.orderup.identity.core.Role;
+import com.orderup.identity.core.UserAccount;
+import com.orderup.identity.core.UserAccountRepository;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,15 +23,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 class TestUsersTest {
 
     @Autowired
-    JdbcTemplate jdbc;
+    UserAccountRepository accounts;
 
     @Test
     void thereIsATestUserForEachRole() {
-        List<String> roles = jdbc.queryForList("""
-                select r.role from users u join user_roles r on r.user_id = u.id
-                where u.email = lower(r.role) || '@orderup.test'
-                """, String.class);
-
-        assertThat(roles).containsExactlyInAnyOrder("CUSTOMER", "MANAGER", "KITCHEN", "COLLECTION");
+        for (Role role : Role.values()) {
+            UserAccount user = accounts.findByEmail(role.name().toLowerCase(Locale.ROOT) + "@orderup.test").orElseThrow();
+            assertThat(user.roles()).containsExactly(role);
+        }
     }
 }

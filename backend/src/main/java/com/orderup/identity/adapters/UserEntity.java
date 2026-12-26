@@ -26,9 +26,15 @@ class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String email;
+    private String emailLookup; // kh
 
-    private String passwordHash;
+    private String emailSalt; // s
+
+    private String emailNonce; // n
+
+    private String emailCiphertext; // c
+
+    private String passwordHash; // h, with its salt (sp) and the Argon2id settings
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
@@ -40,8 +46,11 @@ class UserEntity {
         // JPA needs an empty constructor
     }
 
-    UserEntity(String email, String passwordHash, Set<Role> roles) {
-        this.email = email;
+    UserEntity(String emailLookup, EncryptedEmail email, String passwordHash, Set<Role> roles) {
+        this.emailLookup = emailLookup;
+        this.emailSalt = email.salt();
+        this.emailNonce = email.nonce();
+        this.emailCiphertext = email.ciphertext();
         this.passwordHash = passwordHash;
         this.roles = roles;
     }
@@ -49,9 +58,9 @@ class UserEntity {
     Long getId() {
         return id;
     }
-    
-    String getEmail() {
-        return email;
+
+    EncryptedEmail getEncryptedEmail() {
+        return new EncryptedEmail(emailSalt, emailNonce, emailCiphertext);
     }
 
     String getPasswordHash() {

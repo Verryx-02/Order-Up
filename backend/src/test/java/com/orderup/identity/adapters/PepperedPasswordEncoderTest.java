@@ -1,0 +1,41 @@
+package com.orderup.identity.adapters;
+
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+@Tag("issue-32")
+class PepperedPasswordEncoderTest {
+
+    private static final String PASSWORD = "my cat likes pizza";
+
+    private final PepperedPasswordEncoder encoder = new PepperedPasswordEncoder("a".repeat(64));
+
+    @Test
+    void onlyTheRightPasswordMatches() {
+        String hash = encoder.encode(PASSWORD);
+
+        assertThat(encoder.matches(PASSWORD, hash)).isTrue();
+        assertThat(encoder.matches("my dog likes pizza", hash)).isFalse();
+    }
+
+    @Test
+    void thePasswordDoesNotMatchWithAnotherPepper() {
+        String hash = encoder.encode(PASSWORD);
+        PepperedPasswordEncoder other = new PepperedPasswordEncoder("b".repeat(64));
+
+        assertThat(other.matches(PASSWORD, hash)).isFalse();
+    }
+
+    @Test
+    void theHashUsesArgon2idWithTheSettingsOfOwasp() {
+        assertThat(encoder.encode(PASSWORD)).startsWith("$argon2id$v=19$m=19456,t=2,p=1$");
+    }
+
+    @Test
+    void aPepperWithTheWrongLengthIsRefused() {
+        assertThatThrownBy(() -> new PepperedPasswordEncoder("abcd")).isInstanceOf(IllegalArgumentException.class);
+    }
+}
