@@ -47,7 +47,7 @@ We use an external provider, because that is what the system we build will actua
 **Decision: Spring AI tools.** See [ADR 0005](../decisions/adr/0005-assistant-tools-in-backend.md). Reasons:
 
 - **Keeps the modular monolith.** The tools live in the assistant module and call only the other modules' public APIs, which the [module boundary checks](02-backend.md#13-module-boundary-checks) verify. A separate MCP server would be a second deployable: in effect the microservice extraction that the [architectural style](02-backend.md#9a-system-architecture) leaves for later.
-- **One implementation of availability.** Stock after existing reservations is computed only by the stock module; nothing duplicates the rule or reads its tables directly.
+- **One implementation of availability.** What can still be ordered is computed only by the `availability` module ([ADR 0008](../decisions/adr/0008-availability-module.md)); nothing duplicates the rule or reads the tables of other modules.
 - **Tool changes go through the evaluation.** Tool names and descriptions steer the model, so they ship with the prompt and the validator, and every change runs the golden set ([row 27](#27-llm-evaluation)).
 - **Easy to test.** Tools are plain Spring beans, tested with a mocked chat model on every pull request.
 - **Read-only tools.** No tool changes data. Adding to the cart is a normal cart API call made by the client after the customer confirms the proposal, which is how the assistant meets the confirmation requirement ([ADR 0006](../decisions/adr/0006-assistant-proposes-backend-validates.md)).

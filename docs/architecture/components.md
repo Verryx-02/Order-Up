@@ -22,7 +22,8 @@ flowchart TB
         reporting["<b>reporting</b><br>[Component: Spring module]<br>Service summaries"]:::component
         notification["<b>notification</b><br>[Component: Spring module]<br>In-app notifications and emails"]:::component
         ordering["<b>ordering</b><br>[Component: Spring module]<br>Cart and order lifecycle"]:::component
-        menu["<b>menu</b><br>[Component: Spring module]<br>Dishes, options and portions left"]:::component
+        menu["<b>menu</b><br>[Component: Spring module]<br>Dishes, options and recipes"]:::component
+        availability["<b>availability</b><br>[Component: Spring module]<br>Portions left and reservations"]:::component
         payment["<b>payment</b><br>[Component: Spring module]<br>Payments and refunds"]:::component
         inventory["<b>inventory</b><br>[Component: Spring module]<br>Ingredient stock"]:::component
         capacity["<b>capacity</b><br>[Component: Spring module]<br>Service hours, slots and dish limits"]:::component
@@ -38,19 +39,21 @@ flowchart TB
     web -->|"gets and sends all data [REST, JSON]"| backend
     backend -->|"reads and writes [SQL]"| db
 
-    assistant -->|"reads dishes and portions"| menu
+    assistant -->|"reads dishes"| menu
+    assistant -->|"reads portions left"| availability
     kitchen -->|"reads orders, updates their state"| ordering
     reporting -->|"reads orders"| ordering
     reporting -->|"reads payments"| payment
     reporting -->|"reads service periods"| capacity
     notification -.->|"listens to order events"| ordering
     notification -.->|"listens to account events"| identity
-    ordering -->|"reads prices and recipes"| menu
-    ordering -->|"reserves, consumes and releases ingredients"| inventory
-    ordering -->|"reserves and releases slots and dish limits"| capacity
+    ordering -->|"reads dishes and prices"| menu
+    ordering -->|"reserves, consumes and releases what an order needs"| availability
     ordering -->|"requests payments and refunds, listens to results"| payment
-    menu -->|"reads available stock"| inventory
-    menu -->|"reads dish limits"| capacity
+    availability -->|"reads recipes and unavailable dishes"| menu
+    availability -->|"reads, reserves, consumes and releases ingredients"| inventory
+    availability -->|"reads, reserves and releases slots and dish limits"| capacity
+    menu -->|"reads ingredient names and units"| inventory
 
 	menu -->|"stores photos [S3 API]"| photos
     assistant -->|"asks for suggestions [HTTPS]"| llm
@@ -74,9 +77,10 @@ How to read the arrows:
 | Module | Responsibility | Data it owns |
 | --- | --- | --- |
 | `identity` | Registration, login, account management, roles, password change and reset | Users, roles, password reset tokens |
-| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable; computes how many portions can still be ordered, from the stock in `inventory`, the recipes and the dish limits in `capacity` | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
-| `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, stock movement history |
-| `capacity` | Service hours, collection slots and their capacity, dish limits per service period | Service periods, slots, slot reservations, dish limits |
+| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
+| `availability` | Computes how many portions can still be ordered, from recipes, stock and dish limits; reserves, consumes and releases together the ingredients, dish limits and slot of an order ([ADR 0008](../decisions/adr/0008-availability-module.md)) | None: `inventory` and `capacity` store the reservations |
+| `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, ingredient reservations, history of every change of the quantity on hand (deliveries, corrections, waste, use in the kitchen) |
+| `capacity` | Service hours, collection slots and their capacity, dish limits per service period | Service periods, slots, dish limits, reservations of slots and dish limits |
 | `ordering` | Cart, checkout recheck, order lifecycle and its timeline, rejection and cancellation, payment deadline expiry, collection estimate, handover, closing of uncollected orders | Carts, orders with agreed prices and options, status timeline |
 | `payment` | Online (simulated) and pay-on-collection payments, duplicate confirmations, refunds | Payments, refunds |
 | `kitchen` | Kitchen board; who prepares which order. The order state itself stays in `ordering` | Preparation assignments |
@@ -90,8 +94,8 @@ How to read the arrows:
 | --- | --- |
 | **One responsibility per module** | Each module changes for one kind of reason: dishes, stock, opening hours, orders, payments and so on |
 | **Information hiding** | Only the owner reads and writes its tables |
-| **Modules show only interfaces** | The others see the interfaces of a module and the data they exchange, never its internal classes. <br>This matters most for `inventory`, `capacity` and `payment`, because other modules depend on them |
-| **Small interfaces** | A module offers one interface for each need, so nobody depends on operations they do not use. <br>For example, `menu` can read the stock but cannot reserve it |
+| **Modules show only interfaces** | The others see the interfaces of a module and the data they exchange, never its internal classes. <br>This matters most for `availability`, `inventory`, `capacity` and `payment`, because other modules depend on them |
+| **Small interfaces** | A module offers one interface for each need, so nobody depends on operations they do not use. <br>For example, `assistant` can read the portions left but cannot reserve them |
 | **No cycles** | No module depends, even indirectly, on a module that depends on it. |
 | **Dependencies point to the stable modules** | `inventory`, `capacity`, `payment` and `identity` depend on no other module. `assistant`, `kitchen`, `reporting` and `notification` can change freely, because nobody depends on them |
 | **Dependency inversion towards external systems** | The domain defines a port, for example "send an email", and an adapter implements it. |
