@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RegistrationTest {
 
     private static final String PASSWORD = "my cat likes pizza";
+    
     @Autowired
     UserAccountRepository accounts;
 
@@ -63,5 +64,15 @@ class RegistrationTest {
 
         assertThat(registration.register(email.toUpperCase(Locale.ROOT), PASSWORD))
                 .contains(RegistrationProblem.EMAIL_ALREADY_USED);
+    }
+
+    @Test
+    void aRefusedCustomerIsNotSaved() {
+        String email = UUID.randomUUID() + "@example.com";
+
+        assertThat(registration.register(email, "too short"))
+                .contains(RegistrationProblem.PASSWORD_TOO_SHORT);
+
+        assertThat(accounts.findByEmail(email)).isEmpty();
     }
 }
