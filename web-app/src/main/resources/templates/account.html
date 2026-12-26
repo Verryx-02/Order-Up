@@ -1,0 +1,6 @@
+<a xmlns:th="http://www.thymeleaf.org" th:unless="${user}" th:href="@{/login}">Log in</a>
+<form xmlns:th="http://www.thymeleaf.org" th:if="${user}" method="post" th:action="@{/logout}">
+    <span th:text="${user.email}">anna@example.com</span>
+    <input type="hidden" name="csrfToken" th:value="${csrfToken}">
+    <button type="submit">Log out</button>
+</form>

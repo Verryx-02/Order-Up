@@ -34,6 +34,8 @@
 		<sonar.projectKey>Verryx-02_Order-Up_backend</sonar.projectKey>
 		<!-- By default only the Java code is checked: this adds the other files, such as the settings -->
 		<sonar.sources>pom.xml,src/main</sonar.sources>
+		<!-- Copied from Spring Session, so we do not change it. SonarQube reads it as Oracle SQL and asks for types that PostgreSQL does not have -->
+		<sonar.exclusions>**/V2026.12.23.19.43__create_spring_session.sql</sonar.exclusions>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -60,7 +62,16 @@
 			<groupId>org.springframework.modulith</groupId>
 			<artifactId>spring-modulith-starter-jpa</artifactId>
 		</dependency>
-
+		<!-- Login, roles and password hashing -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<!-- Keeps the login sessions in our database -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-session-jdbc</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-database-postgresql</artifactId>
@@ -101,6 +112,11 @@
 			<artifactId>testcontainers-postgresql</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
@@ -129,6 +145,12 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<!-- "./mvnw spring-boot:run" is for our own computers, so it creates the test users -->
+				<configuration>
+					<profiles>
+						<profile>local</profile>
+					</profiles>
+				</configuration>
 			</plugin>
 			<!-- Measures which code the tests run. Report: target/site/jacoco/index.html -->
 			<plugin>

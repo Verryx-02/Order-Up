@@ -75,6 +75,19 @@ From the same folder, `docker compose down` stops everything and keeps the data.
 
 To run Order Up on the production PC, follow the [deployment guide](deploy/README.md).
 
+## 🔑 Log in with a test user
+
+Started with `./mvnw spring-boot:run`, the backend creates one user for each role. The password is always `order-up`.
+
+| Role | Email |
+| --- | --- |
+| Customer | `customer@orderup.test` |
+| Manager | `manager@orderup.test` |
+| Kitchen | `kitchen@orderup.test` |
+| Collection | `collection@orderup.test` |
+
+The login page is at <http://localhost:8081/login>. These users exist only on our own computers, never in production.
+
 ## 👨‍💻 Team
 
 | GitHub Profiles |
