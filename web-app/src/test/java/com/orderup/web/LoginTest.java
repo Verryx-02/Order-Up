@@ -60,7 +60,7 @@ class LoginTest {
         assertThat(open("/account").body()).contains("Log in");
 
         assertThat(send("/login", "email=anna@example.com&password=right").body()).contains("Welcome to Order Up");
-        assertThat(open("/account").body()).contains("anna@example.com", "Log out");
+        assertThat(open("/account").body()).contains("Log out");
 
         send("/logout", "");
         assertThat(open("/account").body()).contains("Log in");
@@ -164,7 +164,7 @@ class LoginTest {
             server.createContext("/csrf", call -> answer(call, 200, "{\"token\":\"test-token\"}"));
             server.createContext("/me", call -> {
                 boolean loggedIn = "SESSION=anna".equals(call.getRequestHeaders().getFirst("Cookie"));
-                answer(call, loggedIn ? 200 : 401, "{\"email\":\"anna@example.com\",\"roles\":[\"CUSTOMER\"]}");
+                answer(call, loggedIn ? 200 : 401, "{\"roles\":[\"CUSTOMER\"]}");
             });
             server.createContext("/login", call -> {
                 String form = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);

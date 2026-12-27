@@ -7,7 +7,6 @@ import java.util.Set;
 public interface UserAccountRepository {
 
     Optional<UserAccount> findByEmail(String email);
-    Optional<UserAccount> findById(long id);
 
     /** Saves a new user. Fails if another user has the same email. */
     UserAccount add(String email, String passwordHash, Set<Role> roles);

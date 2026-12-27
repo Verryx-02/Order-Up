@@ -42,7 +42,6 @@ class UserAccountsTest {
 
         // Capital letters make no difference
         assertThat(accounts.findByEmail(email.toUpperCase(Locale.ROOT))).contains(saved);
-        assertThat(saved.email()).isEqualTo(email);
     }
 
     @Test

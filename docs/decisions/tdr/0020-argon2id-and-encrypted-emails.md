@@ -36,6 +36,14 @@ For a user with the email `e` and the password `p`, the backend saves:
 
 At login, the backend finds the user with `kh`, makes the hash again and compares it with `h`. When the email does not exist, it makes a hash anyway and gives the same answer, so nobody can tell if an email is registered.
 
+The email is personal data, so we decrypt it only when we really need it:
+
+1. to show it to its owner, on their account page;
+2. to write to the user;
+3. to change the key `K`, because every `kh` must then be made again from the email.
+
+Everything else works without the email. The login reads only the user ID, the password hash and the roles, and the pages show only that somebody is logged in.
+
 ## Alternatives considered
 
 Passwords:
@@ -55,7 +63,8 @@ Emails:
 
 ## Consequences
 
-- The three secrets must never be lost or changed once there are real users: without them nobody can log in, and the emails cannot be read any more. The server owner keeps a safe copy of them.
+- The three secrets must never be lost: without them nobody can log in, and the emails cannot be read any more. The server owner keeps a safe copy of them.
+- Once there are real users, we cannot simply replace a secret, because the values in the table `users` were made with the old one. With a new `K` or `MK`, we must make them again from the emails. With a new pepper, the users must set new passwords.
 - We can only find a user by the complete email. Searching for a part of an email, or sorting users by email in the database, is not possible.
 - For local development and for the tests, the secrets are fixed values in the repository. They protect nothing, so real data must never be saved with them.
 - Other modules save the ID of a user, never the email.

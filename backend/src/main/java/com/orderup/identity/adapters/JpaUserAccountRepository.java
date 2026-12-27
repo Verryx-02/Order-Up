@@ -9,7 +9,7 @@ import com.orderup.identity.core.UserAccountRepository;
 
 import org.springframework.stereotype.Component;
 
-/** Saves and reads the accounts in PostgreSQL. Only here the emails are encrypted and made readable again. */
+/** Saves and reads the accounts in PostgreSQL. The emails are only encrypted here, never decrypted (TDR 0020). */
 @Component
 class JpaUserAccountRepository implements UserAccountRepository {
 
@@ -25,22 +25,14 @@ class JpaUserAccountRepository implements UserAccountRepository {
 
     @Override
     public Optional<UserAccount> findByEmail(String email) {
-        return users.findByEmailLookup(emailLookup.hash(email)).map(this::toAccount);
-    }
-
-    @Override
-    public Optional<UserAccount> findById(long id) {
-        return users.findById(id).map(this::toAccount);
+        return users.findByEmailLookup(emailLookup.hash(email))
+                .map(user -> new UserAccount(user.id(), user.passwordHash(), users.findRoles(user.id())));
     }
 
     @Override
     public UserAccount add(String email, String passwordHash, Set<Role> roles) {
-        return toAccount(users.save(
-                new UserEntity(emailLookup.hash(email), emailEncryption.encrypt(email), passwordHash, roles)));
-    }
-
-    private UserAccount toAccount(UserEntity user) {
-        String email = emailEncryption.decrypt(user.getEncryptedEmail());
-        return new UserAccount(user.getId(), email, user.getPasswordHash(), Set.copyOf(user.getRoles()));
+        UserEntity saved = users.save(
+                new UserEntity(emailLookup.hash(email), emailEncryption.encrypt(email), passwordHash, roles));
+        return new UserAccount(saved.getId(), passwordHash, roles);
     }
 }

@@ -10,7 +10,6 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -36,7 +35,7 @@ class UserEntity {
 
     private String passwordHash; // h, with its salt (sp) and the Argon2id settings
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
     @Column(name = "role")
     @Enumerated(EnumType.STRING)
@@ -61,13 +60,5 @@ class UserEntity {
 
     EncryptedEmail getEncryptedEmail() {
         return new EncryptedEmail(emailSalt, emailNonce, emailCiphertext);
-    }
-
-    String getPasswordHash() {
-        return passwordHash;
-    }
-
-    Set<Role> getRoles() {
-        return roles;
     }
 }

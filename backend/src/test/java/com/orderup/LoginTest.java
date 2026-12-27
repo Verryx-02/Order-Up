@@ -25,6 +25,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -49,6 +50,9 @@ class LoginTest {
     @Autowired
     PasswordEncoder passwordEncoder;
 
+    @Autowired
+    JdbcTemplate jdbc;
+
     @Test
     void userLogsInWithTheRightPassword() throws Exception {
         String email = createUser("KITCHEN");
@@ -58,7 +62,16 @@ class LoginTest {
 
         HttpResponse<String> me = client.get("/me");
         assertThat(me.statusCode()).isEqualTo(200);
-        assertThat(me.body()).contains(email, "KITCHEN");
+        assertThat(me.body()).contains("KITCHEN").doesNotContain(email);
+    }
+
+    @Test
+    void theLoginDoesNotDecryptTheEmail() throws Exception {
+        String email = createUser("CUSTOMER");
+        long id = accounts.findByEmail(email).orElseThrow().id();
+        jdbc.update("update users set email_ciphertext = 'not-readable' where id = ?", id);
+
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(204);
     }
 
     @Test
