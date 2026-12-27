@@ -1,5 +1,6 @@
 package com.orderup.identity.adapters;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +21,8 @@ class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(requests -> requests
+                        // The error page needs no login. Otherwise an internal error (500) would become "not logged in" (401)
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         // Open without login:
                         // /csrf, because nobody could log in without it
                         // /actuator/health, because the health check on the production PC has no login and would be refused
