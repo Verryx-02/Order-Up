@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestClient;
 
 /** Asks the backend. The RestClient passes on the session cookie. */
@@ -27,7 +28,7 @@ class BackendLoginClient implements LoginClient {
     }
 
     @Override
-    public boolean logIn(String email, String password, String csrfToken) {
+    public LoginResult logIn(String email, String password, String csrfToken) {
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
         form.add("email", email);
         form.add("password", password);
@@ -38,9 +39,11 @@ class BackendLoginClient implements LoginClient {
                     .body(form)
                     .retrieve()
                     .toBodilessEntity();
-            return true;
+            return LoginResult.LOGGED_IN;
         } catch (HttpClientErrorException.Unauthorized wrongEmailOrPassword) {
-            return false;
+            return LoginResult.WRONG_EMAIL_OR_PASSWORD;
+        } catch (HttpServerErrorException.ServiceUnavailable tooManyLogins) {
+            return LoginResult.TOO_MANY_LOGINS;
         }
     }
 

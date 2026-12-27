@@ -75,6 +75,18 @@ class LoginTest {
     }
 
     @Test
+    void aDatabaseErrorDuringTheLoginIsNotMistakenForAWrongPassword() throws Exception {
+        String email = createUser("CUSTOMER");
+
+        jdbc.execute("alter table user_roles rename to user_roles_off");
+        try {
+            assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(500);
+        } finally {
+            jdbc.execute("alter table user_roles_off rename to user_roles");
+        }
+    }
+
+    @Test
     void theOtherModulesGetTheUserIdNotTheEmail() throws Exception {
         String email = createUser("CUSTOMER");
         long id = accounts.findByEmail(email).orElseThrow().id();

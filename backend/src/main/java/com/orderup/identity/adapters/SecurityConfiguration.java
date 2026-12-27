@@ -5,8 +5,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
@@ -32,7 +34,7 @@ class SecurityConfiguration {
                         .loginProcessingUrl("/login")
                         .usernameParameter("email")
                         .successHandler((request, response, user) -> response.setStatus(HttpStatus.NO_CONTENT.value()))
-                        .failureHandler((request, response, error) -> response.setStatus(HttpStatus.UNAUTHORIZED.value())))
+                        .failureHandler((request, response, error) -> response.setStatus(statusOf(error).value())))
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
@@ -40,6 +42,15 @@ class SecurityConfiguration {
                         .accessDeniedHandler((request, response, error) -> response.setStatus(HttpStatus.FORBIDDEN.value()))
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .build();
+    }
+
+    /** Only a wrong email or password is 401. Every other problem must not look like one. */
+    static HttpStatus statusOf(AuthenticationException error) {
+        return switch (error) {
+            case BadCredentialsException _ -> HttpStatus.UNAUTHORIZED;
+            case TooManyLoginsException _ -> HttpStatus.SERVICE_UNAVAILABLE;
+            default -> HttpStatus.INTERNAL_SERVER_ERROR;
+        };
     }
 
     @Bean

@@ -75,6 +75,14 @@ class LoginTest {
     }
 
     @Test
+    void whenTooManyPeopleLogInThePageAsksToTryAgain() throws Exception {
+        open("/login");
+
+        assertThat(send("/login", "email=anna@example.com&password=busy").body())
+                .contains("Please try again in a moment.");
+    }
+
+    @Test
     void anOldLoginPageAsksToTryAgain() throws Exception {
         assertThat(send("/login", "email=anna@example.com&password=right", "old-token").body())
                 .contains("This page is out of date. Please try again.");
@@ -170,6 +178,10 @@ class LoginTest {
                 String form = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                 if (!hasCsrfToken(call)) {
                     answer(call, 403, "");
+                    return;
+                }
+                if (form.contains("password=busy")) {
+                    answer(call, 503, "");
                     return;
                 }
                 boolean right = form.contains("password=right");

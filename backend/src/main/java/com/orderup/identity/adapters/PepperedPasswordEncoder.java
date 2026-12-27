@@ -2,6 +2,7 @@ package com.orderup.identity.adapters;
 
 import java.util.HexFormat;
 import java.util.concurrent.Semaphore;
+import java.util.function.Supplier;
 
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,14 +23,20 @@ class PepperedPasswordEncoder implements PasswordEncoder {
     private static final int MEMORY_KIB = 19 * 1024; // 19 MiB
     private static final int ITERATIONS = 2;
 
+    private static final int MAX_HASHES = 2;
+    private static final int MAX_WAITING = 50;
+
     // Makes a new salt (sp) for every password, and saves it in the hash together with the settings
     private final PasswordEncoder argon2 =
             new Argon2PasswordEncoder(SALT_BYTES, HASH_BYTES, PARALLELISM, MEMORY_KIB, ITERATIONS);
     private final String pepper; // π
 
-    // Every hash needs 19 MiB of memory. Without this limit, a few logins at the same moment could use all of it.
-    // The other logins wait for a moment
-    private final Semaphore hashesAtTheSameTime = new Semaphore(2);
+    // Every hash needs 19 MiB of memory. Without this limit, a few logins at the same moment could use all of it
+    private final Semaphore hashesAtTheSameTime = new Semaphore(MAX_HASHES);
+
+    // One place for every login that is hashing or waiting. When all are taken, the next login is refused at once:
+    // too many waiting logins would keep the whole site busy
+    private final Semaphore places = new Semaphore(MAX_HASHES + MAX_WAITING);
 
     PepperedPasswordEncoder(String pepper) {
         if (HexFormat.of().parseHex(pepper).length != PEPPER_BYTES) {
@@ -40,22 +47,28 @@ class PepperedPasswordEncoder implements PasswordEncoder {
 
     @Override
     public String encode(CharSequence password) {
-        hashesAtTheSameTime.acquireUninterruptibly();
-        try {
-            return argon2.encode(password + pepper); // h = Argon2id(p + π, sp)
-        } finally {
-            hashesAtTheSameTime.release();
-        }
+        return waitAndHash(() -> argon2.encode(password + pepper)); // h = Argon2id(p + π, sp)
     }
 
     @Override
     public boolean matches(CharSequence password, String savedHash) {
-        hashesAtTheSameTime.acquireUninterruptibly();
+        // Makes the hash again, with the salt (sp) and the settings from the saved hash (h), and compares the two
+        return waitAndHash(() -> argon2.matches(password + pepper, savedHash));
+    }
+
+    private <T> T waitAndHash(Supplier<T> hash) {
+        if (!places.tryAcquire()) {
+            throw new TooManyLoginsException();
+        }
         try {
-            // Makes the hash again, with the salt (sp) and the settings from the saved hash (h), and compares the two
-            return argon2.matches(password + pepper, savedHash);
+            hashesAtTheSameTime.acquireUninterruptibly();
+            try {
+                return hash.get();
+            } finally {
+                hashesAtTheSameTime.release();
+            }
         } finally {
-            hashesAtTheSameTime.release();
+            places.release();
         }
     }
 }

@@ -31,7 +31,11 @@ public class LoginController {
         if (loginClient.getCurrentUser().isPresent()) {
             return "redirect:/";
         }
-        return loginClient.logIn(email, password, csrfToken) ? "redirect:/" : "redirect:/login?error";
+        return switch (loginClient.logIn(email, password, csrfToken)) {
+            case LOGGED_IN -> "redirect:/";
+            case WRONG_EMAIL_OR_PASSWORD -> "redirect:/login?error";
+            case TOO_MANY_LOGINS -> "redirect:/login?busy";
+        };
     }
 
     @PostMapping("/logout")
