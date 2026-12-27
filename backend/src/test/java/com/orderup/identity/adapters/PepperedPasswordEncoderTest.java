@@ -28,6 +28,14 @@ class PepperedPasswordEncoderTest {
         assertThat(encoder.matches("my dog likes pizza", hash)).isFalse();
     }
 
+    /** If this test fails, PepperedPasswordEncoder was changed, and the saved passwords do not work any more. */
+    @Test
+    void aSavedPasswordStillMatches() {
+        String saved = "$argon2id$v=19$m=19456,t=2,p=1$6BuIJ5tqDjA7hd+s5S9C2w$2dm8idW1E1zBc5pJ3H6Fto3cL+aF4/gaJnqjR25CzkE"; // h
+
+        assertThat(encoder.matches(PASSWORD, saved)).isTrue();
+    }
+
     @Test
     void thePasswordDoesNotMatchWithAnotherPepper() {
         String hash = encoder.encode(PASSWORD);

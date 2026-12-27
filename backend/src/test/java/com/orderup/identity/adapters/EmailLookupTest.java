@@ -15,6 +15,13 @@ class EmailLookupTest {
     void theSameEmailAlwaysGivesTheSameValue() {
         assertThat(lookup.hash("Anna@Example.com")).isEqualTo(lookup.hash("anna@example.com"));
     }
+    
+    /** If this test fails, EmailLookup was changed, and the saved users cannot be found any more. */
+    @Test
+    void aSavedLookupValueStaysTheSame() {
+        assertThat(lookup.hash("anna@example.com"))
+                .isEqualTo("04c0c6dc546b03fc4b56cd3db4f8f1ec1e47b944a482249639ffc6f2444e11b5"); // kh
+    }
 
     @Test
     void anotherEmailOrAnotherKeyGivesAnotherValue() {

@@ -18,6 +18,17 @@ class EmailEncryptionTest {
         assertThat(encryption.decrypt(encryption.encrypt(EMAIL))).isEqualTo(EMAIL);
     }
 
+    /** If this test fails, EmailEncryption was changed, and the saved emails cannot be read any more. */
+    @Test
+    void aSavedEmailCanStillBeRead() {
+        EncryptedEmail saved = new EncryptedEmail(
+                "262e483a82d28fbdb072d24d7cee89d7", // s
+                "be33123a6320cc7eec4536c2", // n
+                "46ba649e26ee4b6aa898bddddd64e4c173291ccc4ec0d0362984836eae28692a"); // c
+
+        assertThat(encryption.decrypt(saved)).isEqualTo(EMAIL);
+    }
+
     @Test
     void theSameEmailIsEncryptedDifferentlyEveryTime() {
         EncryptedEmail first = encryption.encrypt(EMAIL);
