@@ -75,6 +75,29 @@ From the same folder, `docker compose down` stops everything and keeps the data.
 
 To run Order Up on the production PC, follow the [deployment guide](deploy/README.md).
 
+## ☕ Start the backend
+
+You need Java 25, and the [services](#-start-the-services) running.
+
+```bash
+cd backend
+./mvnw spring-boot:run          # on Windows: .\mvnw.cmd spring-boot:run
+```
+
+The backend is ready at `http://localhost:8080` when the log shows `Started BackendApplication`. It creates the database tables by itself. Stop it with `Ctrl+C`.
+
+It connects to the PostgreSQL started above, with the password in `deploy/.env`. To use another database, set these environment variables:
+
+| Variable | Default |
+| --- | --- |
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/orderup` |
+| `SPRING_DATASOURCE_USERNAME` | `orderup` |
+| `SPRING_DATASOURCE_PASSWORD` | `POSTGRES_PASSWORD` in `deploy/.env` |
+
+If the backend stops with `password authentication failed`, check that `deploy/.env` exists. If you changed the password after the first start, put the old one back: PostgreSQL reads it only when it creates the database.
+
+The tests do not need the services: `./mvnw verify` starts its own temporary PostgreSQL. Only Docker must be running.
+
 ## 👨‍💻 Team
 
 | GitHub Profiles |
