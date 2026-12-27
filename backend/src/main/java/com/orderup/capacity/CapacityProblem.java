@@ -1,0 +1,24 @@
+package com.orderup.capacity;
+
+/**
+ * Why an order does not fit. All of these are normal during a rush, so they are results and not exceptions.
+ *
+ * <p>Sealed: a switch must handle every case to compile.
+ */
+public sealed interface CapacityProblem {
+
+    /** Other orders took all the places: the customer must choose another slot. */
+    record SlotFull(long slotId) implements CapacityProblem {
+    }
+
+    /**
+     * The slot has already started, so it is closed, for example because the customer kept the page open for a long
+     * time. The rule is in {@link CapacityReservations}: if slots close earlier, this case needs another name.
+     */
+    record SlotStarted(long slotId) implements CapacityProblem {
+    }
+
+    /** The limit of a dish allows fewer portions than requested. */
+    record DishLimitExceeded(long dishId, int requested, int left) implements CapacityProblem {
+    }
+}
