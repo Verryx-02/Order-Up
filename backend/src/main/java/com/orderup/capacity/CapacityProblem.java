@@ -7,6 +7,13 @@ package com.orderup.capacity;
  */
 public sealed interface CapacityProblem {
 
+    /**
+     * The slot does not exist, the manager removed it while the customer was choosing, or it belongs to a service
+     * period that customers cannot order for yet.
+     */
+    record SlotNotOffered(long slotId) implements CapacityProblem {
+    }
+
     /** Other orders took all the places: the customer must choose another slot. */
     record SlotFull(long slotId) implements CapacityProblem {
     }

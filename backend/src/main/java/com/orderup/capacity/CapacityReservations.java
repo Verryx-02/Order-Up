@@ -39,7 +39,7 @@ public interface CapacityReservations {
      * @param portions how many portions of each dish the whole order has, by dish ID. Pass every dish: the caller
      *                 does not need to know which ones have a limit. The same dish with different options counts
      *                 as one dish, so the caller adds the portions together
-     * @throws IllegalArgumentException if the slot does not exist, there are no portions or a number is not positive
+     * @throws IllegalArgumentException if there are no portions or a number is not positive
      * @throws IllegalStateException    if the order already has a reservation
      */
     // The implementation stores the portions of every dish, also without a limit: if the manager adds a limit
