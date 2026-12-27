@@ -132,6 +132,17 @@ class LoginTest {
     }
 
     @Test
+    void aVisitorWithoutLoginGetsNoSession() throws Exception {
+        assertThat(new Client().get("/me").headers().firstValue("Set-Cookie")).isEmpty();
+
+        // The same after a logout
+        Client client = new Client();
+        client.logIn(createUser("CUSTOMER"), PASSWORD);
+        client.post("/logout", "");
+        assertThat(client.get("/me").headers().firstValue("Set-Cookie")).isEmpty();
+    }
+
+    @Test
     void whatIsReservedForManagersIsRefusedToTheOthers() throws Exception {
         Client manager = new Client();
         manager.logIn(createUser("MANAGER"), PASSWORD);
