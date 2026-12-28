@@ -5,8 +5,8 @@ Code diagram, level 4 of the [C4 model](README.md): the public interfaces of the
 We draw only the public interfaces and the data they exchange: they are the contract between modules, so they change rarely.
 We do not draw the inside of a module: those classes change often, so a drawing would soon be wrong, and the IDE can generate one from the code.
 
-- **Defined so far**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu) and [`availability`](#availability). They have only interfaces, records and enums, no implementation yet.
-- **Not defined yet**: `payment`, `ordering` and `identity`.
+- **Defined so far**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability) and [`payment`](#payment). They have only interfaces, records and enums, no implementation yet.
+- **Not defined yet**: `ordering` and `identity`. `payment` covers only payment on collection: online payment is still to be decided.
 - **Nothing to define**: `assistant`, `kitchen`, `reporting` and `notification` offer nothing to other modules.
 
 The rules of each method, such as what it rejects, are in the comments of the code.
@@ -39,13 +39,19 @@ flowchart LR
         StockLevels
         IngredientCatalog
     end
+    subgraph payment
+        OrderPayments
+        PaymentSummaries
+    end
 
+    reporting --> PaymentSummaries
     reporting --> ServicePeriods
     availability --> CapacityReservations
     availability --> DishLimits
     availability --> StockReservations
     availability --> StockLevels
     availability --> DishPreparation
+    ordering --> OrderPayments
     ordering --> OrderReservations
     ordering --> DishChoices
     assistant --> PortionsLeft
@@ -59,6 +65,7 @@ flowchart LR
     style menu fill:none,stroke:#6B6B6B
     style capacity fill:none,stroke:#6B6B6B
     style inventory fill:none,stroke:#6B6B6B
+    style payment fill:none,stroke:#6B6B6B
 ```
 
 - A light box is a public interface, inside the module that offers it. A dark box is a module that only calls.
@@ -530,6 +537,43 @@ classDiagram
 ```
 
 They speak of dishes and slots, never of ingredients: `availability` translates a `Shortage` of `inventory` into `NotEnoughPortions`.
+
+## payment
+
+Code: [`com.orderup.payment`](../../backend/src/main/java/com/orderup/payment/)
+
+```mermaid
+%%{init: {"class": {"hideEmptyMembersBox": true}}}%%
+classDiagram
+    class OrderPayments {
+        <<interface>>
+        open(long orderId, BigDecimal amount) void
+        statusOf(long orderId) PaymentStatus
+        cancel(long orderId) void
+    }
+    class PaymentStatus {
+        <<enumeration>>
+        UNPAID
+        PAID
+        CANCELLED
+        REFUNDED
+    }
+    class PaymentSummaries {
+        <<interface>>
+        totalsOf(Set~Long~ orderIds) PaymentTotals
+    }
+    class PaymentTotals {
+        <<record>>
+        BigDecimal paid
+        BigDecimal refunded
+        BigDecimal unpaid
+    }
+
+    OrderPayments --> PaymentStatus
+    PaymentSummaries --> PaymentTotals
+```
+
+No method records a payment, because no module does it: collection staff do, through REST.
 
 ## Example: reserving at checkout
 
