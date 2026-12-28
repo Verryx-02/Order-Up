@@ -46,13 +46,13 @@ flowchart TB
     reporting -->|"reads payments"| payment
     reporting -->|"reads service periods"| capacity
     notification -.->|"listens to order events"| ordering
-    notification -.->|"listens to account events"| identity
+    notification -->|"listens to account events, gets the password reset links"| identity
     ordering -->|"reads dishes and prices"| menu
     ordering -->|"reserves, consumes and releases what an order needs"| availability
     ordering -->|"requests payments and refunds, listens to results"| payment
     availability -->|"reads recipes and unavailable dishes"| menu
     availability -->|"reads, reserves, consumes and releases ingredients"| inventory
-    availability -->|"reads, reserves and releases slots and dish limits"| capacity
+    availability -->|"reads dish limits, reserves and releases slots and dish limits"| capacity
     menu -->|"reads ingredient names and units"| inventory
 
 	menu -->|"stores photos [S3 API]"| photos
@@ -76,7 +76,7 @@ How to read the arrows:
 
 | Module | Responsibility | Data it owns |
 | --- | --- | --- |
-| `identity` | Registration, login, account management, roles, password change and reset | Users, roles, password reset tokens |
+| `identity` | Registration, login, account management, roles, password change and reset | Users, roles, login sessions, password reset tokens |
 | `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
 | `availability` | Computes how many portions can still be ordered, from recipes, stock and dish limits; reserves, consumes and releases together the ingredients, dish limits and slot of an order ([ADR 0008](../decisions/adr/0008-availability-module.md)) | None: `inventory` and `capacity` store the reservations |
 | `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, ingredient reservations, history of every change of the quantity on hand (deliveries, corrections, waste, use in the kitchen) |
@@ -87,6 +87,8 @@ How to read the arrows:
 | `notification` | In-app notifications and emails | Notifications sent to each user |
 | `assistant` | Conversational menu assistant: turns preferences into suggestions based on the real menu | Conversation history (if we keep it) |
 | `reporting` | Service summaries for the manager: sales, cancellations, preparation times | None, it only reads |
+
+The table `event_publication` belongs to no module: Spring Modulith saves there the events between modules, and by default keeps them after they are handled. They are readable text, so events never contain secrets or email addresses.
 
 ## Design rules
 

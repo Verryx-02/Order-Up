@@ -5,8 +5,8 @@ Code diagram, level 4 of the [C4 model](README.md): the public interfaces of the
 We draw only the public interfaces and the data they exchange: they are the contract between modules, so they change rarely.
 We do not draw the inside of a module: those classes change often, so a drawing would soon be wrong, and the IDE can generate one from the code.
 
-- **Defined so far**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability), [`payment`](#payment) and [`ordering`](#ordering). They have only interfaces, records and enums, no implementation yet.
-- **Not defined yet**: `identity`. `payment` covers only payment on collection: online payment is still to be decided.
+- **Defined**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability), [`payment`](#payment), [`ordering`](#ordering) and [`identity`](#identity). They have only interfaces, records and enums, no implementation yet.
+- **Not defined yet**: online payment, because the team still has to decide about it. `payment` covers only payment on collection.
 - **Nothing to define**: `assistant`, `kitchen`, `reporting` and `notification` offer nothing to other modules.
 
 The rules of each method, such as what it rejects, are in the comments of the code.
@@ -18,13 +18,11 @@ The rules of each method, such as what it rejects, are in the comments of the co
 flowchart LR
     reporting["reporting"]:::caller
     kitchen["kitchen"]:::caller
-    notification["notification"]:::caller
     assistant["assistant"]:::caller
 
     subgraph ordering
         KitchenOrders
         OrderReports
-        events["OrderStateChanged<br>CollectionEstimateChanged<br>(events)"]
     end
 
     subgraph availability
@@ -52,7 +50,6 @@ flowchart LR
     end
 
     kitchen --> KitchenOrders
-    notification -.-> events
     reporting --> OrderReports
     reporting --> PaymentSummaries
     reporting --> ServicePeriods
@@ -81,9 +78,37 @@ flowchart LR
 
 - A light box is a public interface, inside the module that offers it. A dark box is a module that only calls.
 - An arrow means "calls". The callers are not written yet, so the arrows show who each interface is for.
-- The dashed arrow means "listens to the events": `ordering` publishes them and does not know who listens.
 - When an arrow starts from the border of a module, the whole module is the caller.
 - Each interface serves one need. For example, `assistant` can read the portions left but cannot reserve them.
+
+`notification` works differently: it mostly listens to events.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+    notification["notification"]:::caller
+
+    subgraph ordering
+        OrderStateChanged["OrderStateChanged<br>(event)"]
+        CollectionEstimateChanged["CollectionEstimateChanged<br>(event)"]
+    end
+    subgraph identity
+        PasswordResetRequested["PasswordResetRequested<br>(event)"]
+        PasswordResets
+    end
+
+    notification -.-> OrderStateChanged
+    notification -.-> CollectionEstimateChanged
+    notification -.-> PasswordResetRequested
+    notification --> PasswordResets
+
+    classDef default fill:#85BBF0,stroke:#5D82A8,color:#000000
+    classDef caller fill:#2E73B8,stroke:#1F5082,color:#FFFFFF
+    style ordering fill:none,stroke:#6B6B6B
+    style identity fill:none,stroke:#6B6B6B
+```
+
+- A dashed arrow means "listens to". The module that publishes the event does not know who listens.
 
 ## How a call crosses two modules
 
@@ -686,6 +711,46 @@ stateDiagram-v2
     PREPARING --> READY
     PREPARING --> CANCELLED
     READY --> COLLECTED
+```
+
+## identity
+
+Code: [`com.orderup.identity`](../../backend/src/main/java/com/orderup/identity/)
+
+```mermaid
+%%{init: {"class": {"hideEmptyMembersBox": true}}}%%
+classDiagram
+    class PasswordResets {
+        <<interface>>
+        issue(long userId) Optional~PasswordResetMail~
+    }
+    class PasswordResetMail {
+        <<record>>
+        String email
+        String token
+        Instant validUntil
+    }
+    class PasswordResetRequested {
+        <<event>>
+        long userId
+    }
+
+    PasswordResets --> PasswordResetMail
+```
+
+The event has only the user ID, because every event is saved as readable text in the database. `notification` asks for the token right before it sends the email:
+
+```mermaid
+sequenceDiagram
+    participant I as identity
+    participant N as notification
+    participant M as email server
+
+    I-->>N: PasswordResetRequested (user ID)
+    N->>I: PasswordResets.issue
+    Note over I: Creates the token,<br/>stores only its hash
+    I-->>N: PasswordResetMail
+    N->>M: email with the link
 ```
 
 ## Example: reserving at checkout
