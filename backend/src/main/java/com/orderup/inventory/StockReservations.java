@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 
 /**
- * Reserve ingredients for an order. Used by availability.
+ * Reserves ingredients for an order. Used by availability.
  *
  * <p>A reservation ends in one of two ways, never both: {@link #consume} or {@link #release}.
  *
@@ -21,6 +21,8 @@ import java.util.Map;
  * <p>Every method runs inside the transaction of the caller, so that stock, capacity and order change together
  * or not at all (ADR 0008).
  */
+// Every method locks the stock rows in order of ingredient ID: two transactions that lock the same rows in a different
+// order would wait for each other forever (ADR 0004)
 public interface StockReservations {
 
     /**
@@ -35,12 +37,10 @@ public interface StockReservations {
      *                                  positive
      * @throws IllegalStateException    if the order already has a reservation
      */
-    // The implementation locks the stock rows in order of ingredient ID: two checkouts that lock the same rows
-    // in a different order would wait for each other forever (ADR 0004)
     ReservationResult reserve(long orderId, Map<Long, BigDecimal> quantities);
 
     /**
-     * The kitchen starts to prepare the order: its ingredients are used.
+     * Uses the reserved ingredients, because the kitchen starts to prepare the order.
      *
      * <p>Calling it again for the same order changes nothing.
      *
@@ -48,17 +48,21 @@ public interface StockReservations {
      *                               ingredients that nobody set aside
      */
     // No quantities here: the recipe may have changed since the order was submitted, so we use what we reserved.
-    // For this reason the implementation stores the quantities of each reservation
+    // For this reason the implementation stores the quantities of each reservation.
+    // It must also remember how each reservation ended, instead of deleting it: otherwise a repeated consume looks like
+    // an order without a reservation, and throws
     void consume(long orderId);
 
     /**
-     * The order was cancelled, rejected or expired before preparation: its ingredients are available again.
+     * Makes the reserved ingredients available again, because the order will not be prepared.
+     *
+     * <p>The order was cancelled, rejected or expired <b>before preparation</b>, or something else that it needs
+     * could not be reserved.
      *
      * <p>Changes nothing if there is nothing to release: the order has no reservation, it was already released,
      * or it was already consumed, because used food does not return to the stock.
      */
     // The same cancellation can arrive twice. The order ID makes the second call harmless: with quantities
-    // instead, it would free the ingredients of another order.
-    // This works only if the implementation remembers how each reservation ended, instead of deleting it
+    // instead, it would free the ingredients of another order
     void release(long orderId);
 }

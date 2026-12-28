@@ -16,9 +16,8 @@ public sealed interface ReservationResult {
     /**
      * Nothing is reserved.
      *
-     * <p>For the caller: unlike an exception, this result does not undo the transaction. If something else was
-     * already changed for the same order, for example its slot was reserved in capacity, the caller must undo it.
-     * The same holds the other way round: when the slot is full, the ingredients reserved here must be undone.
+     * <p>For the caller: unlike an exception, this result does not undo the transaction. If capacity reserved a
+     * place for the same order, the caller must release it there.
      *
      * @param shortages every ingredient that is short, not only the first one found
      */
