@@ -15,6 +15,7 @@ import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -46,6 +47,7 @@ class LoginTest {
 
     @DynamicPropertySource
     static void useTheFakeBackend(DynamicPropertyRegistry settings) {
+        settings.add("backend.answer-timeout", () -> "3s");
         settings.add("backend.url", () -> "http://localhost:" + BACKEND.getAddress().getPort());
     }
 
@@ -118,6 +120,15 @@ class LoginTest {
         assertThat(page.body()).contains("Order Up is not available right now.");
     }
 
+    @Test
+    @Timeout(10)
+    void aBackendThatNeverAnswersShowsAFriendlyMessage() throws Exception {
+        HttpResponse<String> page = open("/test/backend-never-answers");
+
+        assertThat(page.statusCode()).isEqualTo(503);
+        assertThat(page.body()).contains("Order Up is not available right now.");
+    }
+
     private HttpResponse<String> open(String path) throws Exception {
         return browser.send(request(path).build(), HttpResponse.BodyHandlers.ofString());
     }
@@ -157,6 +168,11 @@ class LoginTest {
         @GetMapping("/test/backend-fails")
         String backendFails() {
             return pageThatAsks("/answers-500");
+        }
+
+        @GetMapping("/test/backend-never-answers")
+        String backendNeverAnswers() {
+            return pageThatAsks("/never-answers");
         }
 
         private String pageThatAsks(String backendPath) {
@@ -199,6 +215,7 @@ class LoginTest {
             server.createContext("/answers-401", call -> answer(call, 401, ""));
             server.createContext("/answers-403", call -> answer(call, 403, ""));
             server.createContext("/answers-500", call -> answer(call, 500, ""));
+            server.createContext("/never-answers", call -> { });
             server.start();
             return server;
         } catch (IOException e) {
