@@ -3,6 +3,7 @@ package com.orderup.web;
 import java.io.IOException;
 import java.net.CookieManager;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -121,9 +122,25 @@ class LoginTest {
     }
 
     @Test
+    void aBackendThatIsOffShowsAFriendlyMessage() throws Exception {
+        HttpResponse<String> page = open("/test/backend-is-off");
+
+        assertThat(page.statusCode()).isEqualTo(503);
+        assertThat(page.body()).contains("Order Up is not available right now.");
+    }
+
+    @Test
     @Timeout(10)
     void aBackendThatNeverAnswersShowsAFriendlyMessage() throws Exception {
         HttpResponse<String> page = open("/test/backend-never-answers");
+
+        assertThat(page.statusCode()).isEqualTo(503);
+        assertThat(page.body()).contains("Order Up is not available right now.");
+    }
+
+    @Test
+    void anAnswerThatStopsInTheMiddleShowsAFriendlyMessage() throws Exception {
+        HttpResponse<String> page = open("/test/backend-stops-in-the-middle");
 
         assertThat(page.statusCode()).isEqualTo(503);
         assertThat(page.body()).contains("Order Up is not available right now.");
@@ -175,6 +192,17 @@ class LoginTest {
             return pageThatAsks("/never-answers");
         }
 
+        @GetMapping("/test/backend-is-off")
+        String backendIsOff() {
+            return pageThatAsks(addressWhereNobodyAnswers());
+        }
+
+        @GetMapping("/test/backend-stops-in-the-middle")
+        String backendStopsInTheMiddle() {
+            backend.get().uri("/stops-in-the-middle").retrieve().body(String.class);
+            return "home";
+        }
+
         private String pageThatAsks(String backendPath) {
             backend.get().uri(backendPath).retrieve().toBodilessEntity();
             return "home";
@@ -216,10 +244,25 @@ class LoginTest {
             server.createContext("/answers-403", call -> answer(call, 403, ""));
             server.createContext("/answers-500", call -> answer(call, 500, ""));
             server.createContext("/never-answers", call -> { });
+            server.createContext("/stops-in-the-middle", call -> {
+                call.sendResponseHeaders(200, 100);
+                call.getResponseBody().write("half".getBytes(StandardCharsets.UTF_8));
+                call.getResponseBody().flush();
+                call.close();
+            });
             server.start();
             return server;
         } catch (IOException e) {
             throw new IllegalStateException("The fake backend does not start", e);
+        }
+    }
+
+    /** An address with a free port: no program is running there, like a backend that is off. */
+    private static String addressWhereNobodyAnswers() {
+        try (ServerSocket freePort = new ServerSocket(0)) {
+            return "http://localhost:" + freePort.getLocalPort();
+        } catch (IOException e) {
+            throw new IllegalStateException("No free port found", e);
         }
     }
 
