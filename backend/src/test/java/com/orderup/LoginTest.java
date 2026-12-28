@@ -8,19 +8,28 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import com.orderup.identity.core.Role;
 import com.orderup.identity.core.UserAccountRepository;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -118,6 +127,96 @@ class LoginTest {
     }
 
     @Test
+    void afterFiveWrongPasswordsTheEmailMustWait() throws Exception {
+        String email = createUser("CUSTOMER");
+        String otherEmail = createUser("CUSTOMER");
+
+        assertThat(logInWithWrongPassword(email, 5)).containsOnly(401);
+
+        // Now even the right password is refused, but only for this email
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(429);
+        assertThat(new Client().logIn(otherEmail, PASSWORD)).isEqualTo(204);
+
+        endAllWaits();
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(204);
+    }
+
+    @Test
+    void anEmailThatIsNotRegisteredMustWaitToo() throws Exception {
+        String unknownEmail = UUID.randomUUID() + "@example.com";
+
+        assertThat(logInWithWrongPassword(unknownEmail, 6)).containsExactly(401, 401, 401, 401, 401, 429);
+    }
+
+    @Test
+    void aRightPasswordStartsAtZeroAgain() throws Exception {
+        String email = createUser("CUSTOMER");
+
+        logInWithWrongPassword(email, 4);
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(204);
+
+        logInWithWrongPassword(email, 4);
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(204);
+    }
+
+    @Test
+    void theWaitGetsLongerUpTo15Minutes() throws Exception {
+        String email = UUID.randomUUID() + "@example.com";
+        List<Integer> minutes = new ArrayList<>();
+
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            logInWithWrongPassword(email, 1);
+            minutes.add(minutesOfTheLastWait());
+            endAllWaits();
+        }
+
+        assertThat(minutes).containsExactly(0, 0, 0, 0, 1, 2, 4, 8, 15, 15);
+    }
+
+    @Test
+    void manyAttemptsAtTheSameMomentCannotGetAroundTheLimit() throws Exception {
+        String email = createUser("CUSTOMER");
+        Callable<Integer> wrongLogin = () -> new Client().logIn(email, "wrong-password");
+
+        try (ExecutorService logins = Executors.newFixedThreadPool(20)) {
+            List<Integer> answers = logins.invokeAll(Collections.nCopies(20, wrongLogin)).stream()
+                    .map(Future::resultNow)
+                    .toList();
+
+            assertThat(answers).containsOnly(401, 429);
+            assertThat(Collections.frequency(answers, 401)).isEqualTo(5);
+        }
+    }
+
+    @Test
+    void aDatabaseErrorDoesNotCountAsAWrongPassword() throws Exception {
+        String email = createUser("CUSTOMER");
+
+        jdbc.execute("alter table user_roles rename to user_roles_off");
+        try {
+            for (int attempt = 1; attempt <= 6; attempt++) {
+                assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(500);
+            }
+        } finally {
+            jdbc.execute("alter table user_roles_off rename to user_roles");
+        }
+
+        assertThat(new Client().logIn(email, PASSWORD)).isEqualTo(204);
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void theLogSaysWhyALoginFailedButNotWho(CapturedOutput log) throws Exception {
+        String email = createUser("CUSTOMER");
+
+        logInWithWrongPassword(email, 6);
+
+        assertThat(log)
+                .contains("A login failed: 401 UNAUTHORIZED", "A login failed: 429 TOO_MANY_REQUESTS")
+                .doesNotContain(email);
+    }
+
+    @Test
     void logoutEndsTheSessionOnTheServer() throws Exception {
         String email = createUser("CUSTOMER");
         Client client = new Client();
@@ -167,6 +266,27 @@ class LoginTest {
         String email = UUID.randomUUID() + "@example.com";
         accounts.add(email, passwordEncoder.encode(PASSWORD), Set.of(Role.valueOf(role)));
         return email;
+    }
+
+
+    private List<Integer> logInWithWrongPassword(String email, int times) throws Exception {
+        List<Integer> answers = new ArrayList<>();
+        for (int i = 0; i < times; i++) {
+            answers.add(new Client().logIn(email, "wrong-password"));
+        }
+        return answers;
+    }
+
+    /** So that the tests of the login limit do not have to wait for minutes. */
+    private void endAllWaits() {
+        jdbc.update("update login_attempts set wait_until = now() where wait_until is not null");
+    }
+
+    private int minutesOfTheLastWait() {
+        return jdbc.queryForObject("""
+                select coalesce(extract(epoch from wait_until - last_attempt_at) / 60, 0)
+                from login_attempts order by last_attempt_at desc limit 1
+                """, Integer.class);
     }
 
     /** An address that only exists in this test, because no real page needs a role yet. */

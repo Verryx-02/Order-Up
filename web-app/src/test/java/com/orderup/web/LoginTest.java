@@ -86,6 +86,15 @@ class LoginTest {
     }
 
     @Test
+    void afterTooManyAttemptsThePageSaysToTryAgainLater() throws Exception {
+        open("/login");
+
+        // The form stays, because another email does not have to wait
+        assertThat(send("/login", "email=anna@example.com&password=wait").body())
+                .contains("Too many attempts. Please try again later.", "name=\"password\"");
+    }
+
+    @Test
     void anOldLoginPageAsksToTryAgain() throws Exception {
         assertThat(send("/login", "email=anna@example.com&password=right", "old-token").body())
                 .contains("This page is out of date. Please try again.");
@@ -226,6 +235,10 @@ class LoginTest {
                 }
                 if (form.contains("password=busy")) {
                     answer(call, 503, "");
+                    return;
+                }
+                if (form.contains("password=wait")) {
+                    answer(call, 429, "");
                     return;
                 }
                 boolean right = form.contains("password=right");

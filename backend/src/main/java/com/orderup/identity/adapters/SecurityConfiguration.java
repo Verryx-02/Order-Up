@@ -1,6 +1,9 @@
 package com.orderup.identity.adapters;
 
 import jakarta.servlet.DispatcherType;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +23,8 @@ import org.springframework.security.web.savedrequest.NullRequestCache;
 @EnableMethodSecurity // lets a method say which role it needs, with @PreAuthorize
 class SecurityConfiguration {
 
+    private static final Logger LOG = LoggerFactory.getLogger(SecurityConfiguration.class);
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
@@ -35,7 +40,11 @@ class SecurityConfiguration {
                         .loginProcessingUrl("/login")
                         .usernameParameter("email")
                         .successHandler((request, response, user) -> response.setStatus(HttpStatus.NO_CONTENT.value()))
-                        .failureHandler((request, response, error) -> response.setStatus(statusOf(error).value())))
+                        .failureHandler((request, response, error) -> {
+                            HttpStatus status = statusOf(error);
+                            LOG.warn("A login failed: {}", status); // no email and no user ID: they are personal data
+                            response.setStatus(status.value());
+                        }))
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
@@ -53,6 +62,7 @@ class SecurityConfiguration {
         return switch (error) {
             case BadCredentialsException _ -> HttpStatus.UNAUTHORIZED;
             case TooManyLoginsException _ -> HttpStatus.SERVICE_UNAVAILABLE;
+            case EmailMustWaitException _ -> HttpStatus.TOO_MANY_REQUESTS;
             default -> HttpStatus.INTERNAL_SERVER_ERROR;
         };
     }

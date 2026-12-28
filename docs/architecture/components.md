@@ -76,7 +76,7 @@ How to read the arrows:
 
 | Module | Responsibility | Data it owns |
 | --- | --- | --- |
-| `identity` | Registration, login, account management, roles, password change and reset | Users, roles, password reset tokens |
+| `identity` | Registration, login, account management, roles, password change and reset | Users, roles, login attempts, password reset tokens |
 | `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
 | `availability` | Computes how many portions can still be ordered, from recipes, stock and dish limits; reserves, consumes and releases together the ingredients, dish limits and slot of an order ([ADR 0008](../decisions/adr/0008-availability-module.md)) | None: `inventory` and `capacity` store the reservations |
 | `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, ingredient reservations, history of every change of the quantity on hand (deliveries, corrections, waste, use in the kitchen) |

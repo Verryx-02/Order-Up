@@ -17,6 +17,8 @@ class SecurityConfigurationTest {
                 .isEqualTo(HttpStatus.UNAUTHORIZED);
         assertThat(SecurityConfiguration.statusOf(new TooManyLoginsException()))
                 .isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+        assertThat(SecurityConfiguration.statusOf(new EmailMustWaitException()))
+                .isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
         assertThat(SecurityConfiguration.statusOf(new InternalAuthenticationServiceException("database error")))
                 .isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
     }

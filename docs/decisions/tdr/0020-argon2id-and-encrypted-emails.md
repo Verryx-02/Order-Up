@@ -69,3 +69,4 @@ Emails:
 - For local development and for the tests, the secrets are fixed values in the repository. They protect nothing, so real data must never be saved with them.
 - Other modules save the ID of a user, never the email.
 - Each hash needs 19 MiB of memory. So the backend makes at most two at the same time, and up to 50 other logins wait. More logins are refused at once, and the page says to try again in a moment.
+- The backend also counts the wrong passwords in a row, so that nobody can try passwords forever. It counts for each `kh`, also when the email is not registered, so the email is not readable there either.

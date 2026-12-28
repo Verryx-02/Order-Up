@@ -44,6 +44,8 @@ class BackendLoginClient implements LoginClient {
             return LoginResult.WRONG_EMAIL_OR_PASSWORD;
         } catch (HttpServerErrorException.ServiceUnavailable tooManyLogins) {
             return LoginResult.TOO_MANY_LOGINS;
+        } catch (HttpClientErrorException.TooManyRequests tooManyWrongPasswords) {
+            return LoginResult.EMAIL_MUST_WAIT;
         }
     }
 

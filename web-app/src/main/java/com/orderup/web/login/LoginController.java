@@ -35,6 +35,7 @@ public class LoginController {
             case LOGGED_IN -> "redirect:/";
             case WRONG_EMAIL_OR_PASSWORD -> "redirect:/login?error";
             case TOO_MANY_LOGINS -> "redirect:/login?busy";
+            case EMAIL_MUST_WAIT -> "redirect:/login?wait";
         };
     }
 

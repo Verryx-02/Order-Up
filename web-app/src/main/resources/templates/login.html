@@ -10,6 +10,7 @@
         <p th:if="${param.error}" role="alert">The email or the password is wrong.</p>
         <p th:if="${param.expired}" role="alert">This page is out of date. Please try again.</p>
         <p th:if="${param.busy}" role="alert">Too many people are logging in right now. Please try again in a moment.</p>
+        <p th:if="${param.wait}" role="alert">Too many attempts. Please try again later.</p>
         <form method="post" th:action="@{/login}">
             <input type="hidden" name="csrfToken" th:value="${csrfToken}">
             <p>
