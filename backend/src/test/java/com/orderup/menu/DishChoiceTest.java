@@ -9,9 +9,15 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Checks when two choices are the same, and that a choice never changes. */
 class DishChoiceTest {
 
-    // Availability uses choices as the keys of a map: the same choice must always be the same key
+    /**
+     * "Large, extra mozzarella" and "extra mozzarella, large" are the same choice.
+     *
+     * <p>Availability uses choices as the keys of a map: the same choice must always be the same key, or its portions
+     * would be counted separately.
+     */
     @Test
     void theOrderOfTheOptionsDoesNotMatter() {
         var largeThenMozzarella = new DishChoice(1, new LinkedHashSet<>(List.of(11L, 12L)));
@@ -20,6 +26,7 @@ class DishChoiceTest {
         assertThat(largeThenMozzarella).isEqualTo(mozzarellaThenLarge);
     }
 
+    /** The choice keeps its own copy of the options. A key that changes can no longer be found in its map. */
     @Test
     void theChoiceDoesNotChangeWithTheOriginalSet() {
         var options = new HashSet<>(Set.of(11L, 12L));

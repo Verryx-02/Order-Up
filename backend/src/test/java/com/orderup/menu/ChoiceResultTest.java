@@ -14,8 +14,10 @@ import java.util.Set;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** What {@link ChoiceResult} and its problems guarantee to ordering and assistant, which check the choices. */
 class ChoiceResultTest {
 
+    /** A refusal without a reason would be a bug: the customer would not know what to change. */
     @Test
     void invalidMustNameAProblem() {
         List<ChoiceProblem> none = List.of();
@@ -23,6 +25,7 @@ class ChoiceResultTest {
         assertThatThrownBy(() -> new Invalid(none)).isInstanceOf(IllegalArgumentException.class);
     }
 
+    /** The result keeps its own copy: emptying the list that created it must not empty the result. */
     @Test
     void invalidDoesNotChangeWithTheOriginalList() {
         List<ChoiceProblem> expected = List.of(new DishNotOnMenu(1), new OptionNotOffered(27));
@@ -34,6 +37,7 @@ class ChoiceResultTest {
         assertThat(result.problems()).isEqualTo(expected);
     }
 
+    /** The problem keeps its own copy of the options, for example two sizes chosen together. */
     @Test
     void incompatibleOptionsDoNotChangeWithTheOriginalSet() {
         var twoSizes = new HashSet<>(Set.of(11L, 13L));

@@ -9,8 +9,13 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Checks that a dish on the menu never changes after it is created. */
 class DishTest {
 
+    /**
+     * The dish keeps its own copy of the ingredients and of the options: emptying the lists that created it must not
+     * empty the dish.
+     */
     @Test
     void theDishDoesNotChangeWithTheOriginalLists() {
         var extraHam = new DishOption(14, "Extra ham", new BigDecimal("2.00"),

@@ -16,8 +16,10 @@ import java.util.Set;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** What {@link AvailabilityResult} guarantees to ordering, which calls availability. */
 class AvailabilityResultTest {
 
+    /** A refusal without a reason would be a bug: ordering could not tell the customer what to change. */
     @Test
     void notReservedMustNameAProblem() {
         List<AvailabilityProblem> none = List.of();
@@ -25,6 +27,11 @@ class AvailabilityResultTest {
         assertThatThrownBy(() -> new NotReserved(none)).isInstanceOf(IllegalArgumentException.class);
     }
 
+    /**
+     * The result keeps its own copy: emptying the list that created it must not empty the result.
+     *
+     * <p>The list has one problem of each kind, because a refusal can report several together.
+     */
     @Test
     void notReservedDoesNotChangeWithTheOriginalList() {
         var margherita = new DishChoice(1, Set.of());

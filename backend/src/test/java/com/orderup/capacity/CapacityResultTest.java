@@ -13,8 +13,10 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** What {@link CapacityResult} guarantees to availability, which calls capacity. */
 class CapacityResultTest {
 
+    /** A refusal without a reason would be a bug: the customer would not know whether to change the slot or a dish. */
     @Test
     void notReservedMustNameAProblem() {
         List<CapacityProblem> none = List.of();
@@ -22,6 +24,11 @@ class CapacityResultTest {
         assertThatThrownBy(() -> new NotReserved(none)).isInstanceOf(IllegalArgumentException.class);
     }
 
+    /**
+     * The result keeps its own copy: emptying the list that created it must not empty the result.
+     *
+     * <p>The list has one problem of each kind, because a refusal can report several together.
+     */
     @Test
     void notReservedDoesNotChangeWithTheOriginalList() {
         List<CapacityProblem> expected = List.of(
