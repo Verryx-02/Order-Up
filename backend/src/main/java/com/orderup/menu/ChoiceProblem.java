@@ -25,12 +25,4 @@ public sealed interface ChoiceProblem {
             optionIds = Set.copyOf(optionIds);
         }
     }
-
-    /**
-     * The customer must still choose something, for example the size.
-     *
-     * @param what the name to show to the customer
-     */
-    record ChoiceMissing(String what) implements ChoiceProblem {
-    }
 }
