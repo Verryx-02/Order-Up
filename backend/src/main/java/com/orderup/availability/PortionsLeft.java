@@ -18,6 +18,7 @@ public interface PortionsLeft {
      * <p>The answer can be out of date a moment later: only {@link OrderReservations#reserve} decides whether an order
      * fits.
      *
+     * @return one entry for each requested choice, zero when nothing is left
      * @throws IllegalArgumentException if menu does not allow a choice: the caller checks it first with menu
      */
     // Many choices in one call, because the menu page needs all the dishes together
