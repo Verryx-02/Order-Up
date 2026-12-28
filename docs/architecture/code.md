@@ -5,8 +5,8 @@ Code diagram, level 4 of the [C4 model](README.md): the public interfaces of the
 We draw only the public interfaces and the data they exchange: they are the contract between modules, so they change rarely.
 We do not draw the inside of a module: those classes change often, so a drawing would soon be wrong, and the IDE can generate one from the code.
 
-- **Defined so far**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability) and [`payment`](#payment). They have only interfaces, records and enums, no implementation yet.
-- **Not defined yet**: `ordering` and `identity`. `payment` covers only payment on collection: online payment is still to be decided.
+- **Defined so far**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability), [`payment`](#payment) and [`ordering`](#ordering). They have only interfaces, records and enums, no implementation yet.
+- **Not defined yet**: `identity`. `payment` covers only payment on collection: online payment is still to be decided.
 - **Nothing to define**: `assistant`, `kitchen`, `reporting` and `notification` offer nothing to other modules.
 
 The rules of each method, such as what it rejects, are in the comments of the code.
@@ -17,8 +17,15 @@ The rules of each method, such as what it rejects, are in the comments of the co
 %%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart LR
     reporting["reporting"]:::caller
-    ordering["ordering"]:::caller
+    kitchen["kitchen"]:::caller
+    notification["notification"]:::caller
     assistant["assistant"]:::caller
+
+    subgraph ordering
+        KitchenOrders
+        OrderReports
+        events["OrderStateChanged<br>CollectionEstimateChanged<br>(events)"]
+    end
 
     subgraph availability
         OrderReservations
@@ -44,6 +51,9 @@ flowchart LR
         PaymentSummaries
     end
 
+    kitchen --> KitchenOrders
+    notification -.-> events
+    reporting --> OrderReports
     reporting --> PaymentSummaries
     reporting --> ServicePeriods
     availability --> CapacityReservations
@@ -61,6 +71,7 @@ flowchart LR
 
     classDef default fill:#85BBF0,stroke:#5D82A8,color:#000000
     classDef caller fill:#2E73B8,stroke:#1F5082,color:#FFFFFF
+    style ordering fill:none,stroke:#6B6B6B
     style availability fill:none,stroke:#6B6B6B
     style menu fill:none,stroke:#6B6B6B
     style capacity fill:none,stroke:#6B6B6B
@@ -70,6 +81,7 @@ flowchart LR
 
 - A light box is a public interface, inside the module that offers it. A dark box is a module that only calls.
 - An arrow means "calls". The callers are not written yet, so the arrows show who each interface is for.
+- The dashed arrow means "listens to the events": `ordering` publishes them and does not know who listens.
 - When an arrow starts from the border of a module, the whole module is the caller.
 - Each interface serves one need. For example, `assistant` can read the portions left but cannot reserve them.
 
@@ -574,6 +586,107 @@ classDiagram
 ```
 
 No method records a payment, because no module does it: collection staff do, through REST.
+
+## ordering
+
+Code: [`com.orderup.ordering`](../../backend/src/main/java/com/orderup/ordering/)
+
+For the kitchen board:
+
+```mermaid
+%%{init: {"class": {"hideEmptyMembersBox": true}}}%%
+classDiagram
+    class KitchenOrders {
+        <<interface>>
+        onTheBoard() List~KitchenOrder~
+        accept(long orderId) StateChangeResult
+        reject(long orderId, String reason) StateChangeResult
+        startPreparing(long orderId) StateChangeResult
+        markReady(long orderId) StateChangeResult
+        cancel(long orderId, String reason) StateChangeResult
+    }
+    class KitchenOrder {
+        <<record>>
+        long id
+        String reference
+        OrderState state
+        Instant collectionStart
+        Instant collectionEnd
+        List~KitchenItem~ items
+    }
+    class KitchenItem {
+        <<record>>
+        String dish
+        List~String~ options
+        int portions
+    }
+    class StateChangeResult {
+        <<sealed>>
+    }
+    class Changed {
+        <<record>>
+    }
+    class NotAllowed {
+        <<record>>
+        OrderState current
+    }
+
+    KitchenOrders --> KitchenOrder
+    KitchenOrder --> KitchenItem
+    KitchenOrders --> StateChangeResult
+    StateChangeResult <|.. Changed
+    StateChangeResult <|.. NotAllowed
+```
+
+For the summary of a service period, and the events for the notifications:
+
+```mermaid
+%%{init: {"class": {"hideEmptyMembersBox": true}}}%%
+classDiagram
+    class OrderReports {
+        <<interface>>
+        ordersBetween(Instant from, Instant to) List~OrderReport~
+    }
+    class OrderReport {
+        <<record>>
+        long orderId
+        OrderState state
+        Map~OrderState, Instant~ reachedAt
+    }
+    class OrderStateChanged {
+        <<event>>
+        long orderId
+        String reference
+        long customerId
+        OrderState newState
+        String reason
+    }
+    class CollectionEstimateChanged {
+        <<event>>
+        long orderId
+        String reference
+        long customerId
+        Instant newEstimate
+    }
+
+    OrderReports --> OrderReport
+```
+
+The states of an order. Who can make each change is in the comment of `OrderState`:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> SUBMITTED
+    SUBMITTED --> ACCEPTED
+    SUBMITTED --> REJECTED
+    SUBMITTED --> CANCELLED
+    ACCEPTED --> PREPARING
+    ACCEPTED --> CANCELLED
+    PREPARING --> READY
+    PREPARING --> CANCELLED
+    READY --> COLLECTED
+```
 
 ## Example: reserving at checkout
 
