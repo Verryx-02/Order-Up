@@ -26,7 +26,7 @@ import java.util.Map;
  * or not at all (ADR 0008).
  */
 // Every method locks the slot first, then the dish limits in order of dish ID. The caller always calls inventory
-// before capacity. With a different order, two checkouts could wait for each other forever (ADR 0004)
+// before capacity. With a different order, two transactions could wait for each other forever (ADR 0004)
 public interface CapacityReservations {
 
     /**
@@ -47,7 +47,10 @@ public interface CapacityReservations {
     CapacityResult reserve(long orderId, long slotId, Map<Long, Integer> portions);
 
     /**
-     * The order was cancelled, rejected or expired <b>before preparation</b>: its place and portions are free again.
+     * Frees the place and the portions, because the order will not be prepared.
+     *
+     * <p>The order was cancelled, rejected or expired <b>before preparation</b>, or something else that it needs
+     * could not be reserved.
      *
      * <p>For the caller: do not call it once preparation has started, because the reservation is final (see above).
      * Capacity cannot check this, because nobody tells it when preparation starts. Inventory can, because of its

@@ -21,10 +21,11 @@ public sealed interface CapacityResult {
     /**
      * Nothing is reserved.
      *
-     * <p>For the caller: unlike an exception, this result does not undo the transaction. The ingredients that were
-     * already reserved in inventory for the same order must be undone.
+     * <p>For the caller: unlike an exception, this result does not undo the transaction. If inventory reserved the
+     * ingredients of the same order, the caller must release them there.
      *
-     * @param problems everything that does not fit, not only the first problem found
+     * @param problems everything that does not fit, not only the first problem found. If the slot does not exist, its
+     *                 service period is unknown, so the dish limits cannot be checked
      */
     record NotReserved(List<CapacityProblem> problems) implements CapacityResult {
 

@@ -20,12 +20,18 @@ public sealed interface CapacityProblem {
 
     /**
      * The slot has already started, so it is closed, for example because the customer kept the page open for a long
-     * time. The rule is in {@link CapacityReservations}: if slots close earlier, this case needs another name.
+     * time. The rule is in {@link CapacityReservations}.
      */
+    // If the team decides to close slots earlier, this case needs another name
     record SlotStarted(long slotId) implements CapacityProblem {
     }
 
-    /** The limit of a dish allows fewer portions than requested. */
+    /**
+     * The limit of a dish allows fewer portions than requested.
+     *
+     * @param requested how many portions of the dish the whole order has
+     * @param left      how many portions the limit still allows, always fewer than requested. Zero when nothing is left
+     */
     record DishLimitExceeded(long dishId, int requested, int left) implements CapacityProblem {
     }
 }

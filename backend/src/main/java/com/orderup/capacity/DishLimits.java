@@ -15,7 +15,8 @@ public interface DishLimits {
      * <p>The answer can be out of date a moment later: only {@link CapacityReservations#reserve} decides whether an
      * order fits.
      *
-     * @return zero when nothing is left, also if the manager lowered the limit below what is already reserved
+     * @return the portions left by dish ID: zero when nothing is left, also if the manager lowered the limit
+     *         below what is already reserved
      */
     // One period at a time: ordering for a later one is the optional feature "scheduled preorders".
     // If we build it, this method needs the period as a parameter
