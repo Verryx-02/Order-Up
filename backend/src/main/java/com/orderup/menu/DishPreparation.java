@@ -14,7 +14,7 @@ public interface DishPreparation {
      *         for it. Always positive: an ingredient that an option removes is not in the map.
      *         There is always at least one ingredient
      * @throws IllegalArgumentException if a choice is not allowed: the caller checks it first with
-     *                                  {@link DishChoices#check}
+     *                                  {@link DishChoiceChecker#check}
      */
     // At least one ingredient: a dish without a recipe must not be on the menu. Nobody could count its portions, and
     // inventory rejects a reservation without quantities.

@@ -3,7 +3,7 @@ package com.orderup.menu;
 import java.util.List;
 
 /**
- * The answer to {@link DishChoices#check}.
+ * The answer to {@link DishChoiceChecker#check}.
  *
  * <p>Sealed: a switch must handle both cases to compile.
  */

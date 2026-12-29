@@ -4,7 +4,7 @@ package com.orderup.menu;
  * Says whether a choice is allowed and what it costs. Used by ordering for the cart and the checkout, and by assistant
  * to check what the LLM proposes.
  */
-public interface DishChoices {
+public interface DishChoiceChecker {
 
     /**
      * Checks the dish and its options, and returns the current price of one portion or everything that is wrong.
