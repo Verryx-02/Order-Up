@@ -34,16 +34,23 @@ $env:DOCKER_CONFIG = "$HOME\.docker-orderup"
    cd Order-Up/deploy
    ```
 
-2. Create the password of the database. It is random, and it goes in a folder next to the repository, so it can never end up on GitHub:
+2. Create the secrets: the password of the database, and the three that protect the emails and passwords of the users ([TDR 0020](../docs/decisions/tdr/0020-argon2id-and-encrypted-emails.md)). They are random, and they go in a folder next to the repository, so they can never end up on GitHub. The command only creates the files that are missing, so you can run it again:
 
    ```powershell
-   mkdir ../../order-up-secrets
-   $bytes = New-Object byte[] 32
-   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-   -join ($bytes | ForEach-Object { $_.ToString('x2') }) | Set-Content -NoNewline -Encoding ascii ../../order-up-secrets/postgres-password.txt
+   New-Item -ItemType Directory -Force ../../order-up-secrets
+   foreach ($name in 'postgres-password', 'email-lookup-key', 'email-master-key', 'password-pepper') {
+       $file = "../../order-up-secrets/$name.txt"
+       if (-not (Test-Path $file)) {
+           $bytes = New-Object byte[] 32
+           [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+           -join ($bytes | ForEach-Object { $_.ToString('x2') }) | Out-File -NoClobber -NoNewline -Encoding ascii $file
+       }
+   }
    ```
 
    Only your Windows account and the administrators can read a folder inside your user folder. If the repository is somewhere else, check who can read it.
+
+   **Keep a copy of these files in a safe place, and never change them once there are real users.** Without them nobody can log in, and the emails cannot be read any more.
 
 3. Build and start everything. The command ends when the web app and the backend answer:
 
@@ -68,6 +75,8 @@ $env:DOCKER_CONFIG = "$HOME\.docker-orderup"
 Nothing is reachable from the internet or from the home network: only Tailscale devices can open the page, and Tailscale encrypts the connection.
 
 ## Install a new version
+
+First run the command of step 2 in [The first time](#the-first-time) again. It creates the secret files that a new version may need, and does not change the existing ones.
 
 ```powershell
 git pull
