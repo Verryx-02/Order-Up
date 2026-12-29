@@ -291,7 +291,7 @@ classDiagram
         <<record>>
         long slotId
     }
-    class SlotStarted {
+    class SlotClosed {
         <<record>>
         long slotId
     }
@@ -304,7 +304,7 @@ classDiagram
 
     CapacityProblem <|.. SlotNotOffered
     CapacityProblem <|.. SlotFull
-    CapacityProblem <|.. SlotStarted
+    CapacityProblem <|.. SlotClosed
     CapacityProblem <|.. DishLimitExceeded
 ```
 
@@ -561,7 +561,7 @@ classDiagram
         <<record>>
         long slotId
     }
-    class SlotStarted {
+    class SlotClosed {
         <<record>>
         long slotId
     }
@@ -570,7 +570,7 @@ classDiagram
     AvailabilityProblem <|.. NotEnoughPortions
     AvailabilityProblem <|.. SlotNotOffered
     AvailabilityProblem <|.. SlotFull
-    AvailabilityProblem <|.. SlotStarted
+    AvailabilityProblem <|.. SlotClosed
 ```
 
 They speak of dishes and slots, never of ingredients: `availability` translates a `Shortage` of `inventory` into `NotEnoughPortions`.
