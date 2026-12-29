@@ -477,7 +477,7 @@ Reading what the kitchen needs:
 classDiagram
     class DishPreparation {
         <<interface>>
-        ingredientsPerPortion(Set~DishChoice~ choices) Map#lt;DishChoice, Map#lt;Long, BigDecimal#gt;#gt;
+        ingredientsPerPortion(Set~DishChoice~ choices) PortionIngredients
         markedUnavailable(Set~Long~ dishIds) Set~Long~
     }
     class DishChoice {
@@ -485,8 +485,14 @@ classDiagram
         long dishId
         Set~Long~ optionIds
     }
+    class PortionIngredients {
+        <<record>>
+        Map#lt;DishChoice, Map#lt;Long, BigDecimal#gt;#gt; byChoice
+        Set~DishChoice~ notAllowed
+    }
 
     DishPreparation --> DishChoice
+    DishPreparation --> PortionIngredients
 ```
 
 ## availability
@@ -543,6 +549,10 @@ classDiagram
     class AvailabilityProblem {
         <<sealed>>
     }
+    class ChoiceNotAllowed {
+        <<record>>
+        DishChoice choice
+    }
     class DishUnavailable {
         <<record>>
         long dishId
@@ -566,6 +576,7 @@ classDiagram
         long slotId
     }
 
+    AvailabilityProblem <|.. ChoiceNotAllowed
     AvailabilityProblem <|.. DishUnavailable
     AvailabilityProblem <|.. NotEnoughPortions
     AvailabilityProblem <|.. SlotNotOffered
@@ -775,7 +786,7 @@ sequenceDiagram
     Note over O: Starts a transaction and<br/>saves the order to get its ID
     O->>A: OrderReservationService.reserve
     A->>M: DishPreparation (both methods)
-    M-->>A: ingredients, no dish unavailable
+    M-->>A: ingredients, every choice allowed,<br/>no dish unavailable
     A->>I: StockReservations.reserve
     I-->>A: Reserved
     A->>C: CapacityReservations.reserve
