@@ -675,7 +675,10 @@ classDiagram
     class OrderReport {
         <<record>>
         long orderId
+        String reference
         OrderState state
+        BigDecimal total
+        String reason
         Map~OrderState, Instant~ reachedAt
     }
     class OrderStateChanged {
