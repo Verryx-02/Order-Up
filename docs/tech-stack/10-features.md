@@ -16,7 +16,7 @@
 | Keycloak (separate login server) | Login pages, reset emails and roles ready-made | A second system and container to run and configure; staff roles live in Keycloak, so our backend must call Keycloak to change them |
 | Sticky sessions at the reverse proxy | Each backend copy keeps its own sessions in memory; nothing shared needed | The reverse proxy always sends a user to the same backend copy. Our conclusion: when that copy is stopped, its users are logged out |
 
-**Decision: Spring Security + Spring Session JDBC.** See [TDR 0016](../decisions/tdr/0016-spring-session-jdbc-authentication.md).
+**Decision: Spring Security + Spring Session JDBC.** See [TDR 0016](../decisions/tdr/0016-spring-session-jdbc-authentication.md). How we save the emails and passwords is in [TDR 0020](../decisions/tdr/0020-argon2id-and-encrypted-emails.md).
 
 ## 23. Live updates
 

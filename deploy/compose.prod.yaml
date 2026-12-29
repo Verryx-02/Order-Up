@@ -36,11 +36,17 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/orderup
       SPRING_DATASOURCE_USERNAME: orderup
       # Every file in this folder is a setting: the name of the file is the name
-      # of the setting. This is how the backend gets the password.
+      # of the setting. This is how the backend gets the passwords and keys.
       SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
     secrets:
       - source: postgres-password
         target: spring.datasource.password
+      - source: email-lookup-key
+        target: orderup.email-lookup-key
+      - source: email-master-key
+        target: orderup.email-master-key
+      - source: password-pepper
+        target: orderup.password-pepper
     depends_on:
       postgres:
         condition: service_healthy
@@ -86,11 +92,17 @@ services:
     cpus: 1
     mem_limit: 512m
 
-# The passwords are files next to the repository, never inside it (TDR 0011).
+# The passwords and keys are files next to the repository, never inside it (TDR 0011).
 # deploy/README.md explains how to create them.
 secrets:
   postgres-password:
     file: ../../order-up-secrets/postgres-password.txt
+  email-lookup-key:
+    file: ../../order-up-secrets/email-lookup-key.txt
+  email-master-key:
+    file: ../../order-up-secrets/email-master-key.txt
+  password-pepper:
+    file: ../../order-up-secrets/password-pepper.txt
 
 # Survives "docker compose down", but not "docker compose down -v".
 volumes:
