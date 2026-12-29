@@ -8,7 +8,8 @@ import java.util.List;
  * <p>Ordering owns the state of the order. Who prepares which order belongs to kitchen.
  *
  * <p>Each change runs inside the transaction of the caller, together with everything that follows from it: the
- * ingredients are consumed or released, and the payment is cancelled when it applies.
+ * ingredients are consumed or released, and the payment of a rejected or cancelled order is cancelled too. If the
+ * customer already paid, the customer gets the money back.
  *
  * <p>Every change throws {@link IllegalArgumentException} if the order does not exist.
  */
@@ -42,7 +43,7 @@ public interface KitchenOrders {
      * Cancels an order that is submitted, accepted or in preparation.
      *
      * <p>Before preparation, everything it reserved is free again. After, the ingredients are already used, and its
-     * place and portions stay taken.
+     * place and portions stay taken. In both cases, a customer who already paid gets the money back.
      *
      * @param reason shown to the customer
      * @throws IllegalArgumentException if the reason is blank
