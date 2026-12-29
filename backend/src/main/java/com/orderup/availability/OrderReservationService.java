@@ -30,15 +30,16 @@ public interface OrderReservationService {
      *
      * @param orderId  the order must already have its ID, so ordering saves it first, in the same transaction
      * @param portions how many portions of each choice the whole order has
-     * @throws IllegalArgumentException if there are no portions, a number is not positive or menu does not allow a
-     *                                  choice: the caller checks the choices first with menu
+     * @throws IllegalArgumentException if there are no portions or a number is not positive
      * @throws IllegalStateException    if the order already has a reservation
      */
     // Menu, inventory and capacity answer separately, and a "no" is a result, which does not undo the transaction. So:
-    // 1. ask menu which dishes are marked as unavailable;
-    // 2. ask both inventory and capacity, even if there is already a "no": the customer sees every problem at once;
-    // 3. if there is any problem, call release on whichever said yes. That can be both, when the only problem is an
-    //    unavailable dish. Otherwise they would hold ingredients or a place for an order that was refused
+    // 1. ask menu for the ingredients of each choice. Each choice that menu does not allow is a problem;
+    // 2. ask menu which dishes are marked as unavailable. Each one is a problem;
+    // 3. ask both inventory and capacity for the choices that menu allows, even if there is already a problem: the
+    //    customer sees every problem at once. If menu allows none, skip this step: both refuse an empty request;
+    // 4. if there is any problem, call release on whichever said yes. That can be both, when the only problem comes
+    //    from menu. Otherwise they would hold ingredients or a place for an order that was refused
     AvailabilityResult reserve(long orderId, long slotId, Map<DishChoice, Integer> portions);
 
     /**

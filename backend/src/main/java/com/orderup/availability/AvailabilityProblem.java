@@ -10,6 +10,13 @@ import com.orderup.menu.DishChoice;
  */
 public sealed interface AvailabilityProblem {
 
+    /**
+     * Menu does not allow the choice, for example because the manager removed the dish while it was in the cart. The
+     * customer must take it out of the cart or change its options.
+     */
+    record ChoiceNotAllowed(DishChoice choice) implements AvailabilityProblem {
+    }
+
     /** The staff marked the dish as unavailable. */
     record DishUnavailable(long dishId) implements AvailabilityProblem {
     }

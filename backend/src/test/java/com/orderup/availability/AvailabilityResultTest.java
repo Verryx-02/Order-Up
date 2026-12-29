@@ -1,5 +1,6 @@
 package com.orderup.availability;
 
+import com.orderup.availability.AvailabilityProblem.ChoiceNotAllowed;
 import com.orderup.availability.AvailabilityProblem.DishUnavailable;
 import com.orderup.availability.AvailabilityProblem.NotEnoughPortions;
 import com.orderup.availability.AvailabilityProblem.SlotClosed;
@@ -35,9 +36,10 @@ class AvailabilityResultTest {
     @Test
     void notReservedDoesNotChangeWithTheOriginalList() {
         var margherita = new DishChoice(1, Set.of());
+        var removedDish = new DishChoice(4, Set.of());
         List<AvailabilityProblem> expected = List.of(
-                new NotEnoughPortions(margherita, 3, 2), new DishUnavailable(2),
-                new SlotNotOffered(1), new SlotFull(2), new SlotClosed(3));
+                new ChoiceNotAllowed(removedDish), new NotEnoughPortions(margherita, 3, 2),
+                new DishUnavailable(2), new SlotNotOffered(1), new SlotFull(2), new SlotClosed(3));
         var problems = new ArrayList<>(expected);
         var result = new NotReserved(problems);
 
