@@ -2,9 +2,9 @@ package com.orderup.availability;
 
 import com.orderup.availability.AvailabilityProblem.DishUnavailable;
 import com.orderup.availability.AvailabilityProblem.NotEnoughPortions;
+import com.orderup.availability.AvailabilityProblem.SlotClosed;
 import com.orderup.availability.AvailabilityProblem.SlotFull;
 import com.orderup.availability.AvailabilityProblem.SlotNotOffered;
-import com.orderup.availability.AvailabilityProblem.SlotStarted;
 import com.orderup.availability.AvailabilityResult.NotReserved;
 import com.orderup.menu.DishChoice;
 import org.junit.jupiter.api.Test;
@@ -37,7 +37,7 @@ class AvailabilityResultTest {
         var margherita = new DishChoice(1, Set.of());
         List<AvailabilityProblem> expected = List.of(
                 new NotEnoughPortions(margherita, 3, 2), new DishUnavailable(2),
-                new SlotNotOffered(1), new SlotFull(2), new SlotStarted(3));
+                new SlotNotOffered(1), new SlotFull(2), new SlotClosed(3));
         var problems = new ArrayList<>(expected);
         var result = new NotReserved(problems);
 

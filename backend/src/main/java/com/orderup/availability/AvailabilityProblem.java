@@ -32,7 +32,7 @@ public sealed interface AvailabilityProblem {
     record SlotFull(long slotId) implements AvailabilityProblem {
     }
 
-    /** The slot has already started, so it is closed: the customer must choose another one. */
-    record SlotStarted(long slotId) implements AvailabilityProblem {
+    /** The slot does not take orders any more, because its start is too close: the customer must choose another one. */
+    record SlotClosed(long slotId) implements AvailabilityProblem {
     }
 }
