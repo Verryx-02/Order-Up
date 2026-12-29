@@ -8,7 +8,7 @@ public interface DishLimits {
 
     /**
      * Returns how many portions of each dish the limits still allow, in the service period that customers can order
-     * for now: the one in progress or, when the restaurant is closed, the next one.
+     * for now. {@link CapacityReservations} explains when each period opens.
      *
      * <p>Limits are optional: a dish without a limit is <b>not in the map</b>. Missing means "no limit", not zero.
      *

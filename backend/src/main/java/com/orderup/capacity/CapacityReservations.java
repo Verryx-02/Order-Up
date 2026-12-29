@@ -14,8 +14,10 @@ import java.util.Map;
  *
  * <p>Two rules say which slots customers can choose:
  * <ul>
- * <li><b>One service period at a time:</b> the one in progress or, when the restaurant is closed, the next one.
- *     Ordering further ahead is the optional feature "scheduled preorders". {@link DishLimits} follows the same rule.
+ * <li><b>One service period at a time.</b> Each period opens as soon as the last slot of the previous one closes. For
+ *     example, if the last slot of lunch closes at 14:25, customers can order for dinner from 14:25 on, even if lunch
+ *     ends at 15:00. Ordering further ahead is the optional feature "scheduled preorders". {@link DishLimits} follows
+ *     the same rule.
  * <li><b>A slot closes some minutes before it starts</b>, to leave the kitchen the time to cook. The manager chooses
  *     how many: with 20 minutes, nobody can choose the slot of 12:30 from 12:10 on.
  * </ul>
