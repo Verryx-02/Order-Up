@@ -1,9 +1,9 @@
 package com.orderup.capacity;
 
 import com.orderup.capacity.CapacityProblem.DishLimitExceeded;
+import com.orderup.capacity.CapacityProblem.SlotClosed;
 import com.orderup.capacity.CapacityProblem.SlotFull;
 import com.orderup.capacity.CapacityProblem.SlotNotOffered;
-import com.orderup.capacity.CapacityProblem.SlotStarted;
 import com.orderup.capacity.CapacityResult.NotReserved;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +32,7 @@ class CapacityResultTest {
     @Test
     void notReservedDoesNotChangeWithTheOriginalList() {
         List<CapacityProblem> expected = List.of(
-                new SlotNotOffered(1), new SlotFull(2), new SlotStarted(3), new DishLimitExceeded(4, 3, 2));
+                new SlotNotOffered(1), new SlotFull(2), new SlotClosed(3), new DishLimitExceeded(4, 3, 2));
         var problems = new ArrayList<>(expected);
         var result = new NotReserved(problems);
 

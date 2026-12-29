@@ -19,11 +19,11 @@ public sealed interface CapacityProblem {
     }
 
     /**
-     * The slot has already started, so it is closed, for example because the customer kept the page open for a long
-     * time. The rule is in {@link CapacityReservations}.
+     * The slot does not take orders any more. A slot closes some minutes before it starts, because the kitchen needs
+     * time to cook: the rule is in {@link CapacityReservations}. It happens for example when the customer keeps the
+     * page open for a long time.
      */
-    // If the team decides to close slots earlier, this case needs another name
-    record SlotStarted(long slotId) implements CapacityProblem {
+    record SlotClosed(long slotId) implements CapacityProblem {
     }
 
     /**

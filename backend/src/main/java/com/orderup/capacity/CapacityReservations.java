@@ -12,12 +12,12 @@ import java.util.Map;
  *
  * <p>For this reason there is no consume, unlike in inventory: when preparation starts, nothing changes here.
  *
- * <p>Two rules, still to be confirmed by the team, say which slots customers can choose:
+ * <p>Two rules say which slots customers can choose:
  * <ul>
  * <li><b>One service period at a time:</b> the one in progress or, when the restaurant is closed, the next one.
  *     Ordering further ahead is the optional feature "scheduled preorders". {@link DishLimits} follows the same rule.
- * <li><b>A slot closes when it starts:</b> at 12:30 nobody can choose the slot of 12:30 any more. The team may want
- *     to close it earlier, to leave the kitchen the time to cook.
+ * <li><b>A slot closes some minutes before it starts</b>, to leave the kitchen the time to cook. The manager chooses
+ *     how many: with 20 minutes, nobody can choose the slot of 12:30 from 12:10 on.
  * </ul>
  *
  * <p>The order ID is only a label on the reservation: capacity knows nothing else about the order.
