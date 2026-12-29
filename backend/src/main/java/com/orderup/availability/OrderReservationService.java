@@ -23,7 +23,7 @@ import com.orderup.menu.DishChoice;
  */
 // Always call inventory first and capacity second. With a different order, two transactions could wait for each other
 // forever (ADR 0004)
-public interface OrderReservations {
+public interface OrderReservationService {
 
     /**
      * Reserves everything the order needs, or nothing if even one thing does not fit.

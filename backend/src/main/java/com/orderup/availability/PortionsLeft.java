@@ -15,8 +15,8 @@ public interface PortionsLeft {
      * <p><b>Each choice is counted alone.</b> Dishes share ingredients, so the numbers cannot be added together: with
      * mozzarella for 5 pizzas, both margherita and calzone have 5 portions left, but not 5 each.
      *
-     * <p>The answer can be out of date a moment later: only {@link OrderReservations#reserve} decides whether an order
-     * fits.
+     * <p>The answer can be out of date a moment later: only {@link OrderReservationService#reserve} decides whether an
+     * order fits.
      *
      * @return one entry for each requested choice, zero when nothing is left
      * @throws IllegalArgumentException if menu does not allow a choice: the caller checks it first with menu

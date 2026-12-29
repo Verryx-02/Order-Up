@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * The answer to {@link OrderReservations#reserve}.
+ * The answer to {@link OrderReservationService#reserve}.
  *
  * <p>Sealed: a switch must handle both cases to compile.
  */
