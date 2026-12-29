@@ -26,12 +26,12 @@ flowchart LR
     end
 
     subgraph availability
-        OrderReservations
+        OrderReservationService
         PortionsLeft
     end
     subgraph menu
         DishPreparation
-        DishChoices
+        DishChoiceChecker
         MenuCatalog
     end
     subgraph capacity
@@ -59,10 +59,10 @@ flowchart LR
     availability --> StockLevels
     availability --> DishPreparation
     ordering --> OrderPayments
-    ordering --> OrderReservations
-    ordering --> DishChoices
+    ordering --> OrderReservationService
+    ordering --> DishChoiceChecker
     assistant --> PortionsLeft
-    assistant --> DishChoices
+    assistant --> DishChoiceChecker
     assistant --> MenuCatalog
     menu --> IngredientCatalog
 
@@ -113,7 +113,7 @@ flowchart LR
 ## How a call crosses two modules
 
 This is the [hexagonal architecture](../decisions/adr/0002-hexagonal-architecture.md), with the call from `ordering` to `availability` as the example.
-Only `OrderReservations` exists. The dashed boxes are not written yet, and their names are examples.
+Only `OrderReservationService` exists. The dashed boxes are not written yet, and their names are examples.
 
 ```mermaid
 %%{init: {"flowchart": {"curve": "linear"}}}%%
@@ -126,14 +126,14 @@ flowchart LR
         AvailabilityAdapter["AvailabilityAdapter"]:::example
     end
     subgraph availability["availability"]
-        OrderReservations["OrderReservations<br>(public interface)"]:::real
+        OrderReservationService["OrderReservationService<br>(public interface)"]:::real
         AvailabilityService["AvailabilityService<br>(hidden)"]:::example
     end
 
     OrderService -->|uses| OrderReservation
     AvailabilityAdapter -.->|implements| OrderReservation
-    AvailabilityAdapter -->|calls| OrderReservations
-    AvailabilityService -.->|implements| OrderReservations
+    AvailabilityAdapter -->|calls| OrderReservationService
+    AvailabilityService -.->|implements| OrderReservationService
 
     classDef real fill:#85BBF0,stroke:#5D82A8,color:#000000
     classDef example fill:#FFFFFF,stroke:#6B6B6B,color:#000000,stroke-dasharray:5 5
@@ -400,7 +400,7 @@ Checking a choice, which is a dish with the options that the customer chose:
 ```mermaid
 %%{init: {"class": {"hideEmptyMembersBox": true}}}%%
 classDiagram
-    class DishChoices {
+    class DishChoiceChecker {
         <<interface>>
         check(DishChoice choice) ChoiceResult
     }
@@ -435,8 +435,8 @@ classDiagram
         List~ChoiceProblem~ problems
     }
 
-    DishChoices --> DishChoice
-    DishChoices --> ChoiceResult
+    DishChoiceChecker --> DishChoice
+    DishChoiceChecker --> ChoiceResult
     ChoiceResult <|.. Valid
     ChoiceResult <|.. Invalid
     Valid --> PricedDish
@@ -503,7 +503,7 @@ classDiagram
         <<interface>>
         of(Set~DishChoice~ choices) Map~DishChoice, Integer~
     }
-    class OrderReservations {
+    class OrderReservationService {
         <<interface>>
         reserve(long orderId, long slotId, Map~DishChoice, Integer~ portions) AvailabilityResult
         consume(long orderId) void
@@ -528,8 +528,8 @@ classDiagram
     }
 
     PortionsLeft --> DishChoice
-    OrderReservations --> DishChoice
-    OrderReservations --> AvailabilityResult
+    OrderReservationService --> DishChoice
+    OrderReservationService --> AvailabilityResult
     AvailabilityResult <|.. Reserved
     AvailabilityResult <|.. NotReserved
 ```
@@ -768,7 +768,7 @@ sequenceDiagram
     participant C as capacity
 
     Note over O: Starts a transaction and<br/>saves the order to get its ID
-    O->>A: OrderReservations.reserve
+    O->>A: OrderReservationService.reserve
     A->>M: DishPreparation (both methods)
     M-->>A: ingredients, no dish unavailable
     A->>I: StockReservations.reserve
