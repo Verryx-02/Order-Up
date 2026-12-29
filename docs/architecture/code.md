@@ -685,6 +685,7 @@ classDiagram
         long customerId
         OrderState newState
         String reason
+        Instant changedAt
     }
     class CollectionEstimateChanged {
         <<event>>
@@ -692,6 +693,7 @@ classDiagram
         String reference
         long customerId
         Instant newEstimate
+        Instant changedAt
     }
 
     OrderReports --> OrderReport
