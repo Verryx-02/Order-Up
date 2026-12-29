@@ -11,9 +11,9 @@ public enum PaymentStatus {
     /** The customer paid. */
     PAID,
 
-    /** The order was cancelled before the customer paid: there is nothing to pay. */
+    /** The order was rejected or cancelled before the customer paid: there is nothing to pay. */
     CANCELLED,
 
-    /** The customer paid and got the money back. */
+    /** The customer paid, then the order was rejected or cancelled, and the customer got the money back. */
     REFUNDED
 }

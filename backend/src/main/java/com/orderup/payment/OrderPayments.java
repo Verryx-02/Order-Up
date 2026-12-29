@@ -41,8 +41,9 @@ public interface OrderPayments {
      *
      * <p>Refunds are simulated: no real money moves.
      *
-     * <p>For the caller: ordering decides which cancelled orders this applies to, because the rule depends on the state
-     * of the order. Do not call it when an uncollected order is closed: its payment record must stay as it is.
+     * <p>For the caller: call it for <b>every</b> order that is rejected or cancelled, whoever cancels it. The customer
+     * does not get the food, so the customer does not pay. Do not call it for a NOT_COLLECTED order: there is no
+     * refund, and the payment stays as it is.
      *
      * <p>Calling it again for the same order changes nothing, so nobody gets the money back twice.
      *
