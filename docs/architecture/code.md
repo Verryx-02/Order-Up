@@ -711,6 +711,7 @@ stateDiagram-v2
     PREPARING --> READY
     PREPARING --> CANCELLED
     READY --> COLLECTED
+    READY --> NOT_COLLECTED
 ```
 
 ## identity
