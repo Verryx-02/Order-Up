@@ -44,7 +44,8 @@ It has a web app for customers and staff and an Android app for customers on the
 │   ├── requirements.md   Structured requirements and open questions
 │   ├── tech-stack/       Technical stack: categories, options and choices
 │   ├── architecture/     C4 diagrams (context, containers, components, code)
-│   └── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+│   ├── decisions/        Decision records: architecture (adr/) and tools (tdr/)
+│   └── miscellaneous/    Other pages, such as the interfaces between the modules
 ├── backend/              Spring Boot backend, a modular monolith
 └── web-app/              Web app: Spring Boot with Thymeleaf and htmx
 ```
