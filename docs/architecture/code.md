@@ -193,6 +193,9 @@ classDiagram
         <<interface>>
         findAll()
     }
+    class OptionGroup {
+        <<record>>
+    }
     class PortionIngredients {
         <<record>>
     }
@@ -223,7 +226,7 @@ classDiagram
     Dish --> MeatContent
     Dish --> Spiciness
     Dish --> ServingTemperature
-    Dish --> DishOption
+    Dish --> OptionGroup
     DishChoiceChecker --> ChoiceResult
     DishChoiceChecker --> DishChoice
     DishOption --> AllergenInfo
@@ -231,6 +234,7 @@ classDiagram
     DishPreparation --> PortionIngredients
     DishPreparation --> DishChoice
     MenuCatalog --> Dish
+    OptionGroup --> DishOption
     PortionIngredients --> DishChoice
     PricedDish --> PricedOption
 ```

@@ -7,7 +7,7 @@ Component diagram, level 3 of the [C4 model](README.md): the modules of the back
 
 One backend program, split into modules.
 Each module owns its data and exposes a small public interface; nobody else touches its tables or internals.
-How each module is built inside (domain, ports, adapters) is detailed later, one file per module, from the [module template](module-template.md).
+The inside of a module (domain, ports, adapters) is on its own page, written from the [module template](module-template.md). For now there is [`menu`](modules/menu.md).
 
 ## Diagram
 
@@ -77,7 +77,7 @@ How to read the arrows:
 | Module | Responsibility | Data it owns |
 | --- | --- | --- |
 | `identity` | Registration, login, account management, roles, password change and reset | Users, roles, login sessions, login attempts, password reset tokens |
-| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable | Categories, dishes and their availability, options and valid combinations, recipes, permitted substitutions, photo references |
+| `menu` | Categories, dishes, options, recipes, allergens, permitted substitutions; dishes marked as unavailable | Categories, dishes and their availability, option groups and their options, recipes, permitted substitutions, photo references |
 | `availability` | Computes how many portions can still be ordered, from recipes, stock and dish limits; reserves, consumes and releases together the ingredients, dish limits and slot of an order ([ADR 0008](../decisions/adr/0008-availability-module.md)) | None: `inventory` and `capacity` store the reservations |
 | `inventory` | Ingredient stock: on hand, reserved, available; reserve, consume, release; deliveries, corrections, waste; low-stock warnings | Ingredients, stock levels, ingredient reservations, history of every change of the quantity on hand (deliveries, corrections, waste, use in the kitchen) |
 | `capacity` | Service hours, collection slots and their capacity, dish limits per service period | Service periods, slots, dish limits, reservations of slots and dish limits |
