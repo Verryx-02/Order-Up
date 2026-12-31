@@ -1,6 +1,6 @@
 # 0005. Menu assistant tools run inside the backend
 
-- Status: accepted
+- Status: accepted, updated by [ADR 0008](0008-availability-module.md)
 - Date: 2026-12-13
 - Categories: [#26 LLM actuators](../../tech-stack/04-llm-assistant.md#26-llm-actuators)
 
