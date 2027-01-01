@@ -62,6 +62,7 @@ Points marked *(code)* apply only to changes to code: documentation-only work sk
 ## Commit messages and pull request titles
 
 We write commit messages and pull request titles following [Conventional Commits](https://www.conventionalcommits.org/), a common format with a fixed structure.
+
 ### The format
 
 ```
@@ -111,3 +112,8 @@ If a change breaks something that other parts rely on, such as renaming an API e
 
 Pull requests are squash-merged: all the commits of a branch become **one** commit on `main`, and its message is the **pull request title**.
 So the title is the message that really counts, and the reviewer checks it before approving.
+
+## Pull request descriptin
+
+The description explains the change, so that the reviewer understands the logic before reading the code.
+The [template](.github/pull_request_template.md) says what to write in each section.
