@@ -31,7 +31,13 @@ Choices fixed by the course, or with no real alternative, only need their row in
 ## Records do not change
 
 Once a record is on `main`, its content is never changed.
-If the decision changes, add a new record and change the status of the old one from `accepted` to `replaced by` the new one.
+If the decision changes, add a new record and change the status of the old one from `accepted`:
+
+- to `replaced by ADR NNNN`, if the old decision is no longer valid.
+- to `accepted, updated by ADR NNNN`, if the new record changes only a part of it and the rest is still valid.
+
+In both cases, link to the new record. It can also be a TDR.
+
 The only other edits allowed are typos and links to files that moved, because they do not touch the decision.
 
 These rules apply from the merge of [pull request 26](https://github.com/Verryx-02/Order-Up/pull/26), which renamed all the records and changed some of them as a one-time cleanup.
@@ -53,7 +59,7 @@ These rules apply from the merge of [pull request 26](https://github.com/Verryx-
 ```markdown
 # NNNN. Title
 
-- Status: accepted | replaced by ADR NNNN or TDR NNNN
+- Status: accepted | accepted, updated by ADR NNNN or TDR NNNN | replaced by ADR NNNN or TDR NNNN
 - Date: YYYY-MM-DD
 - Categories: [#NN Category](../../tech-stack/0X-section.md#nn-category)
 
