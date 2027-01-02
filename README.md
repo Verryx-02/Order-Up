@@ -85,7 +85,7 @@ cd backend
 ./mvnw spring-boot:run          # on Windows: .\mvnw.cmd spring-boot:run
 ```
 
-The backend is ready at `http://localhost:8080` when the log shows `Started BackendApplication`. It creates the database tables by itself. Stop it with `Ctrl+C`.
+The backend is ready at `http://localhost:8080` when the log shows `Started BackendApplication`. It creates the database tables by itself, and loads a sample menu. Stop it with `Ctrl+C`.
 
 It connects to the PostgreSQL started above, with the password in `deploy/.env`. To use another database, set these environment variables:
 

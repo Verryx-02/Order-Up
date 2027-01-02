@@ -55,6 +55,8 @@ Why Flyway:
 - We expect future migrations to be small (adding or dropping columns and tables), so Liquibase's extra flexibility is not needed
 - Rollback is a new forward migration, or restoring a backup (see 21)
 
+Flyway also loads the sample data, from its own folder: see [TDR 0021](../decisions/tdr/0021-sample-data-with-flyway.md).
+
 With either tool, migrations must stay compatible with the previous application version while both run during a rolling or blue/green release ("expand, then contract").
 
 ## 20. Photo storage

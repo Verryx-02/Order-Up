@@ -7,7 +7,7 @@ This page explains what the code offers. The level 4 diagrams of the [C4 model](
 We draw only the public interfaces and the data they exchange: they are the contract between modules, so they change rarely.
 We do not draw the inside of a module: those classes change often, so a drawing would soon be wrong, and the IDE can generate one from the code.
 
-- **Defined**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability), [`payment`](#payment), [`ordering`](#ordering) and [`identity`](#identity). They have only interfaces, records and enums, no implementation yet.
+- **Defined**: [`inventory`](#inventory), [`capacity`](#capacity), [`menu`](#menu), [`availability`](#availability), [`payment`](#payment), [`ordering`](#ordering) and [`identity`](#identity). This page shows only their interfaces, records and enums.
 - **Not defined yet**: online payment, because the team still has to decide about it. `payment` covers only payment on collection.
 - **Nothing to define**: `assistant`, `kitchen`, `reporting` and `notification` offer nothing to other modules.
 
@@ -335,6 +335,14 @@ classDiagram
         MeatContent meat
         Spiciness spiciness
         ServingTemperature temperature
+        List~OptionGroup~ optionGroups
+    }
+    class OptionGroup {
+        <<record>>
+        long id
+        String name
+        Integer maxChoices
+        String defaultName
         List~DishOption~ options
     }
     class DishOption {
@@ -363,7 +371,8 @@ classDiagram
     }
 
     MenuCatalog --> Dish
-    Dish --> DishOption
+    Dish --> OptionGroup
+    OptionGroup --> DishOption
     Dish --> AllergenInfo
     DishOption --> AllergenInfo
     AllergenInfo <|.. Declared

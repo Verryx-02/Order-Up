@@ -47,6 +47,18 @@ Three rules to follow:
 - **Run `./mvnw clean` after you rename or delete a migration, or change branch.** Otherwise the old file stays in `target/`, and Flyway still runs it.
   If the backend then stops with `Detected applied migration not resolved locally`, your local database has a table from the other branch: start again from an empty database.
 
+### Sample data
+
+The sample menu and the other sample data are migrations too, but they go in `backend/src/main/resources/db/sample`, so that the tests do not load them ([TDR 0021](docs/decisions/tdr/0021-sample-data-with-flyway.md)).
+
+- Names and rules are the same as above.
+- Find the other rows by name, not by ID: `WHERE name = 'Margherita pizza'`.
+- To correct a mistake, add a new file that changes the row only if it still has the old value, so that the changes of the manager stay:
+
+  ```sql
+  UPDATE dishes SET price = 8.80 WHERE name = 'Margherita pizza' AND price = 8.50;
+  ```
+
 ## Definition of Done
 
 A piece of work is done when every point below holds.

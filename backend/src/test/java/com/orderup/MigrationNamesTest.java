@@ -1,6 +1,5 @@
 package com.orderup;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -22,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MigrationNamesTest {
 
     static final String EXAMPLE = "V2026.12.23.14.30__create_dishes.sql";
-    static final Path FOLDER = Path.of("src/main/resources/db/migration");
+    static final Path RESOURCES = Path.of("src/main/resources");
 
     static final Pattern NAME = Pattern.compile(
             "V(\\d{4}\\.\\d{2}\\.\\d{2}\\.\\d{2}\\.\\d{2})__[a-z][a-z0-9]*(_[a-z0-9]+)*\\.sql");
@@ -31,10 +30,11 @@ class MigrationNamesTest {
     static final DateTimeFormatter DATE_AND_TIME =
             DateTimeFormatter.ofPattern("uuuu.MM.dd.HH.mm").withResolverStyle(ResolverStyle.STRICT);
 
-    @Test
-    void migrationFilesFollowTheNamingConvention() throws IOException {
+    @ParameterizedTest
+    @ValueSource(strings = {"db/migration", "db/sample"})
+    void migrationFilesFollowTheNamingConvention(String folder) throws IOException {
         List<String> names;
-        try (Stream<Path> files = Files.walk(FOLDER)) {
+        try (Stream<Path> files = Files.walk(RESOURCES.resolve(folder))) {
             names = files.filter(Files::isRegularFile).map(file -> file.getFileName().toString())
                     // Hidden files, such as the .DS_Store of macOS: Git and Flyway ignore them
                     .filter(name -> !name.startsWith("."))
@@ -42,7 +42,7 @@ class MigrationNamesTest {
         }
 
         // Without files this test would check nothing, for example after the folder is moved
-        assertThat(names).as("Migration files in " + FOLDER).isNotEmpty();
+        assertThat(names).as("Migration files in " + folder).isNotEmpty();
         assertThat(names).filteredOn(name -> !isValid(name))
                 .as("Migration files with a wrong name or an impossible date. Correct example: " + EXAMPLE)
                 .isEmpty();
