@@ -40,7 +40,6 @@ class MenuAccessTest {
             "/menu,                         200",
             "/menu/dishes/1,                404",
             "/menu/dishes/1?option=2,       404",
-            "/menu/dishes/not-a-number,     400",
             "/menu/dishes/1?option=letters, 400"
     })
     void aVisitorReadsTheMenuWithoutASession(String address, int status) throws Exception {
@@ -62,6 +61,7 @@ class MenuAccessTest {
             "POST,   /menu/dishes",
             "PUT,    /menu/dishes/1",
             "DELETE, /menu/dishes/1",
+            "GET,    /menu/dishes/not-a-number",
             "GET,    /menu/dishes/1/recipe",
             "GET,    /menu/categories"
     })

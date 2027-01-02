@@ -36,9 +36,9 @@ class SecurityConfiguration {
                         // /csrf, because nobody could log in without it
                         // /actuator/health, because the health check on the production PC has no login and would be refused
                         .requestMatchers("/csrf", "/actuator/health").permitAll()
-                        // The menu, because customers read it before they log in. Not "/menu/**": what managers do
-                        // under /menu must stay closed
-                        .requestMatchers(HttpMethod.GET, "/menu", "/menu/dishes/*").permitAll()
+                        // The menu, because customers read it before they log in. After /menu/dishes/ only a number is
+                        // open, so any other page under /menu stays closed until somebody opens it on purpose
+                        .requestMatchers(HttpMethod.GET, "/menu", "/menu/dishes/{id:\\d+}").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(login -> login
                         .loginProcessingUrl("/login")
