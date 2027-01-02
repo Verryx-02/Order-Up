@@ -1,6 +1,9 @@
 package com.orderup;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -21,6 +24,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @Import(TestcontainersConfiguration.class)
 @Transactional
 class MenuTablesTest {
+
+    private static final Pattern QUOTED = Pattern.compile("'([^']+)'");
 
     @Autowired
     JdbcTemplate jdbc;
@@ -76,6 +81,25 @@ class MenuTablesTest {
 
         assertRefused(table + "_" + column + "_check",
                 () -> jdbc.update("update " + table + " set " + column + " = 'MAYBE'"));
+    }
+
+    /** With a value that Java does not know, a single dish would make the whole menu answer 500. */
+    @ParameterizedTest
+    @CsvSource({
+            "dishes_allergens_known,           com.orderup.menu.Allergen",
+            "dish_options_allergens_known,     com.orderup.menu.Allergen",
+            "dishes_meat_check,                com.orderup.menu.MeatContent",
+            "dish_options_added_meat_check,    com.orderup.menu.MeatContent",
+            "dishes_spiciness_check,           com.orderup.menu.Spiciness",
+            "dishes_serving_temperature_check, com.orderup.menu.ServingTemperature"
+    })
+    void theDatabaseAcceptsExactlyTheValuesThatJavaKnows(String rule, Class<? extends Enum<?>> javaValues) {
+        String definition = jdbc.queryForObject("select pg_get_constraintdef(oid) from pg_constraint where conname = ?",
+                String.class, rule);
+
+        List<String> knownValues = Stream.of(javaValues.getEnumConstants()).map(Enum::name).toList();
+        assertThat(QUOTED.matcher(definition).results().map(value -> value.group(1)))
+                .containsExactlyInAnyOrderElementsOf(knownValues);
     }
 
     @Test
